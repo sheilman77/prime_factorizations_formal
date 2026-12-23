@@ -1,0 +1,116 @@
+Correspondence check for Arratia’s one-prime coupling
+22 December 2026
+
+Scope
+The target is the first theorem in the archived manuscript, labeled
+thm:arratia-one-prime. The comparison of that prose with paperForm is
+a mathematical reading. The type check and both implications between
+paperForm and publicForm were performed by Lean.
+
+Both forms use the countable discrete probability space chosen by the
+proof. Exhibiting this space suffices for the existential claim. The
+formulations quantify over n before choosing the probability law.
+They impose mutual independence among the geometric variables, with
+no independence condition between the uniform target and that family.
+
+The target can be made to lie in [1,n] everywhere by changing it only
+on a null set. The auxiliary prime is always 1 or a prime at most n.
+The two conclusions hold together on a single event of probability one.
+
+Checks completed
+PASS  Compared all 441 ZIP entries against the current project tree.
+PASS  Verified the source manifest and the ZIP integrity.
+PASS  Rechecked the main module and the existing statement test.
+PASS  Replayed both OnePrime and JointLaw with the project replay tool.
+PASS  Verified definitional equality with the full type of the public theorem.
+PASS  Proved the equivalence in both directions using only Mathlib imports.
+PASS  The two check files contain identical definitions and equivalence proofs.
+
+Reproduction
+Run the commands below individually from the built project root after
+placing the two check files there. They are alternative entry points.
+The second also runs in a separate Mathlib project at the pinned version.
+The Mathlib-only run here had the project removed from LEAN_PATH.
+
+lake env lean -j1 -DautoImplicit=false -DElab.async=false ArratiaStatementCheck.lean
+lake env lean -j1 -DautoImplicit=false -DElab.async=false ArratiaEquivalence.lean
+
+The project checks used previously compiled imports. The independent
+equivalence proof verifies the translation of the theorem. It does not
+supply a second proof of the underlying number-theoretic estimates.
+
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+
+SHA-256
+2834a69f9dc021ec57be0c4014c8d54dd790d3a531cd6d372c542143e45c84b1  arratia_lean_verified.zip
+9afe420d0f5024e4378cfdce5ad073c06723b76160745f3b4273a21d26e18f35  reference/arratia_one_prime_proof_revised.tex
+94e27ddae8ef9c6960fcc937ee8d9e8059c7d4580de491093d3d8b21735b1667  Arratia/OnePrime.lean
+3083072eac8227176a8ca253000707e469d799d7ceb2bc44127d9e4ee6cee253  tests/Statement.lean
+a3e0b1b8c031f242082f6cf2800d8b2e4913d029e4cdc50ee054c458090bbda1  ArratiaStatementCheck.lean
+13223c9c3c977a703ef5d28e1ee78a1b91063460768a249f7dac7cff9e429d58  ArratiaEquivalence.lean
+
+Theorem as printed in the archived TeX source
+
+[Arratia's one-prime coupling]
+\label{thm:arratia-one-prime}
+For every integer $n\ge1$ there is a coupling of an integer $N$, uniform
+on $[n]=\{1,\ldots,n\}$, with mutually independent nonnegative
+integer-valued random variables
+$(Z_p)_{p\le n}$ indexed by the primes, such that
+\[
+ \Pr(Z_p\ge a)=p^{-a}\quad(a=0,1,2,\ldots),\qquad
+ \sum_{p\le n}\bigl(v_p(N)-Z_p\bigr)_+\le1
+ \quad\text{almost surely}.
+\]
+Equivalently, with $M=\prod_{p\le n}p^{Z_p}$, there is a random
+$P\in\{1\}\cup\{p\le n:p\text{ prime}\}$ for which $N\mid MP$
+almost surely. One can take $P=1$ when $N\mid M$, and otherwise take
+$P$ to be the unique prime with $v_P(N)>Z_P$.
+
+
+Project source and statement
+
+PASS  Arratia/OnePrime.lean
+Arratia.arratia_one_prime (n : ℕ) (hn : 0 < n) :
+  ∃ μ N Z,
+    IsProbabilityMeasure μ ∧
+      Measurable N ∧
+        (∀ (p : ℕ), Measurable (Z p)) ∧
+          (∀ (k : ℕ), μ {ω | N ω = k} = if 1 ≤ k ∧ k ≤ n then (↑n)⁻¹ else 0) ∧
+            iIndepFun (fun p => Z ↑p) μ ∧
+              (∀ (p : ℕ), Nat.Prime p → p ≤ n → ∀ (a : ℕ), μ {ω | a ≤ Z p ω} = (↑p ^ a)⁻¹) ∧
+                ∀ᵐ (ω : ℕ × ℕ) ∂μ, ∑ p ∈ Finset.range (n + 1) with Nat.Prime p, ((N ω).factorization p - Z p ω) ≤ 1
+'Arratia.arratia_one_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS  tests/Statement.lean
+
+Kernel replay and dependency trace
+
+PASS  Arratia.OnePrime  9 theorem declarations
+PASS  Arratia.JointLaw  13 theorem declarations
+Arratia.arratia_one_prime reaches 5893 project theorem declarations across 270 project modules.
+PASS  Dependency Arratia.master_all
+PASS  Dependency Arratia.lower_window_at_216000
+PASS  Dependency Arratia.Upper4.verified
+PASS  Dependency Arratia.Theta4.pi_hi
+PASS  Dependency Arratia.Theta4.pi_lo
+PASS  Dependency Arratia.JointLaw.independent
+PASS  Dependency Arratia.JointLaw.geometric_tail
+PASS  Dependency Arratia.JointLaw.simultaneous
+The axiom set for Arratia.arratia_one_prime is [propext, Classical.choice, Quot.sound].
+
+Independent Lean check using Mathlib only
+
+'ArratiaStatementCheck.deficit_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArratiaStatementCheck.multiplier_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArratiaStatementCheck.equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Project type check and application
+
+'Arratia.arratia_one_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArratiaStatementCheck.deficit_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArratiaStatementCheck.multiplier_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArratiaStatementCheck.equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArratiaStatementCheck.manuscript' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS  The full declared type agrees with publicForm by definitional equality.
+PASS  No constant in the public statement originates in an Arratia module.

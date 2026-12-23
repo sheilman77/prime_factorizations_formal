@@ -1,0 +1,150 @@
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
++ lake build
+✔ [2897/2898] Built Arratia (3.0s)
+Build completed successfully (2898 jobs).
++ lake env lean -j1 -DElab.async=false -DautoImplicit=false tests/Statement.lean
+Arratia.arratia_one_prime (n : ℕ) (hn : 0 < n) :
+  ∃ μ N Z,
+    IsProbabilityMeasure μ ∧
+      Measurable N ∧
+        (∀ (p : ℕ), Measurable (Z p)) ∧
+          (∀ (k : ℕ), μ {ω | N ω = k} = if 1 ≤ k ∧ k ≤ n then (↑n)⁻¹ else 0) ∧
+            iIndepFun (fun p => Z ↑p) μ ∧
+              (∀ (p : ℕ), Nat.Prime p → p ≤ n → ∀ (a : ℕ), μ {ω | a ≤ Z p ω} = (↑p ^ a)⁻¹) ∧
+                ∀ᵐ (ω : ℕ × ℕ) ∂μ, ∑ p ∈ Finset.range (n + 1) with Nat.Prime p, ((N ω).factorization p - Z p ω) ≤ 1
+'Arratia.arratia_one_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env lean -j1 -DElab.async=false -DautoImplicit=false tests/AxiomAudit.lean
+PASS  Checked 7274 Arratia theorem declarations.
+The complete axiom set is [propext, Quot.sound, Classical.choice].
+'Arratia.arratia_one_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arratia.onePrimeWithMultiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arratia.arratiaConjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arratia.exponentCoupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arratia.master_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arratia.lower_window_at_216000' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arratia.Theta4.pi_lo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arratia.Theta4.pi_hi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arratia.Upper4.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arratia.rationalIntegerCoupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arratia.rationalExponentCoupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arratia.lastTwoCoupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arratia.Geometric.givenPrefix_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arratia.jointWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arratia.Geometric.finiteSource_denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arratia.Sparse.exactFlow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arratia.Sparse.path_iff_allowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arratia.Sparse.arcFlow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arratia.Sparse.sparse_max_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Arratia.arratia_one_prime (n : ℕ) (hn : 0 < n) :
+  ∃ μ N Z,
+    MeasureTheory.IsProbabilityMeasure μ ∧
+      Measurable N ∧
+        (∀ (p : ℕ), Measurable (Z p)) ∧
+          (∀ (k : ℕ), μ {ω | N ω = k} = if 1 ≤ k ∧ k ≤ n then (↑n)⁻¹ else 0) ∧
+            ProbabilityTheory.iIndepFun (fun p => Z ↑p) μ ∧
+              (∀ (p : ℕ), Nat.Prime p → p ≤ n → ∀ (a : ℕ), μ {ω | a ≤ Z p ω} = (↑p ^ a)⁻¹) ∧
+                ∀ᵐ (ω : ℕ × ℕ) ∂μ, ∑ p ∈ Finset.range (n + 1) with Nat.Prime p, ((N ω).factorization p - Z p ω) ≤ 1
+Arratia.master_all (p : ℕ) : Nat.Prime p → ∀ (y : ℝ), ↑p ≤ y → Arratia.Arithmetic.Master p y
+Arratia.lower_window_at_216000 : Arratia.LowerWindow 216000
+Arratia.Upper4.verified : Arratia.UpperWindow 216000
+Arratia.onePrimeWithMultiplier (n : ℕ) (hn : 0 < n) :
+  ∃ μ,
+    (∀ (k : ℕ), μ.toMeasure {ω | ω.2 = k} = if 1 ≤ k ∧ k ≤ n then (↑n)⁻¹ else 0) ∧
+      ProbabilityTheory.iIndepFun (fun p ω => ω.1.factorization ↑p) μ.toMeasure ∧
+        (∀ p ∈ Arratia.Arithmetic.primesUpTo n,
+            ∀ (a : ℕ), μ.toMeasure {ω | a ≤ ω.1.factorization p} = ENNReal.ofReal ((↑p)⁻¹ ^ a)) ∧
+          ∀ᵐ (ω : ℕ × ℕ) ∂μ.toMeasure,
+            0 < ω.1 ∧
+              1 ≤ ω.2 ∧
+                ω.2 ≤ n ∧
+                  ∏ p ∈ Arratia.Arithmetic.primesUpTo n, p ^ ω.1.factorization p = ω.1 ∧
+                    ∑ p ∈ Arratia.Arithmetic.primesUpTo n, (ω.2.factorization p - ω.1.factorization p) ≤ 1 ∧
+                      ω.2 ∣ ω.1 * Arratia.JointLaw.multiplier n ω.1 ω.2 ∧
+                        (ω.2 ∣ ω.1 ∧ Arratia.JointLaw.multiplier n ω.1 ω.2 = 1 ∨
+                          Arratia.JointLaw.multiplier n ω.1 ω.2 ∈ Arratia.Arithmetic.primesUpTo n ∧
+                            ∀ (p : ℕ),
+                              ω.1.factorization p < ω.2.factorization p ↔ p = Arratia.JointLaw.multiplier n ω.1 ω.2)
+Arratia.exponentCoupling (n : ℕ) (hn : 0 < n) :
+  ∃ joint,
+    Arratia.Probability.IsCoupling joint (Arratia.Geometric.exponentVector (Arratia.Geometric.primeList n))
+        (Arratia.Geometric.uniformInitial n hn) ∧
+      Arratia.Probability.Supported (fun es k => Arratia.Deficit.coordinateDeficit n k es ≤ 1) joint
+Arratia.rationalIntegerCoupling (n : ℕ) (hn : 0 < n) :
+  ∃ joint,
+    Arratia.Probability.IsCoupling joint (Arratia.Geometric.sourceLaw n) (Arratia.Geometric.uniformInitial n hn) ∧
+      Arratia.Probability.Supported (fun m k => Arratia.Hall.OnePrimeCompatible k m) joint ∧
+        Arratia.Probability.HasRationalMass joint
+Arratia.rationalExponentCoupling (n : ℕ) (hn : 0 < n) :
+  ∃ joint,
+    Arratia.Probability.IsCoupling joint (Arratia.Geometric.exponentVector (Arratia.Geometric.primeList n))
+        (Arratia.Geometric.uniformInitial n hn) ∧
+      Arratia.Probability.Supported (fun es k => Arratia.Deficit.coordinateDeficit n k es ≤ 1) joint ∧
+        Arratia.Probability.HasRationalMass joint
+Arratia.lastTwoCoupling (n : ℕ) (hn : 0 < n) :
+  ∃ μ,
+    Arratia.Probability.IsCoupling μ (Arratia.Geometric.sourceLaw n) (Arratia.Geometric.uniformInitial n hn) ∧
+      Arratia.Probability.HasRationalMass μ ∧
+        Arratia.Probability.Supported (Arratia.LastTwo.deletionEvent n) μ ∧
+          Arratia.Probability.IsCoupling (Arratia.LastTwo.project n μ)
+              (PMF.map (Arratia.Prefix.finiteSource n) (Arratia.Geometric.sourceLaw n))
+              (Arratia.Geometric.uniformInitial n hn) ∧
+            Arratia.Probability.HasRationalMass (Arratia.LastTwo.project n μ) ∧
+              Arratia.Probability.Supported (fun j k => Arratia.LastTwo.allowed k j) (Arratia.LastTwo.project n μ)
+Arratia.jointWitness (n : ℕ) (hn : 1 ≤ n) :
+  ∃ μ Q,
+    MeasureTheory.IsProbabilityMeasure μ ∧
+      Measurable Q ∧
+        (∀ (ω : ℕ × ℕ), ∃ r, 0 ≤ r ∧ μ {ω} = ENNReal.ofReal ↑r) ∧
+          (∀ (k : ℕ), μ {ω | ω.2 = k} = if 1 ≤ k ∧ k ≤ n then (↑n)⁻¹ else 0) ∧
+            ProbabilityTheory.iIndepFun (fun p ω => ω.1.factorization ↑p) μ ∧
+              (∀ (p : ℕ), Nat.Prime p → p ≤ n → ∀ (a : ℕ), μ {ω | a ≤ ω.1.factorization p} = (↑p ^ a)⁻¹) ∧
+                ∀ᵐ (ω : ℕ × ℕ) ∂μ,
+                  0 < ω.1 ∧
+                    1 ≤ ω.2 ∧
+                      ω.2 ≤ n ∧
+                        ∏ p ∈ Finset.range (n + 1) with Nat.Prime p, p ^ ω.1.factorization p = ω.1 ∧
+                          ∑ p ∈ Finset.range (n + 1) with Nat.Prime p, (ω.2.factorization p - ω.1.factorization p) ≤ 1 ∧
+                            ω.2 ∣ ω.1 * Q ω ∧
+                              (ω.2 / Q ω).primeFactorsList <+: ω.1.primeFactorsList ∧
+                                (ω.2 = 1 ∧ Q ω = 1 ∨
+                                  Nat.Prime (Q ω) ∧
+                                    Q ω ∣ ω.2 ∧
+                                      (ω.2 = Q ω ∨ ∃ r p q, ω.2.primeFactorsList = r ++ [p, q] ∧ (Q ω = p ∨ Q ω = q)))
+Arratia.Sparse.sparse_max_flow (n : ℕ) (hn : 0 < n) :
+  (Arratia.Sparse.vertices n).card ≤ 2 * n + 2 ∧
+    (Arratia.Sparse.edges n).card ≤ 5 * n - 1 ∧
+      (∀ (v w : Arratia.Sparse.Vertex),
+          (v, w) ∈ Arratia.Sparse.edges n → v ∈ Arratia.Sparse.vertices n ∧ w ∈ Arratia.Sparse.vertices n) ∧
+        (∀ (j i : Fin n),
+            Arratia.Sparse.reaches n (Arratia.Sparse.entry j) (Arratia.Sparse.exitNode i) ↔
+              Arratia.LastTwo.allowed (Arratia.Hall.targetValue i) (Arratia.Hall.targetValue j)) ∧
+          ∃ f w,
+            f.feasible ∧
+              f.value = Arratia.Hall.cutoffLCM n ∧
+                (∀ (g : Arratia.Sparse.Flow n), g.feasible → g.value ≤ f.value) ∧
+                  (∀ (j : Fin n), f.supply j = ∑ i, w j i) ∧
+                    (∀ (i : Fin n), f.demand i = ∑ j, w j i) ∧
+                      (∀ (j : Fin n),
+                          ↑(f.supply j) =
+                            ↑(Arratia.Hall.cutoffLCM n) *
+                              (PMF.map (Arratia.Prefix.finiteSource n) (Arratia.Geometric.sourceLaw n))
+                                (Arratia.Hall.targetValue j)) ∧
+                        (∀ (i : Fin n), f.demand i = Arratia.Hall.cutoffLCM n / n) ∧
+                          ∀ (j i : Fin n),
+                            0 < w j i → Arratia.Sparse.reaches n (Arratia.Sparse.entry j) (Arratia.Sparse.exitNode i)
++ lake env lean -j1 -DElab.async=false -DautoImplicit=false tests/Dependencies.lean
+Arratia.arratia_one_prime reaches 5893 project theorem declarations across 270 project modules.
+PASS  Dependency Arratia.master_all
+PASS  Dependency Arratia.lower_window_at_216000
+PASS  Dependency Arratia.Upper4.verified
+PASS  Dependency Arratia.Theta4.pi_hi
+PASS  Dependency Arratia.Theta4.pi_lo
+PASS  Dependency Arratia.JointLaw.independent
+PASS  Dependency Arratia.JointLaw.geometric_tail
+PASS  Dependency Arratia.JointLaw.simultaneous
+The axiom set for Arratia.arratia_one_prime is [propext, Classical.choice, Quot.sound].
++ python3 scripts/audit_sources.py
+PASS: 322 source modules; no unchecked placeholders or trust overrides.
+PASS: 9 pinned revisions, 8275 regular files including 8013 Lean sources, 1 symbolic links.
+Inputs were compared against stored source digests. Compiled artifacts and the toolchain are outside this comparison.
+PASS  Project build, theorem statement, axioms, dependency trace and source checks.

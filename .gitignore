@@ -1,0 +1,37 @@
+# Lake and Lean
+/.lake/
+/.local-deps/
+/local-packages.json
+/runtime.json
+*.olean
+*.olean.*
+*.ilean
+*.ilean.*
+*.oleanserver
+*.trace
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Local configuration and editor files
+.env
+.env.*
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*~
+*.swp
+
+# LaTeX intermediates
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc

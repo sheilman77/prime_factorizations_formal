@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-21 (America/Los_Angeles)",
+  "project": "Arratia’s one-prime coupling",
+  "statement": "Arratia.arratia_one_prime",
+  "status": "Lean checked the statement for every positive natural number n",
+  "statement_test": "tests/Statement.lean",
+  "reference": "reference/arratia_one_prime_proof_revised.tex, first theorem",
+  "lean": "4.24.0",
+  "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "build": "PASS. Project modules built in stages using Lake, followed by the default target and the complete verification suite. Pinned dependency sources and a local build cache were used.",
+  "checkpoint3_archive_sha256": "ce42449e48444528c71a6adb3481e5953a9ee7b77251304891595aec2d2e0150",
+  "unchanged_module_sources": 258,
+  "added_modules": 63,
+  "root_modules": 1,
+  "project_modules_including_root": 322,
+  "source_lines_including_root": 36804,
+  "audited_theorem_declarations": 7274,
+  "main_project_theorem_dependencies_including_self": 5893,
+  "project_modules_in_main_dependency_trace": 270,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "individual_kernel_replays": {
+    "scope": "All 63 added modules in fresh environments using each module's own imports",
+    "result": "PASS",
+    "log": "logs/replay.txt"
+  },
+  "dependency_source_comparison": {
+    "revisions": 9,
+    "regular_files": 8275,
+    "lean_sources": 8013,
+    "symbolic_links": 1,
+    "excludes": "compiled dependencies and the toolchain"
+  },
+  "certificate_regeneration": "PASS, byte-for-byte match",
+  "lower_window_grid_entries": 19840,
+  "upper_window_prime_panels": 20460,
+  "upper_window_groups": 393,
+  "sparse_flow": "Arratia.Sparse.sparse_max_flow",
+  "scope": "The checked proof uses new estimates and a direct Hall argument. The prescribed logarithmic deletion law and a common coupling across all cutoffs are outside this verification."
+}

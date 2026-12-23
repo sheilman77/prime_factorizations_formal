@@ -1,0 +1,15 @@
+{
+  "source_manuscript": {
+    "filename": "arratia_one_prime_proof_revised.tex",
+    "sha256": "9afe420d0f5024e4378cfdce5ad073c06723b76160745f3b4273a21d26e18f35"
+  },
+  "original_computation_archive": {
+    "filename": "arratia_orientation_certificate.tar.gz",
+    "sha256": "8bb2dc486600559566c8704744f782d5e7e08ee788fb9c8ad2db3dafb4d28d8f"
+  },
+  "lean": "4.24.0",
+  "mathlib_tag": "v4.24.0",
+  "mathlib_commit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "date": "2026-12-21",
+  "note": "The original archive is provenance, not a Lean proof. Only compiled Lean declarations certify their stated conclusions."
+}

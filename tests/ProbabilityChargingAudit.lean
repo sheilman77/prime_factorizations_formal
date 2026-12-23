@@ -1,0 +1,10 @@
+import Arratia.ProbabilityCharging
+
+#print axioms Arratia.ProbabilityCharging.firstEntryCylinder_pairwiseDisjoint
+#print axioms Arratia.ProbabilityCharging.firstEntryCylinder_subset
+#print axioms Arratia.ProbabilityCharging.firstEntryCylinder_probability
+#print axioms Arratia.ProbabilityCharging.firstEntry_mass_le_source_probability
+#print axioms Arratia.ProbabilityCharging.normalized_count_le_probability
+#print axioms Arratia.ProbabilityCharging.fullCoreBound_of_feasible_orientations
+#print axioms Arratia.ProbabilityCharging.arratiaAt_of_feasible_orientations
+#print axioms Arratia.ProbabilityCharging.arratiaConjecture_of_master_and_theta

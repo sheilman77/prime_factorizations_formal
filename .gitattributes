@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.pdf binary
+*.gz binary
+docs/DependencyProvenance.json linguist-generated=true
+SOURCE_MANIFEST.sha256 linguist-generated=true
+logs/** linguist-generated=true

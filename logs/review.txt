@@ -1,0 +1,248 @@
+Arratia.arratia_one_prime (n : ℕ) (hn : 0 < n) :
+  ∃ μ N Z,
+    MeasureTheory.IsProbabilityMeasure μ ∧
+      Measurable N ∧
+        (∀ (p : ℕ), Measurable (Z p)) ∧
+          (∀ (k : ℕ), μ {ω | N ω = k} = if 1 ≤ k ∧ k ≤ n then (↑n)⁻¹ else 0) ∧
+            ProbabilityTheory.iIndepFun (fun p => Z ↑p) μ ∧
+              (∀ (p : ℕ), Nat.Prime p → p ≤ n → ∀ (a : ℕ), μ {ω | a ≤ Z p ω} = (↑p ^ a)⁻¹) ∧
+                ∀ᵐ (ω : ℕ × ℕ) ∂μ, ∑ p ∈ Finset.range (n + 1) with Nat.Prime p, ((N ω).factorization p - Z p ω) ≤ 1
+def Arratia.Arithmetic.primesUpTo : ℕ → Finset ℕ :=
+fun n => Finset.filter Nat.Prime (Finset.range (n + 1))
+def Arratia.Arithmetic.Master : ℕ → ℝ → Prop :=
+fun p y =>
+  ↑(Arratia.Arithmetic.roughCount p y) - y * Arratia.Arithmetic.alpha p ≤
+    1 + Real.log ↑p / Arratia.Arithmetic.orientationConstant * Arratia.Arithmetic.weightedPrimeSum p y -
+      Arratia.Arithmetic.alpha p / Arratia.Arithmetic.orientationConstant * Arratia.Arithmetic.thetaBelow p
+Arratia.master_all (p : ℕ) : Nat.Prime p → ∀ (y : ℝ), ↑p ≤ y → Arratia.Arithmetic.Master p y
+def Arratia.LowerWindow : ℕ → Prop :=
+fun t =>
+  ∀ (p m : ℕ),
+    Nat.Prime p →
+      59 ≤ p →
+        p < t →
+          p ^ 2 ≤ m →
+            Arratia.Arithmetic.Rough p m →
+              m < p ^ 4 ∨ m < 512 ^ 4 →
+                Arratia.SmallTail.error p ↑m ≤ 7 * Arratia.Buchstab.Decay.size p ↑m ∧
+                  (Arratia.Frontier p m →
+                    m < p ^ 4 → Real.log ↑m ^ 2 * (Arratia.SmallTail.error p ↑m + ↑p) ≤ 465 / 1000 * Real.log ↑p * ↑m)
+def Arratia.UpperWindow : ℕ → Prop :=
+fun t =>
+  ∀ (p m : ℕ),
+    Nat.Prime p →
+      t ≤ p →
+        Arratia.Arithmetic.Rough p m →
+          p ^ 3 < m → m < p ^ 4 → Real.log ↑p * ↑(Arratia.Arithmetic.roughCount p ↑m) / ↑m ≤ 5876 / 10000
+def Arratia.Lower4.Bound : ℕ → ℝ → Prop :=
+fun p y =>
+  Arratia.SmallTail.error p y ≤ 7 * (y * Real.log ↑p ^ 3 / Real.log y ^ 4) ∧
+    (601 < p → Real.log y ^ 2 * (Arratia.SmallTail.error p y + ↑p) ≤ 465 / 1000 * Real.log ↑p * y)
+Arratia.Lower4.bound {p : ℕ} (h59 : 59 ≤ p) (ht : p < 216000) {y : ℝ} (hlo : ↑p ^ 2 ≤ y)
+  (hu : y < ↑p ^ 4 ∨ y < 512 ^ 4) : Arratia.Lower4.Bound p y
+Arratia.lower_window_at_216000 : Arratia.LowerWindow 216000
+Arratia.Theta4.theta_lo {x : ℝ} (hx : 216000 ≤ x) : 98 / 100 * x ≤ Arratia.Arithmetic.theta x
+Arratia.Theta4.theta_hi {x : ℝ} (hx : 216000 ≤ x) : Arratia.Arithmetic.theta x ≤ 1014 / 1000 * x
+Arratia.Theta4.pi_lo {x : ℝ} (hx : 216000 ≤ x) :
+  x / Real.log x * (98 / 100 + 90 / 100 / Real.log x) ≤ ↑(Arratia.Arithmetic.primeCount x)
+Arratia.Theta4.pi_hi {x : ℝ} (hx : 216000 ≤ x) :
+  ↑(Arratia.Arithmetic.primeCount x) ≤ x / Real.log x * (1014 / 1000 + 123 / 100 / Real.log x)
+Arratia.Upper4.density_verified {z x : ℝ} (hz : 216000 ≤ z) (hlo : z ^ 2 ≤ x) (hhi : x ≤ z ^ 4) :
+  Arratia.Buchstab.density z x ≤ 5876 / 10000
+Arratia.Upper4.verified : Arratia.UpperWindow 216000
+Arratia.master_of_windows {t : ℕ} (ht : 216000 ≤ t) (L : Arratia.LowerWindow t) (H : Arratia.UpperWindow t) (p : ℕ) :
+  Nat.Prime p → ∀ (y : ℝ), ↑p ≤ y → Arratia.Arithmetic.Master p y
+def Arratia.Geometric.ArratiaConjecture : Prop :=
+∀ (n : ℕ) (hn : 0 < n), Arratia.Geometric.ArratiaAt n hn
+def Arratia.Geometric.ArratiaAt : (n : ℕ) → 0 < n → Prop :=
+fun n hn =>
+  ∃ joint,
+    Arratia.Probability.IsCoupling joint (Arratia.Geometric.sourceLaw n) (Arratia.Geometric.uniformInitial n hn) ∧
+      Arratia.Probability.Supported (fun m k => Arratia.Hall.OnePrimeCompatible k m) joint
+def Arratia.Probability.IsCoupling.{u_1, u_2} : {S : Type u_1} → {T : Type u_2} → PMF (S × T) → PMF S → PMF T → Prop :=
+fun {S} {T} joint μ ν => PMF.map Prod.fst joint = μ ∧ PMF.map Prod.snd joint = ν
+def Arratia.Probability.Supported.{u_1, u_2} : {S : Type u_1} → {T : Type u_2} → (S → T → Prop) → PMF (S × T) → Prop :=
+fun {S} {T} r joint => ∀ (s : S) (t : T), (s, t) ∈ joint.support → r s t
+def Arratia.Geometric.primeList : ℕ → List ℕ :=
+fun n => Finset.sort (fun x1 x2 => x1 ≤ x2) (Finset.filter Nat.Prime (Finset.range (n + 1)))
+Arratia.Geometric.primeList_nodup (n : ℕ) : (Arratia.Geometric.primeList n).Nodup
+Arratia.Geometric.mem_primeList {p n : ℕ} : p ∈ Arratia.Geometric.primeList n ↔ Nat.Prime p ∧ p ≤ n
+Arratia.Geometric.uniformInitial_apply (n : ℕ) (hn : 0 < n) (m : ℕ) :
+  (Arratia.Geometric.uniformInitial n hn) m = if 1 ≤ m ∧ m ≤ n then (↑n)⁻¹ else 0
+Arratia.Geometric.primeExponent_tail {p : ℕ} (hp : Nat.Prime p) (a : ℕ) :
+  (Arratia.Geometric.primeExponent p).toOuterMeasure (Set.Ici a) = ENNReal.ofReal ((↑p)⁻¹ ^ a)
+Arratia.Geometric.exponentVector_apply_product {ps es : List ℕ} (hlen : es.length = ps.length) :
+  (Arratia.Geometric.exponentVector ps) es =
+    (List.zipWith (fun p e => (Arratia.Geometric.primeExponent p) e) ps es).prod
+Arratia.Geometric.sourceLaw_support_iff (n m : ℕ) :
+  m ∈ (Arratia.Geometric.sourceLaw n).support ↔ 0 < m ∧ m.primeFactors ⊆ Arratia.Arithmetic.primesUpTo n
+Arratia.Geometric.sourceLaw_apply_ite (n m : ℕ) :
+  (Arratia.Geometric.sourceLaw n) m =
+    if 0 < m ∧ m.primeFactors ⊆ Arratia.Arithmetic.primesUpTo n then
+      ENNReal.ofReal (Arratia.Arithmetic.alpha (n + 1) / ↑m)
+    else 0
+def Arratia.Deficit.coordinateDeficit : ℕ → ℕ → List ℕ → ℕ :=
+fun n target es => (List.zipWith (fun p e => target.factorization p - e) (Arratia.Geometric.primeList n) es).sum
+Arratia.Deficit.exponent_coupling_support_bounds {n : ℕ} {hn : 0 < n} {joint : PMF (List ℕ × ℕ)}
+  (hj :
+    Arratia.Probability.IsCoupling joint (Arratia.Geometric.exponentVector (Arratia.Geometric.primeList n))
+      (Arratia.Geometric.uniformInitial n hn))
+  {es : List ℕ} {k : ℕ} (hesk : (es, k) ∈ joint.support) :
+  es.length = (Arratia.Geometric.primeList n).length ∧ 0 < k ∧ k ≤ n
+Arratia.JointLaw.independent {n : ℕ} {μ : PMF (ℕ × ℕ)} (hμ : PMF.map Prod.fst μ = Arratia.Geometric.sourceLaw n) :
+  ProbabilityTheory.iIndepFun (fun p ω => ω.1.factorization ↑p) μ.toMeasure
+def Arratia.JointLaw.multiplier : ℕ → ℕ → ℕ → ℕ :=
+fun n m k => ∏ p ∈ Arratia.Arithmetic.primesUpTo n, p ^ (k.factorization p - m.factorization p)
+Arratia.onePrimeWithMultiplier (n : ℕ) (hn : 0 < n) :
+  ∃ μ,
+    (∀ (k : ℕ), μ.toMeasure {ω | ω.2 = k} = if 1 ≤ k ∧ k ≤ n then (↑n)⁻¹ else 0) ∧
+      ProbabilityTheory.iIndepFun (fun p ω => ω.1.factorization ↑p) μ.toMeasure ∧
+        (∀ p ∈ Arratia.Arithmetic.primesUpTo n,
+            ∀ (a : ℕ), μ.toMeasure {ω | a ≤ ω.1.factorization p} = ENNReal.ofReal ((↑p)⁻¹ ^ a)) ∧
+          ∀ᵐ (ω : ℕ × ℕ) ∂μ.toMeasure,
+            0 < ω.1 ∧
+              1 ≤ ω.2 ∧
+                ω.2 ≤ n ∧
+                  ∏ p ∈ Arratia.Arithmetic.primesUpTo n, p ^ ω.1.factorization p = ω.1 ∧
+                    ∑ p ∈ Arratia.Arithmetic.primesUpTo n, (ω.2.factorization p - ω.1.factorization p) ≤ 1 ∧
+                      ω.2 ∣ ω.1 * Arratia.JointLaw.multiplier n ω.1 ω.2 ∧
+                        (ω.2 ∣ ω.1 ∧ Arratia.JointLaw.multiplier n ω.1 ω.2 = 1 ∨
+                          Arratia.JointLaw.multiplier n ω.1 ω.2 ∈ Arratia.Arithmetic.primesUpTo n ∧
+                            ∀ (p : ℕ),
+                              ω.1.factorization p < ω.2.factorization p ↔ p = Arratia.JointLaw.multiplier n ω.1 ω.2)
+def Arratia.Probability.HasRationalMass.{u_4} : {α : Type u_4} → PMF α → Prop :=
+fun {α} μ => ∀ (a : α), ∃ q, 0 ≤ q ∧ μ a = ENNReal.ofReal ↑q
+Arratia.rationalExponentCoupling (n : ℕ) (hn : 0 < n) :
+  ∃ joint,
+    Arratia.Probability.IsCoupling joint (Arratia.Geometric.exponentVector (Arratia.Geometric.primeList n))
+        (Arratia.Geometric.uniformInitial n hn) ∧
+      Arratia.Probability.Supported (fun es k => Arratia.Deficit.coordinateDeficit n k es ≤ 1) joint ∧
+        Arratia.Probability.HasRationalMass joint
+def Arratia.Prefix.finiteSource : ℕ → ℕ → ℕ :=
+fun n m => (Arratia.Prefix.boundedPrefix n m.primeFactorsList).prod
+def Arratia.Geometric.fixedPrimes : ℕ → ℕ → Finset ℕ :=
+fun n j => {q ∈ Arratia.Arithmetic.primesUpTo n | q < Arratia.Geometric.prefixTop j ∨ q ≤ n / j}
+def Arratia.Geometric.prefixMass : ℕ → ℕ → ℝ :=
+fun n j => (∏ q ∈ Arratia.Geometric.fixedPrimes n j, (1 - (↑q)⁻¹)) / ↑j
+Arratia.Geometric.finiteSource_apply {n j : ℕ} (hj : 0 < j) (hjn : j ≤ n) :
+  (PMF.map (Arratia.Prefix.finiteSource n) (Arratia.Geometric.sourceLaw n)) j =
+    ENNReal.ofReal (Arratia.Geometric.prefixMass n j)
+def Arratia.Geometric.prefixSampler : ℕ → ℕ → ℕ → PMF ℕ :=
+fun n j q =>
+  if q ∈ Arratia.Geometric.fixedPrimes n j then PMF.pure (j.factorization q)
+  else PMF.map (fun x => j.factorization q + x) (Arratia.Geometric.primeExponent q)
+Arratia.Geometric.givenPrefix_independent {n j : ℕ} (hj : 0 < j) (hjn : j ≤ n) :
+  ProbabilityTheory.iIndepFun (fun q m => m.factorization ↑q) (Arratia.Geometric.givenPrefix hj hjn).toMeasure
+Arratia.Geometric.givenPrefix_marginal {n j q : ℕ} (hj : 0 < j) (hjn : j ≤ n)
+  (hq : q ∈ Arratia.Arithmetic.primesUpTo n) :
+  PMF.map (fun m => m.factorization q) (Arratia.Geometric.givenPrefix hj hjn) = Arratia.Geometric.prefixSampler n j q
+def Arratia.LastTwo.removable : ℕ → ℕ → Prop :=
+fun k P => k = 1 ∧ P = 1 ∨ Nat.Prime P ∧ P ∣ k ∧ (k = P ∨ ∃ r p q, k.primeFactorsList = r ++ [p, q] ∧ (P = p ∨ P = q))
+def Arratia.LastTwo.deletionEvent : ℕ → ℕ → ℕ → Prop :=
+fun n m k =>
+  ∃ P,
+    Arratia.LastTwo.removable k P ∧
+      (P = 1 ∨ P ∈ Arratia.Arithmetic.primesUpTo n) ∧
+        (k / P).primeFactorsList <+: (Arratia.Prefix.finiteSource n m).primeFactorsList ∧
+          (k / P).primeFactorsList <+: m.primeFactorsList ∧ k ∣ Arratia.Prefix.finiteSource n m * P ∧ k ∣ m * P
+def Arratia.LastTwo.allowed : ℕ → ℕ → Prop :=
+fun k j => Arratia.LastTwo.accepts k j.primeFactorsList
+def Arratia.LastTwo.accepts : ℕ → List ℕ → Prop :=
+fun k w => k.primeFactorsList.length ≤ 1 ∨ ∃ r p q, k.primeFactorsList = r ++ [p, q] ∧ (r ++ [p] <+: w ∨ r ++ [q] <+: w)
+Arratia.lastTwoCoupling (n : ℕ) (hn : 0 < n) :
+  ∃ μ,
+    Arratia.Probability.IsCoupling μ (Arratia.Geometric.sourceLaw n) (Arratia.Geometric.uniformInitial n hn) ∧
+      Arratia.Probability.HasRationalMass μ ∧
+        Arratia.Probability.Supported (Arratia.LastTwo.deletionEvent n) μ ∧
+          Arratia.Probability.IsCoupling (Arratia.LastTwo.project n μ)
+              (PMF.map (Arratia.Prefix.finiteSource n) (Arratia.Geometric.sourceLaw n))
+              (Arratia.Geometric.uniformInitial n hn) ∧
+            Arratia.Probability.HasRationalMass (Arratia.LastTwo.project n μ) ∧
+              Arratia.Probability.Supported (fun j k => Arratia.LastTwo.allowed k j) (Arratia.LastTwo.project n μ)
+Arratia.jointWitness (n : ℕ) (hn : 1 ≤ n) :
+  ∃ μ Q,
+    MeasureTheory.IsProbabilityMeasure μ ∧
+      Measurable Q ∧
+        (∀ (ω : ℕ × ℕ), ∃ r, 0 ≤ r ∧ μ {ω} = ENNReal.ofReal ↑r) ∧
+          (∀ (k : ℕ), μ {ω | ω.2 = k} = if 1 ≤ k ∧ k ≤ n then (↑n)⁻¹ else 0) ∧
+            ProbabilityTheory.iIndepFun (fun p ω => ω.1.factorization ↑p) μ ∧
+              (∀ (p : ℕ), Nat.Prime p → p ≤ n → ∀ (a : ℕ), μ {ω | a ≤ ω.1.factorization p} = (↑p ^ a)⁻¹) ∧
+                ∀ᵐ (ω : ℕ × ℕ) ∂μ,
+                  0 < ω.1 ∧
+                    1 ≤ ω.2 ∧
+                      ω.2 ≤ n ∧
+                        ∏ p ∈ Finset.range (n + 1) with Nat.Prime p, p ^ ω.1.factorization p = ω.1 ∧
+                          ∑ p ∈ Finset.range (n + 1) with Nat.Prime p, (ω.2.factorization p - ω.1.factorization p) ≤ 1 ∧
+                            ω.2 ∣ ω.1 * Q ω ∧
+                              (ω.2 / Q ω).primeFactorsList <+: ω.1.primeFactorsList ∧
+                                (ω.2 = 1 ∧ Q ω = 1 ∨
+                                  Nat.Prime (Q ω) ∧
+                                    Q ω ∣ ω.2 ∧
+                                      (ω.2 = Q ω ∨ ∃ r p q, ω.2.primeFactorsList = r ++ [p, q] ∧ (Q ω = p ∨ Q ω = q)))
+Arratia.Geometric.finiteSource_denominator {n j : ℕ} (hj : 0 < j) (hjn : j ≤ n) :
+  n ∣ Arratia.Hall.cutoffLCM n ∧
+    (Arratia.Geometric.prefixRational n j).den ∣ Arratia.Hall.cutoffLCM n ∧
+      (PMF.map (Arratia.Prefix.finiteSource n) (Arratia.Geometric.sourceLaw n)) j =
+          ENNReal.ofReal ↑(Arratia.Geometric.prefixRational n j) ∧
+        ∃ a,
+          ↑(Arratia.Hall.cutoffLCM n) * (PMF.map (Arratia.Prefix.finiteSource n) (Arratia.Geometric.sourceLaw n)) j = ↑a
+def Arratia.Sparse.vertices : ℕ → Finset Arratia.Sparse.Vertex :=
+fun n =>
+  {Arratia.Sparse.Vertex.origin, Arratia.Sparse.Vertex.sink} ∪
+      Finset.image Arratia.Sparse.Vertex.tree (Finset.Icc 1 n) ∪
+    Finset.image Arratia.Sparse.Vertex.item (Finset.Icc 1 n)
+def Arratia.Sparse.internal : ℕ → Finset (Arratia.Sparse.Vertex × Arratia.Sparse.Vertex) :=
+fun n =>
+  Finset.image (fun j => (Arratia.Sparse.Vertex.tree j, Arratia.Sparse.Vertex.tree (Arratia.Sparse.parent j)))
+      (Finset.Icc 2 n) ∪
+    Finset.image
+      (fun kb => (Arratia.Sparse.Vertex.tree (Arratia.Sparse.residual kb.1 kb.2), Arratia.Sparse.Vertex.item kb.1))
+      (Finset.Icc 1 n ×ˢ Finset.univ)
+def Arratia.Sparse.edges : ℕ → Finset (Arratia.Sparse.Vertex × Arratia.Sparse.Vertex) :=
+fun n =>
+  Arratia.Sparse.internal n ∪
+      Finset.image (fun j => (Arratia.Sparse.Vertex.origin, Arratia.Sparse.Vertex.tree j)) (Finset.Icc 1 n) ∪
+    Finset.image (fun k => (Arratia.Sparse.Vertex.item k, Arratia.Sparse.Vertex.sink)) (Finset.Icc 1 n)
+def Arratia.Sparse.Flow.feasible : {n : ℕ} → Arratia.Sparse.Flow n → Prop :=
+fun {n} f =>
+  (∀ (j : Fin n),
+      ↑(f.supply j) ≤
+        ↑(Arratia.Hall.cutoffLCM n) *
+          (PMF.map (Arratia.Prefix.finiteSource n) (Arratia.Geometric.sourceLaw n)) (Arratia.Hall.targetValue j)) ∧
+    (∀ (i : Fin n), f.demand i ≤ Arratia.Hall.cutoffLCM n / n) ∧
+      (∀ e ∈ Arratia.Sparse.internal n, f.current e ≤ Arratia.Hall.cutoffLCM n) ∧
+        ∀ (v : Arratia.Sparse.Vertex),
+          ((∑ e ∈ Arratia.Sparse.internal n, if e.2 = v then f.current e else 0) +
+              ∑ j, if Arratia.Sparse.entry j = v then f.supply j else 0) =
+            (∑ e ∈ Arratia.Sparse.internal n, if e.1 = v then f.current e else 0) +
+              ∑ i, if Arratia.Sparse.exitNode i = v then f.demand i else 0
+Arratia.Sparse.exactFlow (n : ℕ) (hn : 0 < n) :
+  ∃ f,
+    (∀ (j : Fin n),
+        ↑(∑ i, f j i) =
+          ↑(Arratia.Hall.cutoffLCM n) *
+            (PMF.map (Arratia.Prefix.finiteSource n) (Arratia.Geometric.sourceLaw n)) (Arratia.Hall.targetValue j)) ∧
+      (∀ (i : Fin n), ∑ j, f j i = Arratia.Hall.cutoffLCM n / n) ∧
+        ∀ (j i : Fin n), 0 < f j i → Arratia.LastTwo.allowed (Arratia.Hall.targetValue i) (Arratia.Hall.targetValue j)
+Arratia.Sparse.sparse_max_flow (n : ℕ) (hn : 0 < n) :
+  (Arratia.Sparse.vertices n).card ≤ 2 * n + 2 ∧
+    (Arratia.Sparse.edges n).card ≤ 5 * n - 1 ∧
+      (∀ (v w : Arratia.Sparse.Vertex),
+          (v, w) ∈ Arratia.Sparse.edges n → v ∈ Arratia.Sparse.vertices n ∧ w ∈ Arratia.Sparse.vertices n) ∧
+        (∀ (j i : Fin n),
+            Arratia.Sparse.reaches n (Arratia.Sparse.entry j) (Arratia.Sparse.exitNode i) ↔
+              Arratia.LastTwo.allowed (Arratia.Hall.targetValue i) (Arratia.Hall.targetValue j)) ∧
+          ∃ f w,
+            f.feasible ∧
+              f.value = Arratia.Hall.cutoffLCM n ∧
+                (∀ (g : Arratia.Sparse.Flow n), g.feasible → g.value ≤ f.value) ∧
+                  (∀ (j : Fin n), f.supply j = ∑ i, w j i) ∧
+                    (∀ (i : Fin n), f.demand i = ∑ j, w j i) ∧
+                      (∀ (j : Fin n),
+                          ↑(f.supply j) =
+                            ↑(Arratia.Hall.cutoffLCM n) *
+                              (PMF.map (Arratia.Prefix.finiteSource n) (Arratia.Geometric.sourceLaw n))
+                                (Arratia.Hall.targetValue j)) ∧
+                        (∀ (i : Fin n), f.demand i = Arratia.Hall.cutoffLCM n / n) ∧
+                          ∀ (j i : Fin n),
+                            0 < w j i → Arratia.Sparse.reaches n (Arratia.Sparse.entry j) (Arratia.Sparse.exitNode i)

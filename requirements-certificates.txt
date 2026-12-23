@@ -1,0 +1,2 @@
+# Optional, for scripts/reproduce.py on Python 3.11 or later.
+numpy==2.3.5

@@ -1,0 +1,2447 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs,longtable,array}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\hypersetup{pdftitle={A computer-assisted proof of Arratia's one-prime coupling conjecture},
+ pdfauthor={Research draft}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\DeclareMathOperator{\lcm}{lcm}
+\setlength{\emergencystretch}{3em}
+\setlist{nosep}
+\title{A computer-assisted proof of Arratia's\\one-prime coupling conjecture}
+\author{Research draft prepared from the supplied notes}
+\date{Revised November 27, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a computer-assisted argument for the almost-sure one-prime
+coupling in Arratia's Conjecture~1. The main reduction replaces all
+divisibility Hall inequalities by the feasibility of a graph whose
+edges are semiprimes. An explicit fractional orientation reduces that
+feasibility to one inequality for a rough-number count and a weighted
+prime sum. We prove the inequality in all parameter ranges by explicit
+prime estimates, a refined Buchstab iteration, Selberg upper sieves,
+and directed integer certificates. The finite part comprises a complete
+base through $10^8$, together with $14{,}458$ intervals covering the
+remaining bounded-prime region and $52$ elementary tails. An independent
+implementation reconstructs the prime data and replays the certificates.
+Additional exact certificates prove the initial rough-number estimates,
+and an appendix derives the required Selberg inequality from its weights.
+A finite integer-flow construction has exact rational probabilities and
+recovers the full independent geometric source law, including its mass
+above the target cutoff. A stronger consequence specifies a universal
+randomized rule for deleting one of the two largest prime factors,
+leaving an increasing-prime prefix of the geometric source. An
+alternative rational coupling is obtained from a network with at most
+$2n+2$ vertices and $5n-1$ arcs.
+\end{abstract}
+
+\paragraph{Status.}
+This is a proposed proof and reproducibility package from a research
+session. The mathematical reductions and numerical certificates have
+been checked by separate derivations and implementations during that
+session. The manuscript has not undergone external expert review or
+formal proof-assistant verification. The theorem below is the precise
+claim of the argument; the finite certificates and the cited analytic
+inputs are identified explicitly so that the claim can be checked.
+
+\paragraph{Problem identification.}
+The question is the one-prime, almost-sure divisibility assertion in
+Arratia~\cite[Conjecture~1]{arratia2013}, as stated in the supplied
+November 24, 2026 manuscript, \emph{One-prime couplings for the large
+prime factors of a uniform integer}. The argument below treats all
+primes simultaneously at every integer cutoff. It does not require
+the projected or approximate results in that manuscript.
+
+\newpage
+\tableofcontents
+\newpage
+
+
+\section{The coupling theorem and an exact finite criterion}
+\label{sec:semiprime-hall-foundation}
+
+Here $v_p(m)$ is the exponent of the prime $p$ in $m$, and
+$t_+=\max\{t,0\}$. Throughout, $p$ and $q$ denote primes;
+sums and products over these indices are over primes unless stated
+otherwise.
+
+\begin{theorem}[Arratia's one-prime coupling]
+\label{thm:arratia-one-prime}
+For every integer $n\ge1$ there is a coupling of an integer $N$, uniform
+on $[n]=\{1,\ldots,n\}$, with mutually independent nonnegative
+integer-valued random variables
+$(Z_p)_{p\le n}$ indexed by the primes, such that
+\[
+ \Pr(Z_p\ge a)=p^{-a}\quad(a=0,1,2,\ldots),\qquad
+ \sum_{p\le n}\bigl(v_p(N)-Z_p\bigr)_+\le1
+ \quad\text{almost surely}.
+\]
+Equivalently, with $M=\prod_{p\le n}p^{Z_p}$, there is a random
+$P\in\{1\}\cup\{p\le n:p\text{ prime}\}$ for which $N\mid MP$
+almost surely. One can take $P=1$ when $N\mid M$, and otherwise take
+$P$ to be the unique prime with $v_P(N)>Z_P$.
+\end{theorem}
+
+The proof uses an exact Hall inequality and then reduces that inequality
+to a graph on primes. The estimates in the subsequent sections verify
+that graph condition. We give the finite reduction in full, including a
+rational construction of the resulting coupling.
+
+Let $\mu_n$ be the law of the independent-geometric integer $M$ above.
+A set $D\subseteq\mathbb N$ is a divisibility downset if $d\mid m\in D$
+implies $d\in D$, and write
+\[
+ D^+=D\cup\{pd:d\in D,\ p\text{ prime}\}.
+\]
+For a divisibility upset $U$, define
+\[
+ C(U)=\{m\in U:m/p\in U\text{ for every prime }p\mid m\}.
+\]
+The explicit requirement $m\in U$ includes the case $m=1$ without a
+vacuous-condition ambiguity. We write $\mu(U)=\mu_n(U)$ whenever the
+cutoff is fixed.
+
+\begin{proposition}[Exact weighted Hall criterion]
+\label{prop:semiprime-exact-hall}
+For a fixed $n$, the following assertions are equivalent:
+\begin{enumerate}
+ \item The one-prime coupling in Theorem~\ref{thm:arratia-one-prime}
+ exists at cutoff $n$.
+ \item Every divisibility downset $D$ satisfies
+ \begin{equation}
+  \mu_n(D)\le\frac{|D^+\cap[n]|}{n}.
+  \label{eq:semiprime-hall-downset}
+ \end{equation}
+ \item Every divisibility upset $U$ satisfies
+ \begin{equation}
+  \frac{|C(U)\cap[n]|}{n}\le\mu_n(U).
+  \label{eq:semiprime-hall-core}
+ \end{equation}
+\end{enumerate}
+Moreover, these conditions yield the coupling by a finite integer
+max-flow calculation followed by independent geometric tail sampling.
+\end{proposition}
+
+\begin{proof}
+If $M\in D$ and $N\mid MP$, then either $N\mid M$, or $P\mid N$
+and $N/P\mid M$. Downward closure therefore gives $N\in D^+$.
+Taking probabilities proves the first assertion implies
+\eqref{eq:semiprime-hall-downset}. For $D=U^c$, the identity
+\[
+ [n]\setminus D^+=C(U)\cap[n]
+\]
+shows that the second and third assertions are equivalent.
+
+For sufficiency, put
+\[
+ k_p=\max\{k:p^k\le n\},\qquad
+ L_n=\operatorname{lcm}(1,\ldots,n)=\prod_{p\le n}p^{k_p},
+ \qquad X_p=\min(Z_p,k_p),
+ \qquad S=\prod_{p\le n}p^{X_p}.
+\]
+For $n=1$ the products are empty and the construction is deterministic.
+For $n\ge2$, the source $S$ takes values in the finite divisor set
+$\mathcal S_n=\{s:s\mid L_n\}$. Its coordinate probabilities are exactly
+\begin{equation}
+ \Pr(X_p=e)=
+ \begin{cases}
+ (1-1/p)p^{-e},&0\le e<k_p,\\
+ p^{-k_p},&e=k_p.
+ \end{cases}
+ \label{eq:semiprime-cap-probabilities}
+\end{equation}
+The $X_p$ are mutually independent. In particular, every atom of $S$
+has rational probability with denominator dividing $L_n$.
+
+Join a source $s\in\mathcal S_n$ to a target $m\in[n]$ precisely when
+\[
+ \sum_{p\le n}(v_p(m)-v_p(s))_+\le1.
+\]
+Equivalently, either $m\mid s$ or $m/p\mid s$ for some prime $p\mid m$.
+Capping preserves this compatibility exactly, since
+$v_p(m)\le k_p$ for every target.
+
+Let $A\subseteq\mathcal S_n$, and let $D_A$ be its closure under taking
+divisors. If a target is compatible with a divisor of $s$, it is also
+compatible with $s$. Thus $A$ and $D_A$ have the same target neighborhood,
+denoted $\Gamma(A)=\Gamma(D_A)$, while
+$\Pr(S\in A)\le\Pr(S\in D_A)$. Pull $D_A$ back to the full integers by
+\[
+ \widehat D_A=\{m\in\mathbb N:\gcd(m,L_n)\in D_A\}.
+\]
+This is a downset. It satisfies
+$\mu_n(\widehat D_A)=\Pr(S\in D_A)$, and, because every target and its
+prime-deletion quotients divide $L_n$,
+\[
+ \widehat D_A^+\cap[n]=\Gamma(D_A)=\Gamma(A).
+\]
+Consequently, \eqref{eq:semiprime-hall-downset} gives the finite weighted
+Hall inequalities
+\begin{equation}
+ \Pr(S\in A)\le\frac{|\Gamma(A)|}{n}
+ \qquad(A\subseteq\mathcal S_n).
+ \label{eq:semiprime-finite-weighted-hall}
+\end{equation}
+
+For clarity, the finite flow argument can be carried out with integers.
+Set $Q=L_n$, and form a network with a source vertex $o$, the vertices
+$s\in\mathcal S_n$, the vertices $m\in[n]$, and a sink vertex $t$.
+The capacities are
+\[
+ o\longrightarrow s:\ Q\Pr(S=s),\qquad
+ s\longrightarrow m:\ Q\quad\text{when compatible},\qquad
+ m\longrightarrow t:\ Q/n.
+\]
+They are all integers. Indeed, each factor in
+\eqref{eq:semiprime-cap-probabilities}, multiplied by $p^{k_p}$, equals
+$(p-1)p^{k_p-e-1}$ for $e<k_p$, and equals $1$ for $e=k_p$;
+also $n\mid L_n$.
+
+Every cut has capacity at least $Q$. A cut crossing a compatibility edge
+already has capacity at least $Q$. Otherwise, if $A$ is the set of source
+states on the $o$ side, all of $\Gamma(A)$ must lie on that side as well.
+Its capacity is therefore at least
+\[
+ Q\bigl(1-\Pr(S\in A)\bigr)+\frac Qn|\Gamma(A)|\ge Q
+\]
+by \eqref{eq:semiprime-finite-weighted-hall}.
+The integer max-flow/min-cut theorem gives an integer flow of value $Q$.
+All arcs out of $o$ and all arcs into $t$ are saturated, since their total
+capacities are both $Q$. Dividing the flow on $s\to m$ by $Q$ produces a
+joint law of $(S,N)$ with the required source distribution, the uniform
+target distribution, and compatibility almost surely. In particular,
+the final transport does not require any irrational edge weights.
+
+Finally restore the uncapped source. Conditional on the coupled cap
+vector $X$, set $Z_p=X_p$ when $X_p<k_p$. When $X_p=k_p$, sample
+independently a geometric variable $G_p$ with
+$\Pr(G_p\ge a)=p^{-a}$, and set $Z_p=k_p+G_p$.
+These are exactly the conditional geometric tails. Together with
+\eqref{eq:semiprime-cap-probabilities}, they give the original product
+law of the entire vector $(Z_p)_{p\le n}$, preserving its mutual
+independence. Increasing the capped source exponents preserves the
+compatibility with $N$; in fact it preserves every deficit because the
+target exponent never exceeds $k_p$.
+If a deficit remains, the sum of its positive integer values is at most
+one, so there is exactly one deficient prime, with deficit one. The
+choice of $P$ stated in the theorem now gives $N\mid MP$.
+\end{proof}
+
+The full and empty upsets satisfy \eqref{eq:semiprime-hall-core}
+immediately. Hence the remaining proof may restrict to proper nonempty
+upsets. This criterion imposes no bound on their number of minimal
+generators, their prime support, their overlaps, or their exponents.
+
+
+\section{A reduction to a graph on primes}
+\label{sec:semiprime-reduction}
+
+Write $P^-(m)$ and $P^+(m)$ for the least and largest prime factors,
+and $\Omega(m)$ for the number of prime factors counted with
+multiplicity. Set $P^-(1)=\infty$ and $P^+(1)=1$.
+For a prime $p$, define
+\[
+ \alpha_p=\prod_{q<p}\left(1-\frac1q\right),\qquad
+ \Phi(y,p-)=\#\{m\le y:P^-(m)\ge p\}.
+\]
+Also define
+\[
+ C_p(y)=\#\{m\le y:P^-(m)\ge p,\ \Omega(m)\ge2\}.
+\]
+Thus, when $y\ge p$,
+\begin{equation}
+ C_p(y)=\Phi(y,p-)-1-\pi(y)+\pi(p-).
+ \label{eq:semiprime-composite-count}
+\end{equation}
+All counting functions at real arguments include the positive integers not
+exceeding that argument. We write $\pi(t)$ for the number of primes at
+most $t$ and $\vartheta(t)=\sum_{q\le t}\log q$; a minus sign, as in
+$\pi(t-)$ or $\vartheta(t-)$, denotes the left limit.
+
+For $x\ge1$, form a finite graph whose vertices are the primes at most
+$x$, with one edge $pq$ whenever $p\le q$ and $pq\le x$. The edge
+$p^2$ is a loop. Give vertex $p$ the capacity
+\begin{equation}
+ c_p(x)=\frac{x\alpha_p}{p}-C_p(x/p).
+ \label{eq:semiprime-capacity}
+\end{equation}
+Each edge has unit demand, to be divided nonnegatively between its endpoints;
+a loop assigns its entire unit to its only endpoint. A feasible fractional
+orientation means that the total assigned to each vertex is at most its
+capacity.
+
+\begin{theorem}[Semiprime reduction]
+\label{thm:semiprime-reduction}
+Suppose the graph with capacities \eqref{eq:semiprime-capacity} admits a
+feasible fractional orientation for every real $1\le x\le n$. Then
+Arratia's one-prime coupling exists at the cutoff $n$.
+\end{theorem}
+\begin{proof}
+By the Hall formulation, it suffices to prove
+$|C(U)\cap[n]|\le n\mu(U)$ for every proper nonempty divisibility upset
+$U$. Write integers as words of prime factors in nondecreasing order,
+with multiplicities included.
+
+A \emph{first-entry prefix} is a word with product $rp$ such that
+$r\notin U$, $rp\in U$, and $p\ge P^+(r)$; set $P^+(1)=1$.
+Every proper prefix of $r$ is outside $U$, since it divides $r$.
+For a first-entry prefix $rp\le n$, the event that the geometric source
+word begins with that prefix has probability
+\begin{equation}
+ \frac{\alpha_p}{rp}.
+ \label{eq:semiprime-cylinder-mass}
+\end{equation}
+Indeed, coordinates at primes below $p$ must equal their specified
+multiplicities, while the $p$ coordinate only needs to be at least its
+specified multiplicity. Two different first-entry prefixes cannot occur
+on the same word. Their cylinder events are therefore disjoint and are
+contained in $U$.
+
+Assign each integer $m\in C(U)\cap[n]$ to its unique first-entry prefix
+$rp$. There is at least one prime factor after that prefix: otherwise
+$m=rp$ and $m/p=r\notin U$, contrary to the core condition.
+
+First consider targets whose remaining word contains at least two factors.
+For a fixed prefix $rp$, the number of such targets is at most
+$C_p(n/(rp))$. This bound includes all possible composite remainders,
+whether or not their resulting targets satisfy the other core conditions.
+
+The other targets have the form $m=rpq$, with $p\le q$.
+The core condition, applied to deletion of $p$, gives $rq\in U$.
+Since $r\notin U$ and every prime factor of $r$ is at most $p\le q$,
+both $rp$ and $rq$ are first-entry prefixes with the same preceding word
+$r$. This observation includes the loop case $p=q$.
+
+For each fixed $r\notin U$ with $r\le n$, let
+\[
+ T_r=\{p\le n/r:p\text{ prime},\ p\ge P^+(r),\ rp\in U\}.
+\]
+The targets with exactly one remaining prime and preceding word $r$
+inject into the edges induced by $T_r$ in the graph at $x=n/r$.
+If the orientation is feasible, the number of those edges is at most
+$\sum_{p\in T_r}c_p(n/r)$: sum their unit demands, then bound each
+vertex's contribution by its total load in the full graph.
+After adding the composite-remainder bounds, the number of all core
+targets assigned to this $r$ is consequently at most
+\begin{align*}
+ \sum_{p\in T_r}\bigl(C_p(n/(rp))+c_p(n/r)\bigr)
+ &=n\sum_{p\in T_r}\frac{\alpha_p}{rp}.
+\end{align*}
+Finally sum over $r$. Disjointness of the first-entry cylinders and
+\eqref{eq:semiprime-cylinder-mass} show that the result is at most
+$n\mu(U)$, as required.
+\end{proof}
+
+This reduction imposes no restriction on the number of minimal generators,
+their degrees, their overlaps, or the number of primes involved. The graph
+condition is sufficient; the proof does not require it to be necessary.
+It is enough to verify integer $x$, because the graph and all rough counts
+are constant between consecutive integers and the capacities increase
+linearly with $x$.
+
+\section{An explicit fractional orientation}
+\label{sec:semiprime-explicit-orientation}
+Set $C=11/10$. For $p<q$, assign the following fractions of edge $pq$:
+\[
+ \text{to }q:\quad\frac{\alpha_q\log p}{C},\qquad
+ \text{to }p:\quad1-\frac{\alpha_q\log p}{C}.
+\]
+Assign a loop entirely to its vertex. These fractions lie in $[0,1]$.
+Indeed, the Euler product contains the reciprocals of all positive
+integers below $q$, so
+\[
+ \alpha_q^{-1}\ge H_{q-1}:=\sum_{m=1}^{q-1}\frac1m
+       \ge\log q>\log p.
+\]
+
+Write $y=x/p$ and $L=\log p$. If $p>\sqrt x$, then $C_p(y)=0$,
+there is no loop, and the load at $p$ is
+\[
+ \ell_p(x)=\frac{\alpha_p}{C}\vartheta(y)
+ <\frac{1.017}{C}\alpha_p y<c_p(x),
+\]
+using Rosser--Schoenfeld's global estimate
+$\vartheta(t)<1.01624t<1.017t$. Thus these vertices are handled at every
+cutoff without a finite check.
+
+For $p\le\sqrt x$, all primes smaller than $p$ are neighbors of $p$,
+and the load is exactly
+\begin{equation}
+ \ell_p(x)=\pi(y)-\pi(p-)
+       -\frac L C\sum_{p<q\le y}\alpha_q
+       +\frac{\alpha_p}{C}\vartheta(p-).
+ \label{eq:semiprime-exact-load}
+\end{equation}
+Combining this with \eqref{eq:semiprime-composite-count} shows that
+$\ell_p(x)\le c_p(x)$ is equivalent to the single arithmetic inequality
+\begin{equation}
+ \boxed{\quad
+ \Phi(y,p-)-y\alpha_p
+ \le1+\frac{\log p}{C}\sum_{p<q\le y}\alpha_q
+             -\frac{\alpha_p}{C}\vartheta(p-),
+ \quad y\ge p.\quad}
+ \label{eq:semiprime-master-inequality}
+\end{equation}
+The subsequent analytic and exact-arithmetic verifications concern
+precisely this inequality. For a fixed $p$, between consecutive integer
+values of $y$ its left side decreases linearly and its right side is
+constant. Hence integer $y$ suffice for every finite verification.
+
+
+\section{Explicit analytic inputs and conventions}
+\label{sec:semiprime-prime-inputs}
+
+All logarithms are natural. The functions $\pi(t)$ and
+$\vartheta(t)=\sum_{q\le t}\log q$ include the endpoint; a minus sign
+on a prime cutoff means that prime is excluded from the sieve, so
+$\Phi(x,p-)$ counts integers having no prime divisor smaller than $p$.
+We also write $\Phi(x,z)$ for the strict rough count with all prime
+divisors greater than a real $z$. Thus $\Phi(x,z-)$ includes a prime
+equal to $z$, when there is one. The integer $1$ is counted whenever the first argument is at least $1$.
+All terminating decimal constants used below denote exact rationals.
+We write $\gamma$ for the Euler--Mascheroni constant and $\varphi$ for
+Euler's totient function.
+
+The following explicit estimates suffice. Their ranges are recorded
+to make every use of a prime estimate explicit; the finite additional
+checks are supplied with the certificate.
+\begin{enumerate}
+\item Rosser--Schoenfeld~\cite{rough-RS1962} give
+\[
+ \vartheta(t)<1.01624t<1.017t\quad(t>0),\qquad
+ \sum_{q\le t}\frac{\log q}{q}<\log t\quad(t>1),
+\]
+and
+\[
+ \frac{t}{\log t}<\pi(t)\quad(t\ge17),\qquad
+ \pi(t)<1.256\frac{t}{\log t}\quad(t>1).
+\]
+Their product estimates are
+\begin{align}
+ \prod_{q\le t}\left(1-\frac1q\right)
+ &>\frac{e^{-\gamma}}{\log t}
+          \left(1-\frac1{2\log^2t}\right) &&(t\ge285),
+ \label{eq:proof-mertens-lower}\\
+ \prod_{q\le t}\left(1-\frac1q\right)
+ &<\frac{e^{-\gamma}}{\log t}
+          \left(1+\frac1{2\log^2t}\right) &&(t>1).
+ \label{eq:proof-mertens-upper}
+\end{align}
+For the strict product $\alpha_p$, the upper bound must therefore be
+multiplied by $p/(p-1)$. The lower bound can be used without that
+factor. We use $0.5614<e^{-\gamma}<9/16$; the accompanying rational
+series checks also verify these two elementary bounds.
+
+\item The sharper global estimate
+\begin{equation}
+ \vartheta(t)<(1+2.3\cdot10^{-8})t\qquad(t>0)
+ \label{eq:proof-sharp-theta-upper}
+\end{equation}
+follows from Lichtman--Pomerance~\cite[Proposition~2.1]{rough-LichtmanPomerance2018}
+for $t\ge1427$ and the exact checks of $\vartheta(q)<q$ at the
+$224$ primes below $1427$ in Appendix~\ref{sec:proof-certified-rough-base}.
+That proposition also gives
+\[
+ 0.05\sqrt t\le t-\vartheta(t)\le1.95\sqrt t
+ \qquad(1427\le t\le10^{19}).
+\]
+Its lower domain endpoint matters when taking left limits; the finite
+bootstrap below supplies its own exact check at the smaller primes.
+We also use
+\begin{equation}
+ |\vartheta(t)-t|\le\frac{0.2t}{\log^2t}
+ \qquad(t\ge3{,}594{,}641).
+ \label{eq:proof-theta-error}
+\end{equation}
+This bound appears in Dusart~\cite[Theorem~5.2]{rough-Dusart2010};
+an independent corrected proof is given in
+Broadbent--Kadiri--Lumley--Ng--Wilk~\cite[Corollary~11.2]{broadbent2021}.
+
+\item Dusart's prime-counting estimates give
+\begin{align}
+ \pi(t)&\ge \frac{t}{\log t-1} &&(t\ge5394),
+ \label{eq:proof-pi-denominator}\\
+ \pi(t)&\ge\frac{t}{\log t}
+       \left(1+\frac1{\log t}+\frac2{\log^2t}\right)
+       &&(t\ge88789),\label{eq:proof-pi-lower}\\
+ \pi(t)&\le\frac{t}{\log t}
+       \left(1+\frac1{\log t}+\frac{2.53816}{\log^2t}\right)
+       &&(t>1).\label{eq:proof-pi-upper}
+\end{align}
+See \cite{rough-Dusart2010} for
+\eqref{eq:proof-pi-denominator} and
+\cite[Corollary~5.2]{rough-Dusart2018} for the latter two bounds.
+Their validity despite the issue in an earlier zero-density argument
+is explained in \cite[p.~125, footnote~2]{rough-Fan2024}.
+
+\item The initial rough-number bound needed below is
+\[
+ \Phi(X,a-)\le .57163X/\log a
+ \quad(a\ge1000,\ a^2\le X\le a^3).
+\]
+Appendix~\ref{sec:proof-certified-rough-base} proves this estimate
+directly from the prime bounds above, with exact rational certificates.
+The use of real cutoffs in this estimate is important in
+the finite-prime Buchstab induction. That induction is supplied in
+Section~\ref{sec:semiprime-finite}, including its uniform error.
+\end{enumerate}
+
+\subsection{The explicit Selberg estimates used in the tails}
+For a prime $p\ge241$, let $L=\log p$.
+Appendix~\ref{sec:self-contained-selberg} proves the needed Selberg
+upper bound directly, including its weights, strict cutoffs, and both
+remainder constants. The formulation agrees with
+\cite[equations (5)--(9)]{rough-FanPomerance2023}.
+It gives the following two consequences for $\epsilon>0$ and appropriate $D$,
+provided the displayed value of $f$ is smaller than one:
+\begin{align}
+ \Phi(y,p-)&\le\frac{y\alpha_p}{1-f}+DL^2,
+ &f&=D^{-\epsilon}\prod_{q<p}
+       \left(1+\frac{q^{2\epsilon}-1}{q}\right),
+ &1<D<y;\label{eq:proof-selberg-all}\\
+ \Phi(y,p-)&\le\frac{y\alpha_p}{1-f}+\frac15DL^2,
+ &f&=D^{-\epsilon}\prod_{7\le q<p}
+       \left(1+\frac{q^{2\epsilon}-1}{q}\right),
+ &1<D<4y/15.\label{eq:proof-selberg-30}
+\end{align}
+For the first estimate, sieve all integers through $y$ by the primes
+less than $p$. For the second, start with integers coprime to $30$,
+whose count differs from $4y/15$ by at most $14/15$, and then sieve
+by the primes in $[7,p)$. The product of the omitted factors in the
+remainder estimate is $3/14$, giving $(14/15)(3/14)=1/5$.
+Omitting the endpoint prime $p$ only decreases that remainder.
+
+For clarity, the sieve denominator has the form
+\[
+ J=\sum_{\substack{d<\sqrt D\\d\mid\prod_{q\in\mathcal P}q}}
+           \frac1{\varphi(d)}.
+\]
+Writing $V=\prod_{q\in\mathcal P}(1-1/q)$, the elementary Rankin
+bound on the omitted terms gives $JV\ge1-f$. Thus the main term
+$X/J$ is at most $XV/(1-f)$, and in both choices $XV=y\alpha_p$.
+All subsequent choices verify $f<1$ and the stated restrictions on $D$.
+
+
+\section{The low-ratio region and a uniform tail}
+
+\subsection{The low-\texorpdfstring{$u$}{u} region of the semiprime orientation}
+\label{sec:semiprime-low-u}
+
+Write
+\[
+ \alpha_p=\prod_{q<p}(1-1/q),\qquad
+ c_p(x)=\frac{x\alpha_p}{p}-C_p(\lfloor x/p\rfloor),
+ \qquad C=\frac{11}{10}.
+\]
+For an edge $pq\le x$ with $p<q$, assign the fraction
+$\alpha_q\log p/C$ to $q$ and the remainder to $p$; assign a loop
+entirely to its vertex. These are valid fractions: the Euler product
+gives
+\[
+ \alpha_q^{-1}\ge\sum_{m<q}\frac1m\ge\log q,
+ \qquad 0\le\frac{\alpha_q\log p}{C}<\frac1C<1.
+\]
+
+In this subsection, put $y=x/p$ and $u=\log y/\log p$.
+
+\begin{proposition}[The range $1\le u\le2$]
+For every real $x\ge1$ and prime $p\ge241$ satisfying
+\[
+ p\le y:=x/p\le p^2,
+\]
+the load of this orientation at $p$ is strictly smaller than $c_p(x)$.
+\end{proposition}
+
+\begin{proof}
+Put $L=\log p$. The explicit Mertens lower bound of
+Rosser--Schoenfeld \cite[(3.25)]{rough-RS1962}, valid for real
+arguments at least $285$, and $e^{-\gamma}>2807/5000$ give, for every prime
+$q\ge285$,
+\[
+ \alpha_q\log q\ge e^{-\gamma}
+       \left(1-\frac1{2\log^2q}\right)
+ >\frac{2807}{5000}\frac{49}{50}
+ >\frac{11}{20}=\frac C2,
+\]
+because $\log q>5$. The remaining primes
+$241,251,257,263,269,271,277,281,283$ are checked directly:
+exact rational Euler products and rational lower bounds for their
+logarithms give $\alpha_q\log q>277/500>11/20$ in each case.
+These nine comparisons are included in the accompanying constants
+checker. Thus $\alpha_q\log q>0.55$ holds for every prime $q\ge241$.
+Use also the global estimate
+\cite[(3.32)]{rough-RS1962}
+$\vartheta(t)<1.01624t<1.017t$.
+
+For $q>p$, the elementary square inequality
+$(\log q/L-1)^2\ge0$ yields
+\[
+ 1-\frac L C\alpha_q
+ \le1-\frac{L}{2\log q}
+ \le\frac{\log q}{2L}.
+\]
+Since $p\le\sqrt x$, all primes below $p$ are neighbors of $p$.
+The exact load is
+\[
+ \ell_p=\pi(y)-\pi(p-)
+       -\frac L C\sum_{p<q\le y}\alpha_q
+       +\frac{\alpha_p}{C}\vartheta(p-).
+\]
+Using $\vartheta(p)=\vartheta(p-)+L$, the preceding pointwise
+inequality gives
+\[
+ \ell_p\le\frac12+\frac{\vartheta(y)}{2L}
+       +\left(\frac{\alpha_p}{C}-\frac1{2L}\right)
+          \vartheta(p-).
+\]
+The coefficient of $\vartheta(p-)$ is nonnegative. Therefore the
+global upper bound for $\vartheta$ applies to both occurrences.
+For $p\le y\le p^2$, one has $C_p(\lfloor y\rfloor)\le1$;
+the only possible such composite is $p^2$ at the right endpoint.
+Consequently
+\[
+ \begin{split}
+ c_p(x)-\ell_p
+ &\ge\left(\alpha_p-\frac{1.017}{2L}\right)(y-p)
+   +\alpha_p\left(1-\frac{1.017}{C}\right)p-\frac32\\
+ &\ge\frac{83}{2000}\frac p{\log p}-\frac32>\frac4{25}>0.
+ \end{split}
+\]
+The omitted coefficient of $y-p$ is positive, since
+$L\alpha_p>0.55>1.017/2$. Finally $p/\log p>40$ for $p\ge241$:
+the function $t/\log t$ increases for $t>e$, and
+$241/\log241>241/6>40$.
+\end{proof}
+
+The argument includes $y=p^2$ with its additional composite.
+Apart from the nine constant checks above, this proof is uniform
+throughout the parameter region.
+
+
+\subsection{A uniform orientation tail for primes at least 241}
+\label{sec:semiprime-tail-241}
+
+Retain $C=11/10$, put $L=\log p$, $u=\log y/L$, and assume
+$p\ge241$ and $u\ge15$. We prove
+\[
+ \Phi(y,p-)-y\alpha_p
+ \le 1+\frac L C\sum_{p<q\le y}\alpha_q
+       -\frac{\alpha_p}{C}\vartheta(p-).
+\]
+
+The Mertens bounds give
+\[
+ \alpha_q\log q>0.55\quad(q\ge241),\qquad L\alpha_p<0.6.
+\]
+The first bound was proved in the low-$u$ argument, including its
+nine-prime endpoint check. For the second, use
+\cite[(3.26)]{rough-RS1962}, valid for every real $x>1$, with the
+strict-prime factor explicitly:
+\[
+ L\alpha_p
+ <\frac9{16}\left(1+\frac1{2L^2}\right)\frac p{p-1}
+ <\frac9{16}\frac{51}{50}\frac{241}{240}<\frac35.
+\]
+
+Apply the unpresieved Selberg bound
+\eqref{eq:proof-selberg-all}, proved in
+Appendix~\ref{sec:self-contained-selberg}, with
+\[
+ D=\frac{y}{10u^2L^3},\qquad\epsilon=1/L.
+\]
+Here $1<D<y$: the logarithm of $D$ increases in $L\ge5$ and
+$u\ge15$, and at $(L,u)=(5,15)$ it is
+$75-\log10-2\log15-3\log5>62$.
+The prime $p$ is omitted from the sieving set, which only decreases
+the remainder bound. The resulting estimate is
+\[
+ \frac{\Phi(y,p-)}y
+ \le\frac{\alpha_p}{1-f}+\frac1{10u^2L},\qquad
+ f=D^{-1/L}\prod_{q<p}
+                \left(1+\frac{q^{2/L}-1}{q}\right).
+\]
+Rosser--Schoenfeld's $\sum_{q\le t}\log q/q<\log t$ for every
+$t>1$ \cite[(3.24)]{rough-RS1962}, together with
+$e^{2s}-1\le(e^2-1)s$ for $0\le s\le1$, gives
+\[
+ \log f
+ \le-u+\frac{\log10+2\log u+3\log L}{L}+e^2-1
+ <7.862-u+0.4\log u.
+\]
+Here $L>5$; the expression involving $L$ decreases for $L\ge5$
+in the stated range. At $u=15$ this upper bound implies
+$u^2f<0.6$, and $u^2f$ decreases thereafter because
+$2.4/u-1<0$. Thus
+\[
+ u^2\frac f{1-f}<\frac{225}{374}<0.602,
+ \qquad
+ u^2\frac L y\bigl(\Phi(y,p-)-y\alpha_p\bigr)
+ <0.6\cdot0.602+0.1=0.4612.
+\]
+
+On the other hand, $\pi(y)>y/\log y$ for $y\ge17$,
+$\pi(p)<1.256p/L$ for $p>1$, and
+$\vartheta(p-)<1.017p$ follow from
+\cite[(3.5), (3.6), (3.32)]{rough-RS1962} and imply
+\[
+ \begin{split}
+ \frac L y\left[\frac L C\sum_{p<q\le y}\alpha_q
+            -\frac{\alpha_p}{C}\vartheta(p-)\right]
+ &\ge\frac{0.55}{Cu^2}
+ -\left(\frac{0.55\cdot1.256}{Cu}
+        +\frac{0.6\cdot1.017}{C}\right)p^{1-u}\\
+ &>\frac{0.4999}{u^2}.
+ \end{split}
+\]
+Indeed the coefficient in parentheses is smaller than one, and
+$u^2p^{1-u}\le225/241^{14}<10^{-4}$.
+The final rational margin is
+$0.4999-0.4612=387/10000>0$. This proves the orientation inequality,
+even without its positive constant $1$.
+
+
+\section{An explicit middle range for the semiprime orientation}
+\label{sec:semiprime-middle-large}
+Write $\Phi(x,z-)=\#\{m\le x:P^-(m)\ge z\}$, allowing a real
+cutoff $z$, and put $L=\log z$, $u=\log x/L$. The following estimates
+supply the middle range in the large-prime orientation argument.
+
+\begin{proposition}[A sharper Buchstab bootstrap]
+For $z\ge10^8$,
+\begin{align}
+ \Phi(x,z-)&\le .568\,x/L &&(2\le u\le3),\label{eq:orientation-base-568}\\
+ \Phi(z^3,z-)&\le .5656\,z^3/L,\label{eq:orientation-base-endpoint}\\
+ \Phi(x,z-)&\le .5663\,x/L &&(3\le u\le9).
+ \label{eq:orientation-middle-5663}
+\end{align}
+Every terminating decimal in this section is an exact rational constant.
+\end{proposition}
+
+\begin{proof}
+Put $A=2.53816$, $\beta=2.3\cdot10^{-8}$, and $B=1+\beta$.
+We use the following explicit prime estimates:
+\begin{align*}
+ \frac t{\log t}\left(1+\frac1{\log t}+\frac2{\log^2t}\right)
+ &\le\pi(t)\le
+ \frac t{\log t}\left(1+\frac1{\log t}+\frac A{\log^2t}\right),\\
+ t\left(1-\frac{.2}{\log^2t}\right)&\le\vartheta(t)\le Bt
+ \qquad(t\ge10^8).
+\end{align*}
+The prime-counting estimates are Corollary~5.2 of Dusart
+\cite{rough-Dusart2018}; their validity is independently discussed
+in Fan \cite[p.~125, footnote~2]{rough-Fan2024}.
+The upper Chebyshev estimate is
+\eqref{eq:proof-sharp-theta-upper}, derived from
+Lichtman--Pomerance and the stated finite small-prime checks.
+The lower one is
+Dusart's Theorem~5.2 \cite{rough-Dusart2010}, with a corrected
+independent proof in \cite[Corollary~11.2]{broadbent2021}.
+
+First suppose $2\le u\le3$. Set $s=\pi(\sqrt x)$ and $r=\pi(z-)$.
+Counting rough primes and semiprimes gives
+\begin{equation}
+ \Phi(x,z-)\le\pi(x)-\frac{s^2}2+\frac s2
+ +\frac{r^2}2-\frac{3r}2+2
+ +\sum_{z\le q\le\sqrt x}\pi(x/q).
+ \label{eq:orientation-exact-base}
+\end{equation}
+The constant $2$ includes the integer $1$ and the possible cube $z^3$
+when $z$ is prime. For $k=1,2,3$, the function
+\[
+ f_k(t)=\frac1{t\log t\,\log^k(x/t)}
+\]
+is decreasing on $[z,\sqrt x]$, because
+$t f_k'(t)/f_k(t)=-1-1/\log t+k/\log(x/t)<0$.
+Consequently, partial summation and
+$\vartheta(z-)\ge z(1-.2/L^2)-L$ give
+\[
+ \sum_{z\le q\le\sqrt x}\frac1{q\log^k(x/q)}
+ \le B\int_z^{\sqrt x}\frac{dt}{t\log t\,\log^k(x/t)}
+       +\frac d{L\{L(u-1)\}^k},\qquad
+ d=\beta+\frac{.2}{L^2}+Le^{-L}.
+\]
+Define
+\begin{align*}
+ I_1(u)&=\frac{\log(u-1)}u,\\
+ I_2(u)&=\frac{\log(u-1)+1-(u-1)^{-1}}{u^2},\\
+ I_3(u)&=\frac{\log(u-1)+4-u/(u-1)-u^2/[2(u-1)^2]}{u^3}.
+\end{align*}
+The displayed integral, multiplied by $L$, equals $I_k(u)/L^{k-1}$.
+Dropping $-3r/2$ in \eqref{eq:orientation-exact-base} and substituting
+the prime estimates therefore yields
+\begin{align}
+ \frac{L\Phi(x,z-)}x\le{}&
+ \frac1u\left(1+\frac1{uL}+\frac A{u^2L^2}\right)
+ -\frac2{u^2L}\left(1+\frac2{uL}+\frac8{u^2L^2}\right)^2\notag\\
+ &+\frac{e^{-uL/2}}u\left(1+\frac2{uL}+\frac{4A}{u^2L^2}\right)
+ +\frac{e^{-(u-2)L}}{2L}\left(1+\frac1L+\frac A{L^2}\right)^2
+ +2Le^{-uL}\notag\\
+ &+B\left(I_1+\frac{I_2}L+\frac{AI_3}{L^2}\right)
+ +d\left(\frac1{L(u-1)}+\frac1{L^2(u-1)^2}
+                  +\frac A{L^3(u-1)^3}\right).
+ \label{eq:orientation-base-formula}
+\end{align}
+
+Here is a short verification uniform over the unbounded range of $L$.
+Let $W=5/92$, so $1/L<W$, and set
+\[
+ c_1(u)=\frac{-1+B\{\log(u-1)+1-(u-1)^{-1}\}}{u^2}.
+\]
+After expanding the negative square in
+\eqref{eq:orientation-base-formula}, the coefficient of $L^{-1}$ is
+$c_1(u)$. The coefficient of $L^{-2}$ is negative: its numerator is
+\[
+ A-8+BA\left\{\log(u-1)+4-\frac u{u-1}
+                         -\frac{u^2}{2(u-1)^2}\right\},
+\]
+which is increasing on $[2,3]$ and, at $u=3$, equals
+$A-8+BA(\log2+11/8)<0$. All remaining coefficients arising from that
+square are negative. Also,
+\[
+ d<.000591,\qquad
+ \frac W2(1+W+AW^2)^2<.03064.
+\]
+The $d$ term is at most $.000591W(1+W+AW^2)$;
+the additional term $\beta I_1$ is at most $\beta\log2/2$;
+and the positive square-root and constant terms total less than
+$6\cdot10^{-9}$. Together these are less than $.000035$. Thus
+\begin{equation}
+ \frac{L\Phi(x,z-)}x\le
+ \omega(u)+W\max\{c_1(u),0\}+.000035
+             +.03064e^{-18.4(u-2)},
+ \label{eq:orientation-base-envelope}
+\end{equation}
+where $\omega(u)=(1+\log(u-1))/u$ on $[2,3]$.
+The function $c_1$ is increasing, as its derivative has positive
+numerator
+\[
+ 2+B\left\{-1+\frac4{u-1}+\frac1{(u-1)^2}-2\log(u-1)\right\}.
+\]
+The four rows below bound the three variable terms on the right of
+\eqref{eq:orientation-base-envelope}; each row gives a total below
+$.568$ after adding $.000035$.
+\[
+\begin{array}{c|c|c|c}
+ u&\omega(u)&\max\{c_1(u),0\}&e^{-18.4(u-2)}\\\hline
+ {[2,2.1]}&1.096/2.1&0&1\\
+ {[2.1,2.5]}&.562187&0&.159\\
+ {[2.5,2.9]}&.567144&.013739&.000102\\
+ {[2.9,3]}&.566157&.021461&.000102
+\end{array}
+\]
+For the global bound on $\omega$, its maximum $w$ satisfies
+$we^w=1$, whereas $.567144e^{.567144}>1$.
+At $u=3$ itself, using $\log2<.693148$ and
+$e^{-18.4}<1.021\cdot10^{-8}$ in
+\eqref{eq:orientation-base-envelope} gives a value below $.5656$.
+This proves \eqref{eq:orientation-base-568} and
+\eqref{eq:orientation-base-endpoint}.
+All elementary numerical inequalities just used are verified by
+rational Taylor series in the accompanying program
+\path{semiprime_middle_constants.py}; no floating-point sign
+is used in that verification.
+
+For the bootstrap, the same partial summation gives, for
+$10^8\le a\le b$,
+\[
+ \sum_{a\le q<b}\frac1{q\log q}
+ \le B\left(\frac1{\log a}-\frac1{\log b}\right)
+       +\frac{\delta(a)}{\log a},\qquad
+ \delta(a)=\frac\beta{\log a}+\frac{.2}{\log^3a}+\frac1a
+ <\delta_0:=.0000322.
+\]
+Put $c=.568$, $b_0=.5656$, and $h=.5663$.
+We use the half-open version of Buchstab's identity,
+\[
+ \Phi(x,a-)=\Phi(x,b-)+\sum_{a\le q<b}\Phi(x/q,q-)
+ \qquad(a\le b).
+\]
+Thus the cutoff prime, when present, belongs to the first term and is
+not counted again in the sum. For $3\le u\le4$, take $b=x^{1/3}$.
+Every inner ratio lies in $[2,3]$, so
+\[
+ \frac{L\Phi(x,z-)}x
+ \le\frac{3b_0}u+Bc\left(1-\frac3u\right)+c\delta_0
+ \le\frac{3b_0+c}4+c(\beta+\delta_0)<h.
+\]
+For $4\le u\le9$, split the Buchstab sum at $x^{1/4}$ and
+$x^{1/3}$. Assuming the $h$ bound for inner ratios from $3$ to
+$u-1$, the lower part uses $h$ and the upper part uses $c$. Therefore
+\begin{align*}
+ \frac{L\Phi(x,z-)}x
+ &\le\frac{3b_0}u+Bh\left(1-\frac4u\right)
+       +\frac{Bc}u+h\delta_0+\frac{4c}u\delta_0\\
+ &\le h+\frac{3b_0+c-4h}u+(h+c)(\beta+\delta_0)\\
+ &\le h-\frac{.0004}9+(h+c)(\beta+\delta_0)<h.
+\end{align*}
+Induction on the unit intervals $[4,5],\ldots,[8,9]$ proves
+\eqref{eq:orientation-middle-5663}.
+\end{proof}
+
+
+\subsection{Comparison with the orientation budget}
+Assume now that $z=p\ge10^8$ is prime, put $y=x$ in the preceding
+bounds, and let $C=11/10$. For every $u=\log y/\log p\ge2$, the
+Rosser--Schoenfeld estimates give
+\[
+ L\alpha_p\ge a_0:=.5614\left(1-\frac1{2(18.4)^2}\right),
+ \qquad L\alpha_p<.564,\qquad
+ \alpha_q\ge\frac{.56}{\log q}\quad(q\ge p).
+\]
+Combining $\pi(y)>y/\log y$, $\pi(p)<1.256p/L$, and
+$\vartheta(p-)<1.017p$ yields
+\begin{align*}
+ \frac Ly\left\{\frac L C\sum_{p<q\le y}\alpha_q
+       -\frac{\alpha_p}C\vartheta(p-)\right\}
+ &\ge \frac{.56}{Cu^2}
+ -\left(\frac{.56\cdot1.256}{Cu}
+                +\frac{.564\cdot1.017}C\right)\frac py\\
+ &>\frac{G}{u^2},\qquad G:=\frac{.56}C-.0001.
+\end{align*}
+Indeed, the coefficient of $p/y$ is below $1$, and
+$u^2p^{1-u}\le4/p\le4\cdot10^{-8}<.0001$.
+The two exact rational comparisons
+\[
+ .568<a_0+\frac G9,\qquad
+ .5663<a_0+\frac G{81}
+\]
+now prove
+\[
+ \Phi(y,p-)-y\alpha_p
+ \le1+\frac L C\sum_{p<q\le y}\alpha_q
+             -\frac{\alpha_p}C\vartheta(p-)
+\]
+throughout $2\le u\le9$: use the first comparison for $2\le u\le3$
+and the second for $3\le u\le9$. The positive constant $1$ is not
+needed in these ranges.
+
+
+\subsection{The large-\texorpdfstring{$u$}{u} range of the explicit orientation}
+\label{sec:semiprime-large-u}
+Write
+\[
+ \alpha_p=\prod_{q<p}(1-1/q),\qquad L=\log p,\qquad
+ u=\frac{\log y}{L},\qquad C=\frac{11}{10}.
+\]
+In this subsection assume $p\ge10^8$ and $u\ge9$. We prove the
+orientation inequality
+\begin{equation}
+ \Phi(y,p-)-y\alpha_p
+ \le 1+\frac{L}{C}\sum_{p<q\le y}\alpha_q
+             -\frac{\alpha_p}{C}\vartheta(p-).
+ \label{eq:semiprime-large-u-target}
+\end{equation}
+The letters $p,q$ denote primes. All decimal constants in this proof
+are terminating rationals.
+
+The Rosser--Schoenfeld product bounds give, in this range,
+\[
+ \alpha_q\ge\frac{0.56}{\log q}\quad(q\ge p),\qquad
+ L\alpha_p<0.564.
+\]
+Use also $\pi(y)>y/\log y$, $\pi(p)<1.256p/L$, and
+$\vartheta(p-)<1.017p$. Consequently
+\begin{align*}
+ \frac{L}{y}\left[
+  \frac L C\sum_{p<q\le y}\alpha_q
+       -\frac{\alpha_p}{C}\vartheta(p-)\right]
+ &\ge \frac{0.56}{C u^2}
+   -\left(\frac{0.56\cdot1.256}{C u}
+                    +\frac{0.564\cdot1.017}{C}\right)\frac p y\\
+ &>\frac{0.56/C-0.0001}{u^2}.
+ \tag{G1}
+\end{align*}
+For the last estimate it is enough to use $u\ge2$, $p\ge10^8$,
+and the fact that $u^2p^{1-u}$ decreases in both variables on this
+range. Its maximum is $4\cdot10^{-8}$, and the displayed coefficient
+is less than one.
+
+For the rough count apply the pre-sieved Selberg estimate
+\eqref{eq:proof-selberg-30}, proved in
+Appendix~\ref{sec:self-contained-selberg}, with initial modulus $30$,
+using
+\[
+ z=23/20,\qquad \epsilon=z/L,\qquad
+ D=\frac{y}{5u^2L^3}.
+\]
+It yields
+\[
+ \frac{\Phi(y,p-)}y
+ \le\frac{\alpha_p}{1-f}+\frac1{25u^2L},\qquad
+ f=D^{-\epsilon}\prod_{7\le q<p}
+                  \left(1+\frac{q^{2\epsilon}-1}{q}\right).
+\]
+These parameters satisfy $1<D<4y/15$: the lower bound follows from
+$\log D=uL-\log5-2\log u-3\log L>150$ at the lower corner
+$(u,L)=(9,18.4)$ and its increase in each variable; the upper bound
+is immediate from $5u^2L^3>15/4$.
+
+For completeness, the prime-sum estimate needed here has a short
+derivation. Put $a=2z/L<1/8$ and
+$I(v)=\int_0^v(e^t-1)t^{-1}\,dt$. The function
+\[
+ w(t)=\frac{t^a-1}{t\log t}=\int_0^a t^{s-1}\,ds
+\]
+decreases for $t\ge2$. Partial summation with
+$\vartheta(t)<1.017t$ therefore gives
+\[
+ \sum_{q<p}\frac{q^a-1}{q}
+ \le1.017\left[I(2z)-I(a\log2)
+                  +\frac{e^{a\log2}-1}{\log2}\right].
+\]
+The terms after $I(2z)$ are harmless after removing the primes
+$2,3,5$. Indeed, $I(a\log2)\ge a\log2$, while
+$(e^{a\log2}-1)/\log2\le a2^a<1.1a$.
+The bounds $\log2>.69$ and $\log3>1.09$ show that this correction,
+including its factor $1.017$, is less than $.417a$, whereas the
+removed $2$- and $3$-terms alone exceed
+$a(\log2/2+\log3/3)>.708a$.
+Using $\log(1+t)\le t$ in the product defining $f$ now proves
+\[
+ \log f\le -zu+\frac zL(\log5+2\log u+3\log L)+1.017I(2.3).
+ \tag{G2}
+\]
+Here $L>18.4$, $I(2.3)<4.745$, and the right side decreases with
+$L\ge18.4$. At $u=9$, the elementary bounds
+$\log5<1.610$, $\log9<2.198$, and $\log18.4<2.913$ give
+\[
+ \log f< -\frac{23}{20}\,9
+  +\frac{23}{368}(1.610+2\cdot2.198+3\cdot2.913)
+  +1.017\cdot4.745
+ =-4.6027725<-\log99.
+\]
+The upper bound on $u^2f$ decreases for $u\ge9$: its logarithmic
+derivative is at most $2.125/u-1.15<0$. The same is true of $f$.
+Thus
+\[
+ u^2\frac f{1-f}<\frac{81}{98}\qquad(u\ge9).
+\]
+It follows that
+\begin{align*}
+ \frac{L}{y}\bigl(\Phi(y,p-)-y\alpha_p\bigr)
+ &<\frac1{u^2}\left(0.564\frac{81}{98}+\frac1{25}\right)\\
+ &<\frac{0.56/(11/10)-0.0001}{u^2}.
+ \tag{G3}
+\end{align*}
+The last strict comparison is rational; its margin is
+$15241/5390000>0$. Combining (G1) and (G3) proves
+\eqref{eq:semiprime-large-u-target}, even without using its positive
+constant $1$.
+
+The independent arithmetic file
+\path{root/semiprime_large_u_constants.py}
+checks the displayed logarithmic, exponential, and rational comparisons
+with outward rational bounds.
+
+
+\section{Exact finite-parameter certificates for the semiprime orientation}
+\label{sec:semiprime-finite}
+
+Put $C=11/10$, $\alpha_p=\prod_{q<p}(1-1/q)$, and
+$\vartheta(t)=\sum_{q\le t}\log q$.  The orientation condition to be
+verified, for a prime $p$ and $y\ge p$, is
+\begin{equation}\label{eq:finite-orientation-target}
+ \Phi(y,p-)-y\alpha_p
+ \le 1+\frac{\log p}{C}\sum_{p<q\le y}\alpha_q
+          -\frac{\alpha_p\vartheta(p-)}{C}.
+\end{equation}
+All sums indexed by $p,q$ in this section are over primes.  The source
+Euler products and logarithms are bounded outward; no floating-point
+comparison is used to establish a certificate.
+
+\subsection{A complete base through \texorpdfstring{$10^8$}{100,000,000}}
+
+The program \path{semiprime_alpha_exact.cpp} verifies
+\eqref{eq:finite-orientation-target} whenever $p y\le10^8$, $y\ge p$,
+and $y$ is an integer.  For fixed $p$, the rough count and the weighted
+prime sum are constant between consecutive integers, while the slack in
+\eqref{eq:finite-orientation-target} increases linearly with $y$.
+Consequently the integer checks cover all real $y$ in the same region.
+
+The directed scale is $D=10^{14}$.  If $a_p^-,a_p^+$ enclose $D\alpha_p$,
+their updates at a prime are the floor and ceiling of multiplication by
+$(p-1)/p$.  Let $s^-(t)=\sum_{q\le t}a_q^-$; differences of these prefix
+sums are sums of lower bounds, rather than differences of unrelated
+interval estimates.  Logarithms are enclosed using
+\[
+ \log z=2\sum_{j=0}^{39}\frac{w^{2j+1}}{2j+1}
+       +\mathcal R,\qquad w=\frac{z-1}{z+1},\quad 1\le z\le2.
+\]
+Every multiplication and division is rounded in its indicated direction.
+The omitted positive tail is less than $D^{-1}$.  Powers of two reduce
+arbitrary integer arguments to this interval.
+
+The tested integer inequality is
+\[
+ 11D\{D(1-\Phi(y,p-))+y a_p^-\}
+ +10\ell_p^-\{s^-(y)-s^-(p)\}
+ -10a_p^+\vartheta_p^+\ge0,
+\]
+where $\ell_p^-\le D\log p$ and
+$\vartheta_p^+\ge D\vartheta(p-)$.  All intermediates fit signed
+128-bit integers at the stated cutoff.  The complete run made
+$242{,}570{,}204$ comparisons.  Its smallest displayed slack was
+$0.042134\ldots$, at $(p,y)=(7,7)$; the decision itself uses the integer
+numerator, not this display value.
+
+For graph vertices $p>\sqrt{x}$, the orientation load is
+$\alpha_p\vartheta(\lfloor x/p\rfloor)/C\le x\alpha_p/p$ by the global
+bound $\vartheta(t)<1.017t<Ct$.  Thus the base certificate also establishes
+the whole semiprime orientation graph for every $x\le10^8$.
+
+\subsection{Finite prime blocks and an unbounded arithmetic range}
+
+The remaining finite-prime computation uses $3{,}041$ consecutive blocks
+of primes from $7$ through $99{,}999{,}989$.  A block has endpoints
+$p_0\le p_1$. We write $a_-$ for a lower bound on
+$\alpha_{p_1}$ and $a_+$ for an upper bound on $\alpha_{p_0}$.
+For every prime $p$ in the block and every integer $y\in[A,B]$, the right
+side of \eqref{eq:finite-orientation-target}, after division by $y$, is
+at least
+\begin{equation}\label{eq:block-orientation-target}
+ T(A,B)=\frac{L_0}{C}\,b(B)
+       \left(\frac1{\log B-1}-\frac{\pi(p_1)}A\right)
+       -\frac{1.017a_+p_1}{CA}+\frac1B,
+\end{equation}
+where $L_0\le\log p_0$ and
+\[
+ b(B)=\frac{0.5614}{\log B}
+             \left(1-\frac1{2\log^2 B}\right)
+       \le\prod_{q\le y}(1-1/q).
+\]
+In the actual checker, each occurrence of $\log B$ is replaced by
+the interval endpoint appropriate to its sign and monotonicity.  The parenthesis in
+\eqref{eq:block-orientation-target} is checked to be nonnegative.
+The inequality follows from $\pi(y)\ge y/(\log y-1)$, valid here because
+$y\ge5394$, and from retaining only transferred primes $q>p_1$.
+It also uses $\vartheta(p-)\le1.017p_1$.
+
+The checker usually compares $T(A,B)$ with upper bounds on
+$\Phi(y,p_0-)/y-a_-$, which dominate
+$\Phi(y,p-)/y-\alpha_p$.  One point-block exception uses exact
+inclusion--exclusion cancellation, as specified below.  Three general
+families of rough-number bounds are used.  First, pre-sieving by $2,3,5$
+and applying even Bonferroni
+truncation gives
+\[
+ \Phi(y,p_0-)\le
+ \frac4{15}\left(\sum_{j=0}^k(-1)^j e_j\right)y
+ +\frac{14}{15}\sum_{j=0}^k\binom mj,
+ \qquad k\ \text{even},
+\]
+where $m=\pi(p_0)-4$ and $e_j$ is the elementary symmetric sum of degree
+$j$ in $\{1/q:7\le q<p_0\}$.  The discrepancy of the count of integers
+coprime to $30$ is at most $14/15$.  Second, the exact factor-count
+certificate in Subsection~\ref{sec:finite-six-replacement} proves
+$\Phi(y,p_0-)\le0.6y/\log p_0$ on all $251$ stored intervals that
+use this bound. These are point blocks with $107\le p_0=p_1\le997$
+and $B<p_0^4$.
+Third, the directly certified base constant $0.57163$ from
+Appendix~\ref{sec:proof-certified-rough-base} on the initial Buchstab
+range is iterated with the directed relative loss
+\[
+ \delta=\max\left\{\frac{1.95}{\lfloor\sqrt{p_0}\rfloor L_0},10^{-4}\right\}
+ \quad(p_0\ge1000).
+\]
+For a point block $p_0=p_1=p<241$, complete inclusion--exclusion can
+also be used.  Its main term is the \emph{exact} $y\alpha_p$, so
+\[
+ \frac{\Phi(y,p-)}y-\alpha_p
+ \le \frac{\lceil(14/15)2^m\rceil}{y}.
+\]
+This option cancels the true product directly and does not replace it
+by the rounded lower endpoint $a_-$.  The point-block guard is therefore
+essential.  It is used in one accepted interval, namely $p=11$ and
+$9{,}090{,}910\le y\le45{,}949{,}729{,}863{,}572{,}160$.
+
+The following lemma supplies the full iteration statement used by the
+finite verifier, including uniformity over every prime encountered in
+later Buchstab steps.
+
+\paragraph{Uniform rough-number lemma.}
+Let $p_0\ge1000$ be prime and set
+\[
+ d_0=\max\left\{\frac{1.95}{\sqrt{p_0}\log p_0},10^{-4}\right\}.
+\]
+For each integer $k\ge3$, every real threshold $a\ge p_0$, and
+$2\le\log X/\log a<k$, one has
+\begin{equation}\label{eq:uniform-finite-bootstrap}
+ \Phi(X,a-)\le0.57163(1+d_0)^{k-3}\frac{X}{\log a}.
+\end{equation}
+The statement with $d_0$ replaced by the larger directed value $\delta$
+above is therefore valid as well.
+
+To prove the lemma, use the base estimate
+$\Phi(X,a-)\le0.57163X/\log a$ for real $a\ge1000$ and
+$a^2\le X<a^3$, proved directly in
+Lemma~\ref{lem:proof-certified-rough-base} for real thresholds, including
+the endpoint $X=a^3$.
+Partial summation, with its error verified below, gives for primes
+$a\le b\le a^{4/3}$,
+\begin{equation}\label{eq:prime-reciprocal-bootstrap}
+ \sum_{a\le r\le b}\frac1{r\log r}
+ \le\frac1{\log a}-\frac1{\log b}+\frac{d_0}{\log a}
+ \qquad(a\ge p_0).
+\end{equation}
+Here is a uniform verification of its error term, with the initial
+endpoint range handled explicitly.  For every prime
+$1000\le a\le1433$, the program
+\path{semiprime_bootstrap_endpoint_repair.py} directly verifies
+\[
+ \sum_{a\le r\le b}\frac1{r\log r}
+       +\frac1{\log b}-\frac1{\log a}
+ \le\frac{1.95}{\lceil\sqrt a\rceil\log^2a}
+ \le\frac{1.95}{\sqrt a\log^2a}
+\]
+for all primes $b$ with $a\le b$ and $b^3\le a^4$.
+There are $59$ starting primes and $78{,}867$ endpoint pairs.
+The checker uses its own outward integer logarithm enclosures at
+scale $10^{40}$ and an $80$-term series; the independent interval
+replay repeats these inequalities using a different logarithm helper.
+The smallest certified margin exceeds $0.000327266$, at
+$(a,b)=(1423,1627)$.  This finite check avoids extending a
+left-limit Chebyshev estimate beyond its published domain.
+
+If $1433<a\le10^{14}$, then $b\le a^{4/3}<10^{19}$.
+Lichtman--Pomerance \cite[Proposition~2.1]{rough-LichtmanPomerance2018}
+give
+\[
+ 0.05\sqrt t\le t-\vartheta(t)\le1.95\sqrt t
+       \qquad(1427\le t\le10^{19}).
+\]
+Taking a left limit at $a>1433$ gives
+$a-\vartheta(a-)\le1.95\sqrt a$, while
+$\vartheta(t)\le t$ throughout $[a,b]$.
+Applying partial summation to
+$1/(t\log^2t)$ bounds the excess in
+\eqref{eq:prime-reciprocal-bootstrap} by
+$1.95/(\sqrt a\log^2a)$, at most $d_0/\log a$.
+If $a>10^{14}$, the corrected explicit estimate
+$|\vartheta(t)-t|\le0.2t/\log^2t$
+\cite[Corollary~11.2]{broadbent2021}, valid for $t\ge3594641$,
+instead bounds the excess by
+\[
+ \frac{0.2}{3\log^3a}+\frac{0.5}{\log^4a}
+                   +\frac1{a\log a}.
+\]
+The last term allows the omitted endpoint prime.  Since $\log a>32$,
+the corresponding relative error is less than
+$0.2/(3\cdot32^2)+0.5/32^3+10^{-14}<10^{-4}$.
+
+Finally use Buchstab's identity at $z=X^{1/k}$:
+\[
+ \Phi(X,a-)=\Phi(X,z)+
+       \sum_{a\le r\le z}\Phi(X/r,r-).
+\]
+If $k\le\log X/\log a<k+1$, all inner arguments have ratio in
+$[2,k)$.  The threshold term follows by applying the induction
+hypothesis to $z+\varepsilon$ and taking a right limit at ratio $k$.
+Let $q_0$ be the first prime at least $a$.  If $q_0>z$, the sum is
+empty and $1/\log z\le1/\log a$.  Otherwise, let $b$ be its last
+prime.  Then $b\le z\le a^{1+1/k}\le q_0^{4/3}$, and
+\eqref{eq:prime-reciprocal-bootstrap} gives
+\[
+ \frac1{\log z}+\sum_{a\le r\le z}\frac1{r\log r}
+ \le\frac{1+d_0}{\log q_0}\le\frac{1+d_0}{\log a}.
+\]
+This incurs a factor at most $1+d_0$ and proves the induction without
+any assertion about gaps between primes.
+For each interval upper endpoint $B$, the finite verifier uses the
+least integer $k\ge3$ with $B<p_0^k$.
+
+The generated records cover, without gaps, every integer interval
+\[
+ \max\left\{p_0^2,5394,
+          \left\lceil\frac{100000001}{p_1}\right\rceil\right\}
+ \le y\le p_1^{16}-1.
+\]
+There are $14{,}458$ accepted intervals.  They cover every case with
+$7\le p<10^8$, $y\ge p^2$, $py>10^8$, and $y<p^{16}$.
+
+\subsection{The tails for primes below 241}
+
+For a prime $p<241$, let $i=\pi(p-)$.  Complete inclusion--exclusion gives
+\[
+ \Phi(y,p-)-y\alpha_p\le2^i.
+\]
+Discarding all transferred primes $q\le241$ and using
+$\alpha_q\log q>0.55$ for $q>241$ gives
+\[
+ \frac{\log p}{C}\sum_{p<q\le y}\alpha_q
+ \ge \frac{\log p}{2}
+       \left\{\frac{y}{\log^2 y}-\frac{53}{\log y}\right\}.
+\]
+The expression in braces increases for $y>e^2$.  Moreover
+$\alpha_p\vartheta(p-)/C\le1.017p/C$.  The program
+\path{semiprime_small_tails.py} checks with rational log enclosures
+that
+\[
+ 1-2^i+\frac{\log p}{2}
+       \left\{\frac{Y}{\log^2 Y}-\frac{53}{\log Y}\right\}
+       -\frac{1.017p}{C}>0.
+\]
+Here $Y=p^{16}$ for $p\ge7$, and
+$Y=\lceil100000001/p\rceil$ for $p=2,3,5$.  All $52$ checks pass and
+therefore establish all corresponding infinite tails. For $p=2,3,5$,
+the integer tail starts immediately after the last integer covered by
+the complete finite base. For $7\le p<241$, it starts at $p^{16}$,
+immediately after the required block range $y<p^{16}$. Thus these
+interfaces leave no integer uncovered.
+
+\subsection{Independent reconstruction and scope}
+
+The snapshot scale is $10^{30}$.  The independent Python replay
+reconstructs all $5{,}761{,}455$ primes up to $10^8$, all $4{,}856$
+directed product and symmetric-sum snapshots, every block endpoint, all
+$14{,}458$ interval inequalities, and the $52$ small-prime tails.
+It does not import the producer's interval-acceptance function.  The
+remaining analytic regions are the low-$u$ estimate for $p\ge241$,
+the tail for $p\ge241$ and $u\ge15$, the middle range
+$p\ge10^8$, $2\le u\le9$, and the sharper tail for
+$p\ge10^8$, $u\ge9$. Together these regions establish the universal
+orientation inequality; the finite certificate alone is not a
+substitute for those analytic arguments.
+
+
+\subsection{A finite replacement for the remaining 0.6 bounds}
+\label{sec:finite-six-replacement}
+
+The parameter certificate above contains $251$ intervals labelled
+\texttt{global\_0.6}.  The label is retained for reproducibility, but no
+published rough-number bound is needed to validate these intervals.
+Every one is a point-prime interval: $107\le p\le997$ is fixed and
+$p^2\le A\le B<p^4$.  The largest right endpoint is
+$8\,573\,886\,145$.
+
+\begin{lemma}[Exact finite rough-number bounds]
+\label{lem:finite-six-replacement}
+For every one of these $251$ stored intervals and every real $y$ in that
+interval,
+\[
+  \Phi(y,p-)\le\frac{3y}{5\log p}.
+\]
+The assertion is certified by $21\,232$ integer subintervals, using only
+exact prime, semiprime, and three-prime-factor counts and the explicit
+upper bound for $\pi$ stated among the prime inputs.
+\end{lemma}
+
+\begin{proof}
+For integer $B<p^4$, unique factorization gives the exact identity
+\[
+ \Phi(B,p-)=1+\pi(B)-\pi(p-)+S_2(B,p)+S_3(B,p),
+\]
+where
+\begin{align*}
+ S_2(B,p)
+ &=\sum_{\substack{q\ge p\\q^2\le B}}
+       \bigl(\pi(B/q)-\pi(q)+1\bigr),\\
+ S_3(B,p)
+ &=\sum_{\substack{q\ge p\\q^3\le B}}
+       \ \sum_{\substack{r\ge q\\qr^2\le B}}
+       \bigl(\pi(B/(qr))-\pi(r)+1\bigr).
+\end{align*}
+All summation variables are prime.  The factors are ordered increasingly,
+so each integer with two or three prime factors, including repetitions,
+is counted once.  Four factors are impossible because $B<p^4$.
+All counts in the sums use arguments at most $B/p$.  The sieve limit
+required over all stored intervals is only
+\[
+ M=\max\lfloor B/p\rfloor=8\,599\,685.
+\]
+In particular the prime summation ranges are also contained in this
+table, since $p\le\sqrt B$ implies $\sqrt B\le B/p$.
+
+For each original interval, start at its integer left endpoint $a$ and
+take $b=\min(B,\lfloor105a/100\rfloor)$; continue at $b+1$.
+For every resulting cell $[a,b]$, the checker proves
+\begin{equation}\label{eq:finite-six-cell}
+ \frac{(\log p)_+}{a}
+ \left\{1-\pi(p-)+S_2(b,p)+S_3(b,p)
+   +\frac b{(\log b)_-}
+      \left(1+\frac1{(\log b)_-}
+                  +\frac{2.53816}{(\log b)_-^2}\right)\right\}
+ <\frac35.
+\end{equation}
+Subscripts denote directed logarithm enclosures.  The prime-count upper
+bound makes the braces an upper bound for $\Phi(b,p-)$; they are positive.
+For integer $a\le y\le b$, monotonicity gives
+$\Phi(y,p-)\le\Phi(b,p-)$ and $y\ge a$, so
+\eqref{eq:finite-six-cell} proves the claim.  For real $y$, apply the same
+argument to $\lfloor y\rfloor$ and use $y\ge\lfloor y\rfloor$.
+
+The C++ producer builds the prime table and counts both sums with integers.
+The Python acceptance checker uses scale $10^{30}$ and directed logarithm
+bounds, clearing positive denominators in every comparison.  A separate
+Python replay rebuilds the prime table, recomputes both sums using explicit
+prime values rather than the producer's prime indices, and repeats every
+comparison with independent $50$-term logarithm enclosures.  Both verify all
+$251$ original ranges and all $21\,232$ cells without gaps or extra cells.
+The largest normalized upper bound occurs for
+\[
+ p=967,\qquad [a,b]=[538\,798\,292,565\,738\,206],
+\]
+and is less than $3/5-0.0076$ in both implementations.  The full table
+contains $577\,424$ primes.  The source files are
+\path{global_rough_counts.cpp},
+\path{semiprime_global_rough_certificate.py}, and
+\path{semiprime_global_rough_replay.py}; the retained count table
+records every cell and both integer factor counts.
+\end{proof}
+
+Consequently, for each use of the stored label \texttt{global\_0.6}, the
+coefficient $3/(5L_0)-a_-$ used by the original interval
+checker follows from Lemma~\ref{lem:finite-six-replacement}.  The original
+interval records and their acceptance margins remain unchanged.
+
+
+\section{Coverage of all parameters and completion of the proof}
+\label{sec:semiprime-completion}
+
+We now collect the estimates, including all interfaces between their
+ranges. Put $T=10^8$. To verify
+\eqref{eq:semiprime-master-inequality}, it is enough to consider a prime
+$p$ and an integer $y\ge p$, because between successive integers the
+rough count and prime sum are constant and the slack increases.
+Write $u=\log y/\log p$.
+
+\begin{longtable}{@{}p{0.53\textwidth}p{0.42\textwidth}@{}}
+\toprule
+Parameters & Verification\\
+\midrule
+\endhead
+$py\le T$, every prime $p$ &
+Directed base certificate, independently replayed.\\[4pt]
+$p\ge241$, $1\le u\le2$ &
+The low-$u$ estimate, Section~\ref{sec:semiprime-low-u}.\\[4pt]
+$7\le p<T$, $2\le u<16$, $py>T$ &
+The finite blocks, Section~\ref{sec:semiprime-finite}.\\[4pt]
+$7\le p<241$, $u\ge16$ &
+The inclusion--exclusion tail checks starting at $p^{16}$.\\[4pt]
+$p=2,3,5$, $py>T$ &
+The same tail checks starting at
+$\lceil(T+1)/p\rceil$.\\[4pt]
+$p\ge241$, $u\ge15$ &
+The analytic tail, Section~\ref{sec:semiprime-tail-241}.\\[4pt]
+$p\ge T$, $2\le u\le9$ &
+The refined middle estimates,
+Section~\ref{sec:semiprime-middle-large}.\\[4pt]
+$p\ge T$, $u\ge9$ &
+The sharper Selberg tail,
+Section~\ref{sec:semiprime-large-u}.\\
+\bottomrule
+\end{longtable}
+
+Here is an explicit check that the table leaves no case uncovered.
+If $py\le T$, the base applies. Otherwise $p=2,3,5$ is covered by
+its stated tail. If $7\le p<241$ and $y<p^2$, then
+$py<p^3<241^3<T$, a contradiction. Thus the remaining small primes
+have $y\ge p^2$ and are covered by the finite blocks when $y<p^{16}$,
+and by their elementary tails when $y\ge p^{16}$.
+
+Suppose next that $241\le p<T$. The low-$u$ proof covers $y\le p^2$.
+For $y>p^2$, the finite blocks cover $y<p^{16}$; the analytic tail
+covers $y\ge p^{16}$, since its hypothesis is only $u\ge15$.
+Finally, if $p\ge T$, the low-$u$ proof covers $1\le u\le2$,
+the middle proof covers $2\le u\le9$, and the sharper tail covers
+$u\ge9$.
+
+For the finite-block invocation, a prime $p$ lies in a unique
+consecutive block $[p_0,p_1]$. The integer condition $py>T$ implies
+\[
+ y\ge\left\lceil\frac{T+1}{p}\right\rceil
+   \ge\left\lceil\frac{T+1}{p_1}\right\rceil,
+\]
+while $y\ge p^2\ge p_0^2$ and $y<p^{16}\le p_1^{16}$.
+The additional lower endpoint $5394$ loses no case: if $y<5394$
+and $y\ge p^2$, then $py\le y^{3/2}<5394^{3/2}<T$.
+Thus every required integer belongs to one of the verified intervals.
+Their exact adjacency and the consecutiveness of the prime blocks
+are checked in the independent replay.
+
+\begin{proof}[Proof of Theorem~\ref{thm:arratia-one-prime}]
+The preceding coverage establishes
+\eqref{eq:semiprime-master-inequality} for every prime $p$ and every
+real $y\ge p$. Therefore the orientation in
+Section~\ref{sec:semiprime-explicit-orientation} obeys every vertex
+capacity for every real $x\ge1$: vertices $p\le\sqrt x$ are covered by
+that inequality, and vertices $p>\sqrt x$ by the global Chebyshev bound.
+The semiprime reduction, Theorem~\ref{thm:semiprime-reduction}, gives
+every core Hall inequality at every cutoff $n$. Proposition
+\ref{prop:semiprime-exact-hall} then constructs the required coupling,
+with the full independent geometric source marginal. This proves
+the assertion. The case $n=1$ is also immediate from $N=M=P=1$.
+\end{proof}
+
+The conclusion is an existence theorem for every positive integer $n$.
+The integer transport construction in the Hall proof makes the
+existence effective for any specified finite cutoff. Section
+\ref{sec:semiprime-prefix-source} gives a smaller source with only
+$n$ states, and Section~\ref{sec:semiprime-deletion-kernel} proves
+a stronger assertion with an explicit randomized deletion rule.
+Section~\ref{sec:semiprime-linear-network} then gives a direct
+prefix-tree coupling and a rational construction with a linear number
+of vertices and arcs.
+
+
+\section{A finite source and an explicit coupling procedure}
+\label{sec:semiprime-prefix-source}
+
+The first-entry proof yields a finite source that is smaller than the
+original geometric source.  This gives a concrete finite transportation
+problem at every cutoff, followed by an explicit restoration of the
+independent geometric coordinates.
+
+Let
+\[
+ M_n=\prod_{p\le n}p^{Z_p},\qquad
+ \mathbb P(Z_p=k)=(1-1/p)p^{-k}\quad(k\ge0),
+\]
+with independent coordinates. Write the prime factors of $M_n$ in
+nondecreasing order, counting multiplicity. Define $J_n$ to be the product
+of the longest initial segment whose product is at most $n$; the empty
+segment has product $1$. In particular, if $M_n\le n$, then $J_n=M_n$.
+Always $1\le J_n\le n$ and $J_n\mid M_n$.
+
+For $j\in[n]$, put $P^+(1)=1$ and define
+\[
+ A_n(j)=\{q\le n:q\text{ prime},\ q<P^+(j)
+                              \text{ or }q\le n/j\},
+ \qquad
+ \sigma_n(j)=\frac1j\prod_{q\in A_n(j)}\left(1-\frac1q\right).
+\]
+
+\begin{proposition}[Exact finite source law]
+For every $j\in[n]$, one has $\mathbb P(J_n=j)=\sigma_n(j)$.
+Conditional on $J_n=j$, the coordinates of $M_n$ are independent and
+can be sampled as follows:
+\[
+ Z_q=\begin{cases}
+ v_q(j),&q\in A_n(j),\\
+ v_q(j)+G_q,&q\notin A_n(j),
+ \end{cases}
+ \qquad
+ \mathbb P(G_q=k)=(1-1/q)q^{-k}.
+\]
+The $G_q$ in this display are independent.
+\end{proposition}
+\begin{proof}
+The event $J_n=j$ is exactly the coordinate cylinder
+\[
+ Z_q=v_q(j)\quad(q\in A_n(j)),\qquad
+ Z_q\ge v_q(j)\quad(q\notin A_n(j)).
+\]
+Indeed, for $j$ to be an increasing-prime prefix, every prime below its
+largest prime must have its specified exact multiplicity, while the
+largest prime must occur at least its specified number of times. For
+this prefix to be the last one fitting below $n$, no remaining prime
+may be at most $n/j$. These are precisely the displayed conditions.
+They also cover the case when there is no remaining prime, and the case
+$j=1$, where all coordinates must be zero.
+
+Multiplying the coordinate probabilities gives $\sigma_n(j)$, since
+the factor $\prod_q q^{-v_q(j)}$ is $1/j$. Conditional independence
+and geometric memorylessness give the stated sampling rule. In
+particular, $\sum_{j\le n}\sigma_n(j)=1$ without any approximation.
+\end{proof}
+
+\begin{corollary}[One-prime coupling with the finite prefix source]
+\label{cor:finite-prefix-coupling}
+Under the universal semiprime orientation established above, there is a
+coupling of $N_n\sim\operatorname{Unif}[n]$ and $J_n\sim\sigma_n$ such
+that
+\[
+ N_n\mid P_nJ_n,
+\]
+where $P_n$ is either $1$ or a prime divisor of $N_n$.
+\end{corollary}
+\begin{proof}
+For a proper nonempty divisibility upset $U$, its first-entry prefixes
+$rp$ have disjoint cylinder events. Moreover
+\[
+ \{J_n\in U\}
+ =\bigcup_{\substack{rp\text{ first-entry prefix}\\rp\le n}}
+       \{\text{the source word begins with }rp\}.
+\]
+To check this equality, a first entry $rp\le n$ is retained in $J_n$,
+and any $J_n\in U$ has an earlier or equal first entry. Therefore
+\[
+ \mathbb P(J_n\in U)
+ =\sum_{\substack{rp\text{ first-entry prefix}\\rp\le n}}
+        \frac{\alpha_p}{rp}.
+\]
+The proof of Theorem~\ref{thm:semiprime-reduction}, before replacing
+this sum by the larger quantity $\mu(U)$, proves
+\[
+ \frac{|C(U)\cap[n]|}{n}\le\mathbb P(J_n\in U).
+\]
+The same weighted Hall argument now applies to the finite source
+$J_n\in[n]$ and gives the asserted coupling. The case $n=1$ is
+immediate.
+\end{proof}
+
+Here is an exact finite procedure for producing a coupling at a specified
+$n$. Form a bipartite transportation graph with source atoms $j\in[n]$
+of weights $\sigma_n(j)$ and target atoms $m\in[n]$ of weights $1/n$.
+Join $j$ to $m$ if either $m\mid j$ or $m/p\mid j$ for some prime
+$p\mid m$. All weights are rational with denominator dividing
+$L_n=\operatorname{lcm}(1,\ldots,n)$. Indeed, if $q\in A_n(j)$ and
+$e=v_q(j)$, then $q^{e+1}\le qj\le n$ when $q\le n/j$; in the
+other case $q<P^+(j)$ gives $q^{e+1}\le q^eP^+(j)\le j\le n$.
+For $q\notin A_n(j)$, the denominator is only $q^e\le j$.
+Consequently multiplying all masses by $L_n$ reduces the problem to
+an integer maximum-flow problem;
+the corollary guarantees a flow of the full total mass. Normalize such
+a flow to sample $(J_n,N_n)$. On each used edge choose $P_n=1$ when
+$N_n\mid J_n$; otherwise choose any prime $p\mid N_n$ satisfying
+$N_n/p\mid J_n$.
+
+Finally, conditional on $J_n$, sample $M_n$ by the preceding proposition,
+independently of $N_n$ given $J_n$. Its unconditional coordinates have
+the required independent geometric law, and $J_n\mid M_n$ gives
+$N_n\mid P_nM_n$. This procedure retains the entire original source
+law, including all values $M_n>n$. The finite maximum-flow construction
+is a method of implementation; the existence proof does not require
+running it at every cutoff.
+
+
+\subsection{A prescribed deletion rule using the last two prime factors}
+\label{sec:semiprime-deletion-kernel}
+
+The same orientation proves a stronger statement with a fixed randomized
+deletion rule.  The rule depends only on the integer being factored, and
+not on the ambient cutoff $n$.
+
+\begin{proposition}[A universal last-two-prime deletion kernel]
+Let $C=11/10$ and $\alpha_q=\prod_{s<q}(1-1/s)$, with the product over
+primes $s$. Define a random residual
+$R$ from a positive integer $m$ as follows. If $m=1$ or $m$ is prime,
+set $R=1$. Otherwise, write
+\[
+ m=rpq,\qquad p\le q,
+\]
+where $p,q$ are the last two factors in the nondecreasing prime word of
+$m$, including multiplicities. If $p=q$, set $R=m/p$. If $p<q$, set
+\[
+ R=\begin{cases}
+ m/p=rq,&\text{with probability }\alpha_q\log p/C,\\
+ m/q=rp,&\text{with probability }1-\alpha_q\log p/C.
+ \end{cases}
+\]
+For every $n$, when $m$ is uniform on $[n]$, this residual is dominated
+by $J_n$ in the divisibility order: there is a coupling with $R\mid J_n$
+almost surely.  In particular, there is a coupling with the full
+independent-geometric source $M$ for which $R\mid M$, while the deletion
+prime has precisely the conditional law just specified.
+\end{proposition}
+
+\begin{proof}
+The probabilities are valid by the Euler-product bound already used
+for the orientation.  Let $U$ be a proper nonempty divisibility upset;
+thus $1\notin U$.  The cases $m=1$ and prime $m$ contribute zero to
+$\Pr(R\in U)$.  For composite $m=rpq$ as above, split according to
+whether $r\in U$.
+
+If $r\in U$, deleting either of the last two factors leaves a multiple
+of $r$, so $R\in U$ with probability one.  The first-entry prefix of
+$m$ has at least two subsequent prime factors.  Conversely, every
+integer with a given first-entry prefix $at$ and a composite
+$t$-rough remainder has its last-two prefix in $U$.  Consequently this
+part of the unnormalized mass is exactly
+\[
+ \sum_{\substack{a\notin U,\ at\in U,\ at\le n\\t\ge P^+(a)}}
+ C_t\bigl(n/(at)\bigr),
+\]
+where only first-entry prefixes $at\le n$ are included.
+
+If $r\notin U$, put
+\[
+ T_r=\{s\le n/r:s\text{ prime},\ s\ge P^+(r),\ rs\in U\}.
+\]
+The conditional contribution of $m=rpq$ to residual membership in $U$
+is exactly the fraction of edge $pq$ assigned by the explicit
+orientation to its endpoints in $T_r$.  This assertion also covers a
+loop, whose entire unit is assigned to its only endpoint.  Summing
+over all pairs $p,q\ge P^+(r)$ with $pq\le n/r$ gives the load into
+$T_r$ from the corresponding restricted graph.  Its load is at most
+the load into $T_r$ from the full graph, because all assignments are
+nonnegative.  Feasibility therefore bounds this part by
+\[
+ \sum_{s\in T_r}c_s(n/r).
+\]
+These are loads from all incident edges, including edges with only one
+endpoint in $T_r$; no induced-edge restriction is being imposed.
+
+Adding the two categories and using the same cancellation as in the
+semiprime reduction gives
+\[
+ n\Pr(R\in U)
+ \le\sum_{\substack{r\notin U,\ rp\in U,\ rp\le n\\p\ge P^+(r)}}
+       \left[C_p\bigl(n/(rp)\bigr)+c_p(n/r)\right]
+ =n\sum_{\text{first-entry }rp\le n}\frac{\alpha_p}{rp}
+ =n\Pr(J_n\in U).
+\]
+The final equality holds because a word's last prefix of product at
+most $n$ lies in $U$ exactly when one of these first-entry prefixes
+occurs.  The empty and full upsets give trivial equalities or
+inequalities, so all upset inequalities hold.
+
+Both $R$ and $J_n$ have finite support in $[n]$.  Finite weighted Hall,
+equivalently Strassen's theorem for the divisibility order, supplies
+a coupling with $R\mid J_n$.  Conditional on $R$, restore a uniform
+input $N$ with its joint residual law from the displayed kernel.
+For $N>1$ put $P=N/R$, which is the selected prime; for $N=1$ put
+$P=1$.  Restoring the geometric source conditional on $J_n$, as in
+the preceding construction, gives
+$N=RP\mid J_nP\mid MP$ and retains the prescribed conditional
+deletion law.
+\end{proof}
+
+The transport for this prescribed kernel has real capacities, since
+the residual probabilities contain logarithms.  This strengthens the
+existence statement but does not alter the earlier rational
+construction: the main rational coupling of $N$ and $M$ does not
+prescribe this particular deletion kernel.
+
+
+\subsection{A linear-size rational transport network}
+\label{sec:semiprime-linear-network}
+
+The last-two deletion rule has a useful strengthening.  Regard a
+nondecreasing prime word as a vertex in the rooted prefix tree, with
+parent $a/P^+(a)$ for $a>1$.  Write $a\preceq b$ when the prime word of
+$a$ is an initial segment of that of $b$; the empty word $1$ is a prefix
+of every word.
+
+\begin{proposition}[Prefix domination and a sparse rational construction]
+The prescribed residual in the preceding proposition admits a coupling
+with $R\preceq J_n\preceq M$.  Consequently there is a rational coupling
+of $N$ and $J_n$ in which, for $N>1$, deleting one of the two largest
+prime factors of $N$ leaves a prefix of $J_n$.  For a prime input the
+only prime factor is deleted.  Such a coupling is obtained by an integer
+max-flow problem with at most $2n+2$ vertices and $5n-1$ arcs.
+\end{proposition}
+
+\begin{proof}
+Fix a nonempty prefix $a=rp\le n$, where $p\ge P^+(r)$.  Integers whose
+prime word begins with $a$ and has at least two further factors
+contribute exactly $C_p(n/a)$ to $n\Pr(a\preceq R)$: deleting either of
+their last two factors leaves the prefix $a$.  Every other contribution
+comes from a word $rs t$ whose last two factors are $s,t\ge P^+(r)$ and
+whose retained last factor is $p$.  Its contribution is exactly the
+oriented load into vertex $p$ in the semiprime graph at $x=n/r$,
+restricted to vertices at least $P^+(r)$.  This also includes a loop
+when $p^2\le x$.  Therefore
+\[
+ n\Pr(a\preceq R)
+ =C_p(n/a)+\operatorname{load}^{\mathrm{restricted}}_p(n/r)
+ \le C_p(n/a)+c_p(n/r)
+ =\frac{n\alpha_p}{a}
+ =n\Pr(a\preceq J_n).
+\]
+These cylinder inequalities give an explicit flow on the finite
+prefix tree. Let $\nu$ and $\sigma$ be the residual and source laws,
+and let $T_a$ be the subtree rooted at $a$. Put
+$F_a=\sigma(T_a)-\nu(T_a)\ge0$, including $F_1=0$ at the root.
+Send mass $\sigma(\{a\})$ from an added source to $a$, mass
+$\nu(\{a\})$ from $a$ to an added sink, and mass $F_a$ from each
+nonroot $a$ to its parent. The partition into child subtrees gives
+\[
+ \sigma(\{a\})+\sum_{b:\,\operatorname{parent}(b)=a}F_b
+ =\nu(\{a\})+F_a.
+\]
+Thus these nonnegative flows satisfy conservation and have total
+value one. The network is acyclic, so following positive-flow arcs
+and subtracting the smallest flow on each path gives a finite path
+decomposition. Every path pairs a source vertex $j$ with an ancestor
+residual $a$. This gives $R\preceq J_n$ with the correct marginals.
+Conditional on $R$, restore $N$ from its prescribed joint residual
+law. Restoring the geometric source conditionally on $J_n$ then
+preserves $J_n\preceq M$ and the conditional deletion law given $N$.
+
+For the rational construction, take one prefix vertex for each
+$j\in[n]$ and one target vertex for each $m\in[n]$.  Give the source
+arc to $j$ capacity $\sigma_n(j)=\Pr(J_n=j)$, and give each target-to-sink
+arc capacity $1/n$.  Add the $n-1$ arcs
+$j\to j/P^+(j)$, each with capacity one.  For composite
+$m=rpq$, $p\le q$ its last two prime factors, add arcs from $rp$ and
+$rq$ to target $m$, using just one arc if $p=q$.  For $m=1$ or prime
+$m$, add the arc from prefix vertex $1$ to target $m$.  All these arcs
+have capacity one.  The coupling just proved routes one unit through
+this network, so its maximum flow equals one.  A path from a source
+atom $j$ to a target $m$ selects a permitted residual that is a prefix
+of $j$.
+
+Let $Q=\operatorname{lcm}(1,\ldots,n)$.  The source formula
+\[
+ \sigma_n(j)=\frac1j\prod_{q\in A_n(j)}(1-1/q),\qquad
+ A_n(j)=\{q\le n:q\text{ prime},\ q<P^+(j)\ \text{or}\ q\le n/j\},
+\]
+shows that every $Q\sigma_n(j)$ is an integer.  Indeed, if
+$e=v_q(j)$ and $q\in A_n(j)$, the denominator contributes at most
+$q^{e+1}$.  When $q\le n/j$, this is at most $jq\le n$.
+When $q<P^+(j)$, the larger prime in $j$ gives $q^{e+1}<j\le n$.
+For $q\notin A_n(j)$ the denominator contributes only $q^e\le j$.
+Thus every denominator divides $Q$, and $n\mid Q$ as well.
+Multiplying all capacities by $Q$ and applying integral max flow gives
+the asserted rational coupling.  Its probabilities need not equal the
+logarithmic deletion probabilities used to establish feasibility.
+There are $2n+2$ vertices and at most
+$n+(n-1)+2n+n=5n-1$ arcs.
+\end{proof}
+
+The linear bound concerns the number of vertices and arcs. It is not
+a bound on bit complexity: the integer denominator $Q$ grows rapidly
+with $n$.
+
+\begin{remark}[One common geometric family]
+The assertions can be made to hold simultaneously for all cutoffs using one
+infinite family $(Z_p)_p$ of independent geometric coordinates.
+Sample that family once, set $M_n=\prod_{p\le n}p^{Z_p}$ and form
+$J_n$ from its prefix. For each $n$, use an auxiliary independent
+uniform random variable to sample $(N_n,R_n)$ from the conditional
+kernel given $J_n$ of the prescribed-kernel coupling established
+above. Each $N_n$ is uniform
+on $[n]$, and each conditional law of $R_n$ given $N_n$ is the same
+prescribed deletion rule. The relations
+$R_n\preceq J_n\preceq M_n$ hold simultaneously almost surely,
+by countable intersection. No temporal relation between the $N_n$
+is required or asserted. At $n=1$ all four finite integers equal $1$.
+\end{remark}
+
+
+\begin{remark}[A direct sampler for the prescribed deletion law]
+\label{rem:direct-prefix-sampler}
+The real-valued coupling for the fixed last-two deletion kernel can also
+be sampled directly, without a flow computation.  Let $K(m,a)$ denote
+the conditional probability that input $m$ leaves residual $a$ under
+that kernel.  For a nonempty prefix $a=rp\le n$, put
+\[
+ d_a=c_p(n/r),\qquad
+ L_a=\operatorname{load}^{\mathrm{restricted}}_p(n/r),
+\]
+where the graph is restricted to prime vertices at least $P^+(r)$.
+Writing $\nu$ for the prescribed residual law and $\sigma$ for the
+law of $J_n$, the following identities hold:
+\[
+ n\nu(\{a\})=L_a,\qquad
+ n\nu(T_a)=C_p(n/a)+L_a,\qquad
+ n\sigma(T_a)=\frac{n\alpha_p}{a}.
+\]
+The first identity follows because $R=a$ requires exactly one more
+prime factor in $N$ than in $a$; all such inputs are exactly the
+incident last-two edges whose oriented output is $a$.  The second is
+the prefix-cylinder identity proved above.  Equivalently,
+$n\nu(T_a\setminus\{a\})=C_p(n/a)$: the mass assigned to strict
+descendants is independent of the orientation, and $d_a/n$ is the
+source cylinder mass left after paying that demand.  Consequently the subtree
+surplus and the total mass visiting vertex $a$ in the tree flow are
+\[
+ F_a=\sigma(T_a)-\nu(T_a)=\frac{d_a-L_a}{n},
+ \qquad
+ I_a=\nu(\{a\})+F_a=\frac{d_a}{n}.
+\]
+In particular $0\le L_a\le d_a$, and $d_a>0$.  For the last assertion,
+if $p^2\le n/r$ the full graph has a loop at $p$, so feasibility gives
+$d_a\ge1$.  Otherwise $C_p(n/a)=0$ and
+$d_a=n\alpha_p/a>0$.
+
+Sample the independent-geometric source $M$ and form $J_n$.  Starting
+at $a=J_n$, stop at a nonroot vertex $a$ with probability $L_a/d_a$;
+otherwise move to its prefix parent.  Stop automatically at the root
+$1$.  The process terminates after at most $\Omega(J_n)$ parent moves.
+The tree conservation identity shows, by induction from its leaves,
+that the probability of visiting each nonroot $a$ is $I_a=d_a/n$ and the stopping
+mass there is exactly $L_a/n=\nu(\{a\})$.  Thus the stopping vertex
+has the prescribed residual law and is a prefix of $M$.
+
+Conditional on stopping at $R=a>1$, choose $N=m\le n$ with probability
+\[
+ \frac{K(m,a)}{L_a}
+       =\frac{K(m,a)}{n\nu(\{a\})}.
+\]
+Such a stop has positive probability only when $L_a>0$, and the
+displayed weights sum to one.  Conditional on stopping at $1$, choose
+$N$ uniformly from $\{1\}\cup\{q\le n:q\text{ prime}\}$; indeed
+\mbox{$\nu(\{1\})=(\pi(n)+1)/n$}. The resulting joint law is
+$\Pr(N=m,R=a)=K(m,a)/n$.  Hence $N$ is uniform, the prescribed
+conditional deletion law is retained, and the chosen residual is a
+prefix of the original independent-geometric source.  The case $n=1$
+is the deterministic root case.  These stopping probabilities are
+real-valued; the preceding rational-network construction remains a
+separate option when rational finite transport probabilities are
+desired.
+\end{remark}
+
+
+\appendix
+\section{Exact certificates and reproduction}
+\label{sec:proof-reproduction}
+
+The accompanying archive, \path{arratia_orientation_certificate.tar.gz},
+contains the source code, directed data, retained logs, and a manifest of
+file hashes. This revised manuscript uses the same code and data; the
+manuscript snapshot inside that archive predates the present editorial
+revision. Its README gives the single command that rebuilds and verifies
+the computational part. The required software is Python~3.10 or later
+and GCC, or a compatible C++17 compiler supporting 128-bit integers and
+the libstdc++ headers. Python's integer and rational arithmetic handle
+the remaining certificates. No third-party Python package,
+linear-programming solver, random
+search, or floating-point sign test is needed to replay the proof.
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.53\textwidth}@{}}
+\toprule
+Component & Certified content\\
+\midrule
+\endhead
+\path{finite/semiprime_alpha_exact.cpp} &
+All $242{,}570{,}204$ required integer comparisons for $py\le10^8$,
+using directed products of scale $10^{14}$ and 40-term log series.\\[5pt]
+\path{hall/replay_semiprime_orientation.cpp} &
+A separate smallest-prime-factor sieve and scale $10^{13}$ with
+48-term log series. It covers the same comparisons by checking
+$94{,}238{,}544$ rough-count events and monotonicity between events.\\[5pt]
+\path{finite/rough_parameter_snapshots.cpp} &
+Directed products and elementary symmetric sums, with scale $10^{30}$,
+at $4{,}856$ prime endpoints.\\[5pt]
+\path{finite/semiprime_parameter_certificate.py} &
+Generation of the $14{,}458$ accepted intervals in $3{,}041$
+consecutive prime blocks.\\[5pt]
+\path{finite/semiprime_parameter_replay.py} &
+Independent reconstruction of all $5{,}761{,}455$ primes through
+$10^8$, every snapshot, all block and interval coverage, and each
+interval inequality. It does not import the interval producer's
+acceptance function; it shares the separately audited logarithm helper
+with that producer.\\[5pt]
+\path{finite/semiprime_small_tails.py} &
+The $52$ complete inclusion--exclusion tail inequalities.\\[5pt]
+\path{finite/semiprime_bootstrap_endpoint_repair.py} &
+All $78{,}867$ reciprocal-prime endpoint comparisons for the $59$
+starting primes from $1000$ through $1433$, with its own directed
+logarithm implementation. These establish the finite transition to
+the published real-domain Chebyshev bound.\\[5pt]
+\path{analytic_final_audit/independent_base_57163.py} and
+\path{finite/semiprime_base_decimal_replay.py} &
+The initial $.57163$ rough-number bound for real $z\ge1000$ and
+$z^2\le X\le z^3$: $80{,}000$ interval boxes and separate small-prime
+inputs. The replay uses a different prime generator, decimal scale,
+logarithm series, exponential series, and arithmetic implementation.\\[5pt]
+\path{finite/global_rough_counts.cpp},
+\path{finite/semiprime_global_rough_certificate.py}, and
+\path{finite/semiprime_global_rough_replay.py} &
+Exact semiprime and three-prime-factor counts on $21{,}232$ cells,
+covering all $251$ intervals that use the coefficient $.6$. The
+independent replay reconstructs all counts and logarithm enclosures;
+the largest normalized bound is below $.6-.0076$.\\[5pt]
+\path{hall/semiprime_tail_241_constants.py},
+\path{root/semiprime_large_u_constants.py}, and
+\path{coupling/semiprime_middle_constants.py} &
+Outward rational checks of the elementary constants in the analytic
+regions, including logarithms, exponentials, Euler-constant bounds,
+and the strict final margins.\\
+\bottomrule
+\end{longtable}
+
+The numerical proof is finite because all unbounded parameter regions
+are handled analytically. The finite records do not purport to sample
+those unbounded regions. Conversely, a successful finite scan alone
+would not imply the theorem without the graph reduction and the
+analytic coverage proof.
+
+\subsection{Directed arithmetic}
+For $1\le z\le2$ put $w=(z-1)/(z+1)$, so $0\le w\le1/3$. The
+positive expansion
+\[
+ \log z=2\sum_{j=0}^{K-1}\frac{w^{2j+1}}{2j+1}+R_K,
+ \qquad
+ 0\le R_K\le\frac{2w^{2K+1}}{(2K+1)(1-w^2)},
+\]
+provides rational outward intervals. Dividing an argument by a power
+of two reduces to this range, and the corresponding multiple of an
+interval for $\log2$ is then added. Positive Taylor series with explicit
+geometric bounds on their remainders are used for exponentials and
+$I(v)=\sum_{k\ge1}v^k/(k\,k!)$.
+
+Products $\alpha_p$ are enclosed before processing the prime $p$.
+Each lower endpoint is multiplied by $(p-1)/p$ and rounded down, and
+each upper endpoint is rounded up. For the weighted transfer sum,
+the stored prefix consists of lower endpoints term by term; its
+difference is consequently a lower bound for the desired interval
+sum. In the incoming term, the upper product endpoint and upper
+logarithmic sum are used together. This distinction prevents the
+invalid subtraction of two independently rounded product-sum
+intervals.
+
+The C++ base program's signed intermediates are below $6\cdot10^{37}$
+in absolute value, within the signed 128-bit range. A conservative
+bound follows without prime-counting approximations: put
+$B=10^8/2$ and $D=10^{14}$. The product endpoints are at most $D$,
+the weighted prime-prefix sum is at most $BD$, and a prime logarithm
+endpoint for $p\le10^4$ is at most $10D$. The incoming logarithmic
+sum is at most $10^5D$, which is also below the unsigned 64-bit limit.
+Thus the absolute value of every partial sum in the final signed
+expression is bounded by
+\[
+ \bigl(111B+10^6+11\bigr)D^2<6\cdot10^{37}<2^{127}.
+\]
+Floating-point values in its output are solely readable displays of
+slack already certified by an integer sign. The replay uses a
+different sieve, scale, series length, and event enumeration.
+
+\subsection{What the certificates establish}
+The smallest displayed base slack is about $0.042134$ at $(p,y)=(7,7)$.
+The analytic middle proof has its narrowest displayed iteration
+margin greater than $7\cdot10^{-6}$ before the final orientation
+comparison. The sharp large-$u$ comparison has the exact scaled
+margin $15241/5390000$, and the $p\ge241$, $u\ge15$ comparison has
+the exact scaled margin $387/10000$.
+
+These margins are included for auditability, not used as substitutes
+for the inequalities. The argument relies on the cited unconditional
+prime estimates, the explicit mathematical reductions, and
+the successful exact comparisons. The Selberg upper bound and its
+remainder constants are proved in
+Appendix~\ref{sec:self-contained-selberg}; two separate elementary
+constant checkers verify its nine small-prime cases and its modulus-$30$
+discrepancy. Separate within-session reviews
+checked the first-entry partition, the core-to-edge injection, all
+cutoff endpoints, and the rounding directions. External expert review
+and formal verification are separate from those checks.
+
+
+\section{A direct certificate for the initial rough-number bound}
+\label{sec:proof-certified-rough-base}
+
+The initial constant used in the finite Buchstab induction can be
+certified without the numerical integration in
+\cite[Section~5]{rough-FanPomerance2023}.  The following argument uses
+only the explicit prime estimates already recorded, together with a
+small prime sieve and rational interval arithmetic.
+
+\begin{lemma}
+\label{lem:proof-certified-rough-base}
+For every real $z\ge1000$ and $z^2\le X\le z^3$,
+\[
+ \Phi(X,z-)\le \frac{57163}{100000}\frac X{\log z}.
+\]
+\end{lemma}
+
+\begin{proof}
+Write $A=2.53816$, $\beta=2.3\cdot10^{-8}$, $B=1+\beta$,
+$L=\log z$, and $u=\log X/L$.  All decimals below are exact
+rationals.  We use Dusart's upper prime-counting estimate and his
+three-term lower estimate for arguments at least $88789$,
+Lichtman--Pomerance's Proposition~2.1, and the corrected Chebyshev
+estimate \eqref{eq:proof-theta-error}.
+
+\paragraph{Small prime inputs.}
+The program \path{independent_base_57163.py} reconstructs the primes
+through $90000$ and proves the following additional inequalities:
+\begin{align}
+ \vartheta(z-)&\ge(1-.05442)z
+       &&(1000\le z\le2000),\label{eq:certified-small-theta}\\
+ \pi(t)&\ge\frac t{\log t}\left(1+\frac1{\log t}\right)
+       &&(t\ge1000),\label{eq:certified-two-term-pi}\\
+ \pi(t)&\ge\frac t{\log t}
+       \left(1+\frac1{\log t}+\frac1{\log^2t}\right)
+       &&(t\ge4000).\label{eq:certified-three-term-pi}
+\end{align}
+For \eqref{eq:certified-small-theta}, it checks $\vartheta(p-)$ at
+all $136$ primes from $1009$ through $2003$, including the first
+prime beyond $2000$.  Between prime jumps, $\vartheta(t-)/t$
+decreases, so these checks cover every real argument in the stated
+interval.  For the two prime-counting bounds it checks the continuous
+right side at each next prime $p$, against $\pi(p-)$: there are
+$8430$ and $8048$ comparisons, respectively, both ending at $88793$.
+The two right sides increase on their respective domains, and
+Dusart's stronger lower bound applies from $88789$ onward.  This
+explicit overlap proves the real-variable statements.
+
+The same program checks $\vartheta(p)<p$ at all $224$ primes
+$p<1427$, now using upper logarithm bounds and including the current
+prime in $\vartheta(p)$.  Constancy after each prime covers every real
+$0<t<1427$.  Lichtman--Pomerance supplies $\vartheta(t)<t$ from
+$1427$ through $10^{19}$ and $\vartheta(t)<Bt$ above $10^{19}$.
+Thus the global upper estimate $\vartheta(t)\le Bt$ used here also
+has a derivation independent of the rough-number paper.
+
+\paragraph{The normalized counting bound.}
+The exact prime and semiprime count and the partial summation in
+\eqref{eq:orientation-exact-base}--\eqref{eq:orientation-base-formula}
+remain valid for $L>6.9$.  Indeed, the weights there are decreasing
+since $-1-1/\log t+k/\log(X/t)<0$ for $k\le3$ and $t\ge1000$.
+The constant $2$ still includes $1$ and the only possible additional
+cube, at $X=z^3$ with $z$ prime.
+
+Let $F_\kappa(L,u,d)$ denote the right side of
+\eqref{eq:orientation-base-formula}, with its negative square
+replaced by
+\[
+ -\frac2{u^2L}
+       \left(1+\frac2{uL}+\frac{4\kappa}{u^2L^2}\right)^2
+\]
+and with the endpoint error coefficient there replaced by $d$.
+The same derivation gives
+\begin{equation}
+ \frac{L\Phi(X,z-)}X\le F_\kappa(L,u,d)
+ \label{eq:certified-base-F}
+\end{equation}
+whenever $\vartheta(z-)\ge(B-d)z$.  We may take $\kappa=0$
+everywhere by \eqref{eq:certified-two-term-pi}, and $\kappa=1$
+when $\sqrt X\ge4000$ by \eqref{eq:certified-three-term-pi}.
+The replacement is valid because a lower bound for $\pi(\sqrt X)$
+gives an upper bound for $-\pi(\sqrt X)^2/2$.
+All positive prime-counting terms use Dusart's upper bound.
+
+Retain $c_1$ and $\omega$ from the middle-range argument and put
+\[
+ c_2(u)=\frac{A-8+BA\{\log(u-1)+4-u/(u-1)
+                      -u^2/[2(u-1)^2]\}}{u^3},
+ \qquad R(L)=1+\frac1L+\frac A{L^2}.
+\]
+The functions $c_1,c_2$ increase on $[2,3]$, and $c_2<0$ there.
+For $c_2$, its numerator is negative at $3$, while the derivative
+of its variable bracket is
+$1/(u-1)+2/(u-1)^2+1/(u-1)^3>0$; differentiating the quotient
+then gives the assertion.  Define the following positive terms, which
+decrease in both $u$ and $L$ on the present domain:
+\[
+\begin{split}
+ P(L,u,d)={}&\frac{e^{-uL/2}}u
+        \left(1+\frac2{uL}+\frac{4A}{u^2L^2}\right)+2Le^{-uL}\\
+ &+d\left(\frac1{L(u-1)}+\frac1{L^2(u-1)^2}
+                       +\frac A{L^3(u-1)^3}\right).
+\end{split}
+\]
+Expansion of \eqref{eq:certified-base-F} gives
+\begin{align*}
+ F_\kappa={}&\omega+\beta I_1+\frac{c_1}L+\frac{c_2}{L^2}
+ -\frac{8(1+2\kappa)}{u^4L^3}
+ -\frac{32\kappa}{u^5L^4}
+ -\frac{32\kappa^2}{u^6L^5}\\
+ &+\frac{R(L)^2}{2L}e^{-(u-2)L}+P(L,u,d).
+\end{align*}
+
+\paragraph{The unbounded range.}
+For $z\ge2000$, take $L_0=7.6$ and $d_*=.043624$.
+If $2000\le z\le10^8$, taking a left limit in
+Lichtman--Pomerance gives
+$B-\vartheta(z-)/z\le\beta+1.95e^{-L/2}<d_*$.
+If $z\ge10^8$, \eqref{eq:proof-theta-error} gives instead
+\[
+ B-\vartheta(z-)/z
+ \le\beta+.2/L^2+Le^{-L}<d_*.
+\]
+The last bound is checked at $L=18.4$ and decreases thereafter.
+Thus $d_*$ is valid for every $z\ge2000$.
+
+For $c\in\mathbb R$, $K>0$, $v\ge0$, and $L\ge L_0$,
+\[
+ \frac{c+Ke^{-vL}}L
+ \le\max\left\{0,\frac{c+Ke^{-vL_0}}{L_0}\right\}.
+\]
+To see this, bound the numerator by its value at $L_0$ and
+distinguish its sign.  With $K_0=R(L_0)^2/2$, discard $c_2$ and
+the other negative powers, combine $c_1/L$ with the positive
+$R(L)^2$ term, and bound $\beta I_1\le\beta\log2/2$.  We obtain
+the uniform envelope
+\begin{equation}
+ F_0(L,u,d_*)\le
+ \omega(u)+\frac{\beta\log2}2
+ +\frac{\max\{0,c_1(u)+K_0e^{-(u-2)L_0}\}}{L_0}
+ +P(L_0,u,d_*).
+ \label{eq:certified-base-envelope}
+\end{equation}
+
+\paragraph{The bounded range.}
+For $1000\le z\le2000$, use
+$d=.05442+\beta$ and $6.9<L<7.61$.
+Take $\kappa=0$ on $2\le u\le2.5$ and $\kappa=1$ on
+$2.5\le u\le3$.  The second choice is valid because
+\[
+ \sqrt X\ge1000^{5/4}>4000,
+ \qquad 1000^5>4000^4.
+\]
+In this range retain all the negative terms in $F_\kappa$.
+
+\paragraph{Directed rational verification.}
+Partition $[2,3]$ into $5000$ intervals of length $1/5000$.
+For the bounded range also partition $[6.9,7.61]$ at increments
+of $.05$ through $7.6$, followed by $7.61$, giving $15$ intervals.
+The boundary $u=2.5$ is a partition point.
+On a box $[u_0,u_1]\times[L_a,L_b]$, bound
+$\omega$ by $(1+\log(u_1-1))/u_0$ and $c_1,c_2$ by their values
+at $u_1$.  Divide the $c_1$ bound by $L_a$ if it is nonnegative
+and by $L_b$ otherwise.  Use $L_b$ for $c_2/L^2$ and $u_1,L_b$
+in all remaining negative powers.  Use $u_0,L_a$ in every positive
+term.  The unbounded envelope \eqref{eq:certified-base-envelope}
+uses $c_1(u_1)$ and $u_0$ in its positive exponential and in $P$.
+These operations give upper bounds throughout each closed box.
+
+All logarithms are enclosed by exact rational atanh partial sums
+of $64$ terms, an explicit geometric tail, and final rounding to
+the scale $2^{128}$.  Upper bounds for $e^{-x}$ are reciprocals of
+downward-rounded sums of $128$ nonnegative terms for $e^x$; no
+upper estimate for that Taylor tail is needed.  The resulting
+rational comparisons give
+\[
+\begin{array}{c|r|c}
+ \text{region}&\text{intervals or boxes}&\text{certified upper bound}\\\hline
+ z\ge2000&5000&.571495134\\
+ 1000\le z\le2000&75000&.571431467
+\end{array}
+\]
+Both bounds are strictly less than $.57163$.  The program and its
+exact rational output are supplied together with
+\path{independent_endpoint_check.py}, which supplies its logarithm
+and elementary sieve helpers.  The prime-input checks, the
+monotonicity sign checks, and every interval comparison are executed
+by the certificate.  The overlapping regions and closed endpoints
+prove the lemma.
+\end{proof}
+
+
+\section{A self-contained Selberg upper bound with its remainder}
+\label{sec:self-contained-selberg}
+
+We prove the precise upper-sieve estimate used in the two tails, including
+its weights, strict cutoffs, and remainder constants.  This is the
+classical Selberg argument in the special case of sieving the zero
+residue class at each prime; compare the formulation in
+\cite[equations (5)--(9)]{rough-FanPomerance2023}.
+
+\begin{lemma}[The finite Selberg inequality]
+\label{lem:self-contained-selberg}
+Let $\mathcal P$ be a finite set of primes, $P_0=\prod_{q\in\mathcal P}q$,
+and $\mathcal A$ a finite set of positive integers.  For a real $X>0$,
+define $r_h$ by
+\[
+ \#\{a\in\mathcal A:h\mid a\}=X/h+r_h\qquad(h\mid P_0).
+\]
+For every real $D>1$, put
+\[
+ J=\sum_{\substack{d\mid P_0\\d<\sqrt D}}\frac1{\varphi(d)},
+ \qquad
+ R=\sum_{\substack{h\mid P_0\\h<D}}\tau_3(h)|r_h|,
+\]
+where $\tau_3(h)$ counts ordered factorizations of $h$ into three
+positive factors.  Then
+\[
+ \#\{a\in\mathcal A:\gcd(a,P_0)=1\}\le X/J+R.
+\]
+\end{lemma}
+
+\begin{proof}
+Write $z=\sqrt D$ and let $\mu$ denote the arithmetic M\"obius
+function.  For $d\mid P_0$, set
+\[
+ G_d=\sum_{\substack{k\mid P_0\\k<z/d\\(k,d)=1}}\frac1{\varphi(k)},
+ \qquad
+ \lambda_d=
+ \begin{cases}
+ \displaystyle\frac{\mu(d)dG_d}{\varphi(d)J},&d<z,\\
+ 0,&d\ge z.
+ \end{cases}
+\]
+We have $J\ge1$ and $\lambda_1=1$.  For $d<z$, every $k$ counted
+in $G_d$ and every $m\mid d$ give a divisor $km<z$ of $P_0$.
+These products are distinct because $(k,d)=1$ makes $m=\gcd(km,d)$.
+Also $\varphi(km)=\varphi(k)\varphi(m)$.  Hence
+\[
+ J\ge G_d\sum_{m\mid d}\frac1{\varphi(m)}
+    =G_d\frac d{\varphi(d)},
+ \qquad |\lambda_d|\le1.
+\]
+
+For $r\mid P_0$, put $y_r=\mu(r)/(\varphi(r)J)$ if $r<z$, and
+$y_r=0$ otherwise.  Since $P_0$ is squarefree, direct substitution gives
+\[
+ \frac{\lambda_d}{d}
+ =\sum_{\substack{r\mid P_0\\d\mid r}}\mu(r/d)y_r.
+\]
+Finite M\"obius inversion therefore yields
+$y_r=\sum_{d\mid P_0,\,r\mid d}\lambda_d/d$.
+Using $\gcd(d,e)=\sum_{r\mid d,\,r\mid e}\varphi(r)$, we obtain
+\[
+ \sum_{d,e\mid P_0}\frac{\lambda_d\lambda_e}{\lcm(d,e)}
+ =\sum_{r\mid P_0}\varphi(r)
+      \left(\sum_{\substack{d\mid P_0\\r\mid d}}\frac{\lambda_d}d\right)^2
+ =\sum_{r\mid P_0}\varphi(r)y_r^2=\frac1J.
+\]
+The square
+$(\sum_{d\mid P_0,\,d\mid a}\lambda_d)^2$ equals $1$ whenever
+$\gcd(a,P_0)=1$ and is nonnegative otherwise.  Summing it over
+$\mathcal A$ and expanding gives a main term $X/J$, together with
+\[
+ \sum_{d,e\mid P_0}\lambda_d\lambda_e r_{\lcm(d,e)}.
+\]
+Nonzero weights have $d,e<z$, so their least common multiple is
+strictly less than $z^2=D$.  For a squarefree $h$, exactly
+$3^{\Omega(h)}=\tau_3(h)$ ordered divisor pairs have least common
+multiple $h$: each prime belongs to the first divisor, the second,
+or both.  Restricting the support cannot increase that number.
+The bound $|\lambda_d|\le1$ consequently bounds the error above by
+$R$, proving the lemma.
+\end{proof}
+
+\paragraph{The sieve denominator.}
+Put $V=\prod_{q\in\mathcal P}(1-1/q)$ and let $I$ be the part
+of $\sum_{d\mid P_0}1/\varphi(d)=V^{-1}$ omitted from $J$.
+For every $\epsilon>0$, a termwise Rankin bound gives
+\[
+ IV\le D^{-\epsilon}
+       \prod_{q\in\mathcal P}
+          \left(1+\frac{q^{2\epsilon}-1}{q}\right)=:f.
+\]
+Indeed, every omitted divisor has $d\ge\sqrt D$, and extending
+the weighted sum to all divisors only increases it.  Thus $JV\ge1-f$,
+and, when $f<1$, the main term is at most $XV/(1-f)$.
+
+\paragraph{An elementary remainder estimate.}
+If $r>0$ and $|r_h|\le r$ for every relevant divisor, then
+\begin{align*}
+ R/r
+ &\le\sum_{\substack{h\mid P_0\\h<D}}\tau_3(h)
+ =\sum_{j\mid P_0}\tau_2(j)
+       \#\{m\in\N:m<D/j,\ jm\mid P_0\}\\
+ &\le D\sum_{j\mid P_0}\frac{\tau_2(j)}j
+ =D\prod_{q\in\mathcal P}\left(1+\frac2q\right).
+\end{align*}
+Here $\tau_3=1*\tau_2$, and the number of positive integers below
+the real number $D/j$ is at most $D/j$.
+
+We next verify that, for every real $t\ge241$,
+\begin{equation}
+ K(t):=\prod_{q\le t}\left(1+\frac2q\right)<\log^2t.
+ \label{eq:selberg-elementary-product}
+\end{equation}
+Each factor $(1+2/q)(1-1/q)^2=1-3/q^2+2/q^3$ lies in $(0,1)$.
+The product of these factors at $q=2,3,5,7,11,13$ equals
+$3317760/11022011$.  For $t\ge285$, the lower Mertens bound
+\eqref{eq:proof-mertens-lower}, $e^{-\gamma}>2807/5000$, and
+$\log t>5$ therefore imply
+\[
+ \frac{K(t)}{\log^2t}
+ <\frac{3317760}{11022011}
+       \left(\frac{5000}{2807}\right)^2
+       \left(\frac{50}{49}\right)^2
+ =\frac{207360000000000000}{208515251128523339}<1.
+\]
+For $241\le t<285$, the ratio decreases between prime jumps.
+Exact products and lower logarithm enclosures check the nine primes
+$241,251,257,263,269,271,277,281,283$; all nine ratios are less
+than $.943$.  These comparisons and the rational constants are
+recorded in \path{selberg_remainder_constants.py}.
+
+\paragraph{The two applications.}
+Fix a prime $p\ge241$ and a real $y>0$.
+For all integers through $y$, take $X=y$ and
+$\mathcal P=\{q:q<p\}$.  Then $|r_h|\le1$, $V=\alpha_p$, and
+\eqref{eq:selberg-elementary-product} gives
+\[
+ R\le D\prod_{q<p}(1+2/q)<D\log^2p.
+\]
+This proves \eqref{eq:proof-selberg-all}.
+
+For the second application, take
+$\mathcal A=\{n\le y:\gcd(n,30)=1\}$,
+$X=4y/15$, and $\mathcal P=\{q:7\le q<p\}$.
+For every real $t\ge0$, the count $F_{30}(t)$ of positive integers
+through $t$ coprime to $30$ satisfies
+\[
+ |F_{30}(t)-4t/15|\le14/15.
+\]
+The residues in a period are $1,7,11,13,17,19,23,29$; between
+jumps the discrepancy is affine.  Its values and left limits at
+the jumps lie between $-14/15$ and $14/15$, as checked exactly in
+the same constants program.  Since every $h\mid P_0$ is coprime
+to $30$, the count of its multiples in $\mathcal A$ is $F_{30}(y/h)$.
+Thus $|r_h|\le14/15$ for all real cutoffs.
+
+The product of the omitted $2,3,5$ factors is
+$\prod_{q=2,3,5}(1+2/q)^{-1}=3/14$.  The cutoff prime $p$ is
+also omitted, giving a further factor $(1+2/p)^{-1}<1$.
+Consequently
+\[
+ R<\frac{14}{15}D\,\frac3{14}\log^2p
+   =\frac15D\log^2p.
+\]
+Finally, $XV=(4y/15)\prod_{7\le q<p}(1-1/q)=y\alpha_p$.
+The denominator estimate now proves \eqref{eq:proof-selberg-30}.
+The restrictions on $D$ stated in the main text are satisfied by
+the tail choices; the finite inequality above actually holds for
+every $D>1$.
+
+
+\begin{thebibliography}{99}
+
+\bibitem{arratia2013}
+R.~Arratia,
+\emph{On the amount of dependence in the prime factorization of a
+uniform random integer},
+\emph{Contemporary Combinatorics}, Bolyai Society Mathematical Studies
+\textbf{10} (2002), 29--91; arXiv:1305.0941 (2013).
+\url{https://arxiv.org/abs/1305.0941}.
+
+\bibitem{rough-RS1962}
+J.~Barkley Rosser and L.~Schoenfeld,
+\emph{Approximate formulas for some functions of prime numbers},
+Illinois Journal of Mathematics \textbf{6} (1962), 64--94.
+\url{https://doi.org/10.1215/ijm/1255631807}.
+
+\bibitem{rough-Dusart2010}
+P.~Dusart,
+\emph{Estimates of some functions over primes without R.H.},
+2010, arXiv:1002.0442.
+\url{https://arxiv.org/abs/1002.0442}.
+
+\bibitem{rough-Dusart2018}
+P.~Dusart,
+\emph{Explicit estimates of some functions over primes},
+The Ramanujan Journal \textbf{45} (2018), 227--251.
+\url{https://doi.org/10.1007/s11139-016-9839-4}.
+
+\bibitem{broadbent2021}
+S.~Broadbent, H.~Kadiri, A.~Lumley, N.~Ng, and K.~Wilk,
+\emph{Sharper bounds for the Chebyshev function $\vartheta(x)$},
+Mathematics of Computation \textbf{90} (2021), 2281--2315.
+\url{https://doi.org/10.1090/mcom/3643};
+\url{https://arxiv.org/abs/2002.11068}.
+
+\bibitem{rough-FanPomerance2023}
+K.~(Steve) Fan and C.~Pomerance,
+\emph{An inequality related to the sieve of Eratosthenes},
+Journal of Number Theory \textbf{254} (2024), 169--183.
+\url{https://doi.org/10.1016/j.jnt.2023.07.005};
+preprint arXiv:2306.03339, version~3 (2023).
+\url{https://arxiv.org/abs/2306.03339}.
+
+\bibitem{rough-LichtmanPomerance2018}
+J.~D.~Lichtman and C.~Pomerance,
+\emph{Explicit estimates for the distribution of numbers free of large
+prime factors},
+Journal of Number Theory \textbf{183} (2018), 1--23.
+\url{https://doi.org/10.1016/j.jnt.2017.08.039};
+\url{https://arxiv.org/abs/1705.02442}.
+
+\bibitem{rough-Fan2024}
+K.~(Steve) Fan,
+\emph{Numerically explicit estimates for the distribution of rough numbers},
+Journal of Number Theory \textbf{260} (2024), 120--150.
+\url{https://doi.org/10.1016/j.jnt.2024.01.008}.
+
+\end{thebibliography}
+\end{document}

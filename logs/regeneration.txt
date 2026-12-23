@@ -1,0 +1,50 @@
++ python3 scripts/make_grid.py
++ python3 scripts/make_packed.py
++ python3 scripts/make_wheel.py
++ python3 scripts/make_stripes.py
++ python3 scripts/make_buchstab.py --write
+1229 sieve primes, 393 mesh blocks, 20460 panels.
+Checked 23 files.
++ python3 scripts/make_buchstab.py
+1229 sieve primes, 393 mesh blocks, 20460 panels.
+Checked 23 files.
++ python3 scripts/make_cheb.py
+Cheb1045  entries=116  K=3000  T=999999640  B=15849360454
+  exact 27439101371783364999303/26258740546850000000000  approximate 1.0449511591
+Cheb953  entries=105  K=3000  T=1000000037  B=15766152647
+  exact 200323792458343396205417/210070007772590000000000  approximate 0.9536049176
+Cheb1017  entries=547  K=38000  T=99999995788  B=11614323371912
+  exact 6882149741222554728993643/6767301084824280000000000  approximate 1.0169711167
+  exact 38524878407611814438392303/38000998399397880000000000  approximate 1.0137859538
+Cheb981  entries=395  K=18000  T=99999999990  B=7458015390101
+  exact 535245960467201752281653/545484848430300000000000  approximate 0.9812297482
+Cheb985  entries=526  K=33000  T=100000003697  B=10790689059987
+  exact 533388861820642914124293/541000020000770000000000  approximate 0.9859313163
++ python3 scripts/product_certificates.py
+ProductChecked.lean matches all 16 generated rows
+ProductExtended.lean matches all 40 generated rows
+ProductThetaSeed.lean matches all 24 generated rows
+ProductCountSeed.lean matches all 8 generated rows
++ python3 scripts/prime_cells.py --write
+Lower4Data 2313 characters
+Lower4Leaf0 6544 characters
+Lower4Leaf1 6424 characters
+Lower4Leaf2 6432 characters
+Lower4Leaf3 6475 characters
+Lower4Tables 14574 characters
++ python3 scripts/prime_cells.py
+Lower4Data 2313 characters
+Lower4Leaf0 6544 characters
+Lower4Leaf1 6424 characters
+Lower4Leaf2 6432 characters
+Lower4Leaf3 6475 characters
+Lower4Tables 14574 characters
++ python3 scripts/lower4.py --write
+Lower4Envelope.lean verified by regeneration
++ python3 scripts/lower4.py
+Lower4Envelope.lean verified by regeneration
++ python3 scripts/theta4mesh.py --write
+Checked 393 groups of panels.
++ python3 scripts/theta4mesh.py
+Checked 393 groups of panels.
+PASS  All regenerated files agree byte for byte. Compared 321 Lean modules.

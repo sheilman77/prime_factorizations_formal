@@ -1,0 +1,2 @@
+PASS: 9 pinned revisions, 8275 regular files including 8013 Lean sources, 1 symbolic links.
+Inputs were compared against stored source digests. Compiled artifacts and the toolchain are outside this comparison.
