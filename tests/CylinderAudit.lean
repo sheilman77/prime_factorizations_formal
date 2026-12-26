@@ -1,4 +1,8 @@
-import Arratia.Cylinder
+module
+
+public import Arratia.Cylinder
+
+@[expose] public section
 
 #print axioms Arratia.Cylinder.coordinateEvent_probability
 #print axioms Arratia.Cylinder.entryCylinder_probability

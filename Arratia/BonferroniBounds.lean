@@ -1,4 +1,8 @@
-import Arratia.Bonferroni
+module
+
+public import Arratia.Bonferroni
+
+@[expose] public section
 
 /-!
 # Checked affine bounds on the rough-count excess

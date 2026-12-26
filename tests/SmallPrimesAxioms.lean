@@ -1,4 +1,8 @@
-import Arratia.SmallPrimes
+module
+
+public import Arratia.SmallPrimes
+
+@[expose] public section
 
 #print axioms Arratia.SmallPrimes.rough_three_card_bound
 #print axioms Arratia.SmallPrimes.rough_five_card_bound

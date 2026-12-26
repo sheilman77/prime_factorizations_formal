@@ -1,6 +1,10 @@
-import Arratia.PackedFull
-import Arratia.PackedTransfer
-import Arratia.QuarterMillion
+module
+
+public import Arratia.PackedFull
+public import Arratia.PackedTransfer
+public import Arratia.QuarterMillion
+
+@[expose] public section
 
 /-!
 # Verified base through one hundred million

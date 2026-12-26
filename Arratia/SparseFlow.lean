@@ -1,6 +1,10 @@
-import Arratia.SparseNetwork
-import Arratia.IntegralTransport
-import Arratia.ArcFlow
+module
+
+public import Arratia.SparseNetwork
+public import Arratia.IntegralTransport
+public import Arratia.ArcFlow
+
+@[expose] public section
 
 /-!
 # The sparse network has an integral flow of value lcm(1,...,n)

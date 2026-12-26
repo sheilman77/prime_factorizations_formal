@@ -1,5 +1,9 @@
-import Arratia.Prefix
-import Mathlib.Data.List.Sort
+module
+
+public import Arratia.Prefix
+public import Mathlib.Data.List.Sort
+
+@[expose] public section
 
 /-!
 # Sorted word cylinders and exponent conditions
@@ -12,14 +16,14 @@ prime-word cylinders and independent geometric coordinate events.
 namespace Arratia.PrimeWords
 
 theorem sorted_head_le {x : ℕ} {xs : List ℕ}
-    (h : List.Sorted (· ≤ ·) (x::xs)) {y : ℕ} (hy : y ∈ x::xs) : x ≤ y := by
+    (h : List.Pairwise (· ≤ ·) (x::xs)) {y : ℕ} (hy : y ∈ x::xs) : x ≤ y := by
   rcases List.mem_cons.mp hy with rfl | hy
   · exact le_rfl
   · exact (List.pairwise_cons.mp h).1 y hy
 
 /-- The fixed smaller counts and sufficient top count force a prefix. -/
 theorem prefix_of_sorted_counts {a b : List ℕ} {p : ℕ}
-    (ha : List.Sorted (· ≤ ·) a) (hb : List.Sorted (· ≤ ·) b)
+    (ha : List.Pairwise (· ≤ ·) a) (hb : List.Pairwise (· ≤ ·) b)
     (hmax : ∀ q ∈ a, q ≤ p)
     (hsmall : ∀ q < p, a.count q = b.count q)
     (htop : a.count p ≤ b.count p) : a <+: b := by
@@ -61,7 +65,7 @@ theorem prefix_of_sorted_counts {a b : List ℕ} {p : ℕ}
 /-- A sorted prefix containing its greatest letter has exactly the same
 counts as the full word below that letter. -/
 theorem counts_of_sorted_prefix {a b : List ℕ} {p : ℕ}
-    (hb : List.Sorted (· ≤ ·) b) (hp : p ∈ a) (hab : a <+: b) :
+    (hb : List.Pairwise (· ≤ ·) b) (hp : p ∈ a) (hab : a <+: b) :
     (∀ q < p, a.count q = b.count q) ∧ a.count p ≤ b.count p := by
   obtain ⟨s, rfl⟩ := hab
   have hcross := (List.pairwise_append.mp hb).2.2
@@ -77,7 +81,7 @@ theorem counts_of_sorted_prefix {a b : List ℕ} {p : ℕ}
 
 /-- Exact cylinder characterization for sorted words with largest letter `p`. -/
 theorem prefix_iff_sorted_counts {a b : List ℕ} {p : ℕ}
-    (ha : List.Sorted (· ≤ ·) a) (hb : List.Sorted (· ≤ ·) b)
+    (ha : List.Pairwise (· ≤ ·) a) (hb : List.Pairwise (· ≤ ·) b)
     (hp : p ∈ a) (hmax : ∀ q ∈ a, q ≤ p) :
     a <+: b ↔ (∀ q < p, a.count q = b.count q) ∧ a.count p ≤ b.count p := by
   constructor
@@ -87,7 +91,7 @@ theorem prefix_iff_sorted_counts {a b : List ℕ} {p : ℕ}
 
 /-- The form directly used by a first-entry word `r ++ [p]`. -/
 theorem entry_prefix_iff_counts {r b : List ℕ} {p : ℕ}
-    (ha : List.Sorted (· ≤ ·) (r++[p])) (hb : List.Sorted (· ≤ ·) b) :
+    (ha : List.Pairwise (· ≤ ·) (r++[p])) (hb : List.Pairwise (· ≤ ·) b) :
     r++[p] <+: b ↔
       (∀ q < p, (r++[p]).count q = b.count q) ∧ (r++[p]).count p ≤ b.count p := by
   apply prefix_iff_sorted_counts ha hb (by simp)
@@ -102,8 +106,8 @@ theorem primeWord_prefix_iff_counts (a m p : ℕ)
     a.primeFactorsList <+: m.primeFactorsList ↔
       (∀ q < p, a.primeFactorsList.count q = m.primeFactorsList.count q) ∧
         a.primeFactorsList.count p ≤ m.primeFactorsList.count p :=
-  prefix_iff_sorted_counts (Nat.primeFactorsList_sorted a)
-    (Nat.primeFactorsList_sorted m) hp hmax
+  prefix_iff_sorted_counts (Nat.primeFactorsList_sorted a).pairwise
+    (Nat.primeFactorsList_sorted m).pairwise hp hmax
 
 open scoped BigOperators
 

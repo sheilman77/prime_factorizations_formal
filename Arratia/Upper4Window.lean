@@ -1,6 +1,10 @@
-import Arratia.Upper4Fourth
-import Arratia.FourthWindow
-import Arratia.BuchstabFourth
+module
+
+public import Arratia.Upper4Fourth
+public import Arratia.FourthWindow
+public import Arratia.BuchstabFourth
+
+@[expose] public section
 
 /-!
 # Consequences for the window and strip criteria

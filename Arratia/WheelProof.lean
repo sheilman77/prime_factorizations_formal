@@ -1,5 +1,9 @@
-import Arratia.Wheel
-import Arratia.BonferroniBounds
+module
+
+public import Arratia.Wheel
+public import Arratia.BonferroniBounds
+
+@[expose] public section
 
 /-!
 # Turning a finite discrepancy check into a uniform bound
@@ -54,8 +58,8 @@ theorem combine {s t u c d e : ℕ} (a : Checked s t c d) (b : Checked t u d e) 
 theorem extend (h : Checked 0 510510 0 92160) (n : ℕ) : Good n (N n) := by
   obtain ⟨hh,hs⟩ := h (by decide +kernel)
   have hd : ∀ q ∈ primesBelow 19, q ∣ 510510 := by decide +kernel
-  induction n using Nat.strong_induction_on with
-  | h n ih =>
+  induction n using Nat.strongRecOn with
+  | ind n ih =>
     by_cases hn : n < 510510
     · exact hs n (Nat.zero_le _) hn
     have he : N n = N 510510 + N (n-510510) := by

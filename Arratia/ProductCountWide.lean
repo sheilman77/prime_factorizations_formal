@@ -1,6 +1,10 @@
-import Arratia.ProductCountSeed
-import Arratia.ProductResults
-import Arratia.Cheb981Result
+module
+
+public import Arratia.ProductCountSeed
+public import Arratia.ProductResults
+public import Arratia.Cheb981Result
+
+@[expose] public section
 
 /-! # Prime counts down to 216000, with the endpoint loss removed -/
 

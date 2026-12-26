@@ -1,5 +1,9 @@
-import Arratia.ChebTable
-import Arratia.PackedDigits
+module
+
+public import Arratia.ChebTable
+public import Arratia.PackedDigits
+
+@[expose] public section
 
 /-!
 # Simultaneous checking of floor weights with integer arithmetic
@@ -88,7 +92,6 @@ theorem stride_word {d : ℕ} (hd : 0 < d) (k : ℕ) :
     rw [he]
     rw [pow_succ A (k+1)]
     have hm := congrArg (fun t : ℕ => A^(k+1)*t*((k+1)/d)) ho
-    dsimp at hm
     rw [Nat.succ_div] at hm
     nlinarith only [ih, hm]
 

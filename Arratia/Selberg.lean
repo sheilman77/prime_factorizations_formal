@@ -1,4 +1,8 @@
-import Arratia.Arithmetic
+module
+
+public import Arratia.Arithmetic
+
+@[expose] public section
 
 /-!
 # A finite Selberg sieve with bounded total remainder
@@ -246,7 +250,7 @@ theorem weight_bound {ps : List ℕ} (hg : good ps) {z : ℝ} (hz : 0 ≤ z)
         (supportSet (q :: ps) z).card := by exact_mod_cast supportSet_step hg hz
     rw [weight_step, map_sub, map_add, map_smul, map_smul, smul_eq_mul, smul_eq_mul]
     apply (abs_sub _ _).trans
-    apply (add_le_add_right (abs_add_le _ _) _).trans
+    apply (add_le_add_left (abs_add_le _ _) _).trans
     rw [abs_mul, abs_mul, abs_of_nonneg hβ, abs_of_nonneg (add_nonneg zero_le_one hβ)]
     apply (add_le_add (add_le_add hLN (mul_le_mul_of_nonneg_left hLS hβ))
       (mul_le_mul_of_nonneg_left hLT (add_nonneg zero_le_one hβ))).trans
@@ -532,7 +536,7 @@ theorem roughCount_rankin (p : ℕ) {y z t : ℝ} (hy : 0 ≤ y) (hz : 1 ≤ z)
     (ht : 0 ≤ t) (hf : loss p z t < 1) :
     (roughCount p y : ℝ) ≤ y * alpha p / (1 - loss p z t) + z ^ 2 := by
   apply (roughCount_selberg p hy hz).trans
-  apply add_le_add_right
+  apply add_le_add_left
   have hd := lt_of_lt_of_le zero_lt_one (denom_ge_one (primes_good p) hz)
   rw [div_le_div_iff₀ hd (sub_pos.mpr hf)]
   have h := mul_le_mul_of_nonneg_left (rankin_primes p (zero_lt_one.trans_le hz) ht) hy

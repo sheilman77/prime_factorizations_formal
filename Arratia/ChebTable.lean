@@ -1,4 +1,8 @@
-import Arratia.ChebPsi
+module
+
+public import Arratia.ChebPsi
+
+@[expose] public section
 
 /-!
 # Finite witnesses for linear combinations of log factorials

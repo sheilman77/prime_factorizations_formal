@@ -1,4 +1,8 @@
-import Arratia.BuchstabMesh
+module
+
+public import Arratia.BuchstabMesh
+
+@[expose] public section
 
 /-!
 # Directed theta and prime-count checks on the finite region

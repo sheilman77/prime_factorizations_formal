@@ -1,4 +1,8 @@
-import Arratia.BuchstabBitProof
+module
+
+public import Arratia.BuchstabBitProof
+
+@[expose] public section
 
 /-!
 # Concatenating consecutive segments

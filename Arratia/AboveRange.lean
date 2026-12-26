@@ -1,5 +1,9 @@
-import Arratia.StripesProof
-import Arratia.AboveTests
+module
+
+public import Arratia.StripesProof
+public import Arratia.AboveTests
+
+@[expose] public section
 
 namespace Arratia.Stripes.Above
 

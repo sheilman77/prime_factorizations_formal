@@ -1,5 +1,9 @@
-import Arratia.Arithmetic
-import Arratia.Coverage
+module
+
+public import Arratia.Arithmetic
+public import Arratia.Coverage
+
+@[expose] public section
 
 #print axioms Arratia.Arithmetic.rough_count_partition_nat
 #print axioms Arratia.Arithmetic.master_iff_load_le_capacity

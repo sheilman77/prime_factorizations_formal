@@ -1,5 +1,9 @@
-import Arratia.FourthWindow
-import Arratia.BuchstabFourth
+module
+
+public import Arratia.FourthWindow
+public import Arratia.BuchstabFourth
+
+@[expose] public section
 
 /-!
 # An alternative pair of sufficient assumptions

@@ -1,6 +1,10 @@
-import Arratia.ProductSharp
-import Arratia.ProductThetaSeed
-import Arratia.ProductTransfer
+module
+
+public import Arratia.ProductSharp
+public import Arratia.ProductThetaSeed
+public import Arratia.ProductTransfer
+
+@[expose] public section
 
 /-! # Derive the refined Mertens lower bound from a one-sided theta bound -/
 

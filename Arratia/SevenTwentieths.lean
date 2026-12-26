@@ -1,5 +1,9 @@
-import Arratia.CrudeMertensQuarter
-import Arratia.LogBounds
+module
+
+public import Arratia.CrudeMertensQuarter
+public import Arratia.LogBounds
+
+@[expose] public section
 
 /-!
 # Finite Euler product for thresholds from one hundred million

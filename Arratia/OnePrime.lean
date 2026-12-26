@@ -1,6 +1,10 @@
-import Arratia.Lower4Result
-import Arratia.Upper4Result
-import Arratia.JointLaw
+module
+
+public import Arratia.Lower4Result
+public import Arratia.Upper4Result
+public import Arratia.JointLaw
+
+@[expose] public section
 
 /-!
 # Arratia's one-prime coupling theorem

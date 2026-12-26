@@ -1,5 +1,9 @@
-import Arratia.Coverage
-import Mathlib.Algebra.Order.Floor.Semifield
+module
+
+public import Arratia.Coverage
+public import Mathlib.Algebra.Order.Floor.Semifield
+
+@[expose] public section
 
 /-!
 # An elementary uniform error for rough counts
@@ -68,7 +72,7 @@ theorem roughCount_succ_of_prime {p : ℕ} (hp : p.Prime) (y : ℝ) :
     roughCount p (y/p) + roughCount (p+1) y = roughCount p y := by
   unfold roughCount
   rw [Nat.floor_div_natCast, removed_rough_card hp, roughNumbers_succ_of_prime hp]
-  exact Finset.filter_card_add_filter_neg_card_eq_card (fun m => p ∣ m)
+  exact Finset.card_filter_add_card_filter_not (fun m => p ∣ m)
 
 /-- The elementary inclusion-exclusion discrepancy bound, uniform in real y. -/
 theorem roughCount_abs_error (p : ℕ) {y : ℝ} (hy : 0 ≤ y) :

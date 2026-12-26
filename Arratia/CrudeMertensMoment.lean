@@ -1,4 +1,8 @@
-import Arratia.EulerProduct
+module
+
+public import Arratia.EulerProduct
+
+@[expose] public section
 
 /-!
 # A finite logarithmic moment of the reciprocal smooth-number sum
@@ -50,7 +54,6 @@ theorem exponentMass_le (p N : ℕ) {q : ℕ} (hq : q.Prime) :
     have hpos : 0 < m/q := Nat.div_pos (Nat.le_of_dvd (Nat.pos_of_ne_zero hm0) hd) hq.pos
     have he : m.factorization q = (m/q).factorization q + 1 := by
       have h := congrArg (fun a : ℕ => a.factorization q) hdiv
-      dsimp at h
       rw [Nat.factorization_mul hpos.ne' hq.ne_zero, Finsupp.add_apply,
         hq.factorization, Finsupp.single_eq_same] at h
       exact h.symm

@@ -1,5 +1,9 @@
-import Arratia.Final
-import Arratia.Interval
+module
+
+public import Arratia.Final
+public import Arratia.Interval
+
+@[expose] public section
 
 /-!
 # A certificate interface for the two finite families

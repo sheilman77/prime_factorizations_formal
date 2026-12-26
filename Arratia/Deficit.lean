@@ -1,5 +1,9 @@
-import Arratia.Geometric
-import Arratia.Arithmetic
+module
+
+public import Arratia.Geometric
+public import Arratia.Arithmetic
+
+@[expose] public section
 
 /-!
 # The sum of positive exponent deficits
@@ -25,7 +29,7 @@ theorem factorization_eq_zero_outside_cutoff {n target p : ℕ} (ht : target ≤
       by_contra h
       exact hp (mem_primesUpTo.mpr ⟨Nat.le_of_not_gt h, hprime⟩)
     exact Nat.factorization_eq_zero_of_lt (lt_of_le_of_lt ht hnp)
-  · exact Nat.factorization_eq_zero_of_non_prime target hprime
+  · exact Nat.factorization_eq_zero_of_not_prime target hprime
 
 /-- The finite deficit sum vanishes exactly when the target divides the
 source. Positivity excludes the exceptional zero factorization. -/
@@ -66,13 +70,13 @@ theorem compatible_iff_totalDeficit_le_one {n target source : ℕ}
     · have hfac := (Nat.factorization_le_iff_dvd (Nat.ne_of_gt ht)
         (mul_ne_zero (Nat.ne_of_gt hs) hprime.ne_zero)).mpr hdiv
       have hpoint (q : ℕ) :
-          target.factorization q - source.factorization q ≤ if P = q then 1 else 0 := by
+          target.factorization q - source.factorization q ≤ if q = P then 1 else 0 := by
         have h := hfac q
         rw [Nat.factorization_mul (Nat.ne_of_gt hs) hprime.ne_zero,
-          Finsupp.add_apply, hprime.factorization, Finsupp.single_apply] at h
+          add_apply, hprime.factorization, Finsupp.single_apply] at h
         omega
       calc
-        totalDeficit n target source ≤ ∑ q ∈ primesUpTo n, (if P = q then 1 else 0) :=
+        totalDeficit n target source ≤ ∑ q ∈ primesUpTo n, (if q = P then 1 else 0) :=
           Finset.sum_le_sum (fun q _ => hpoint q)
         _ = 1 := by simp [mem_primesUpTo.mpr ⟨hPn, hprime⟩]
   · intro hsum
@@ -100,12 +104,12 @@ theorem compatible_iff_totalDeficit_le_one {n target source : ℕ}
         (mul_ne_zero (Nat.ne_of_gt hs) hprime.ne_zero)).mp
       intro q
       rw [Nat.factorization_mul (Nat.ne_of_gt hs) hprime.ne_zero,
-        Finsupp.add_apply, hprime.factorization, Finsupp.single_apply]
+        add_apply, hprime.factorization, Finsupp.single_apply]
       by_cases hpq : p = q
       · subst q
-        rw [if_pos rfl]
+        rw [ite_eq_left rfl]
         omega
-      · rw [if_neg hpq, add_zero]
+      · rw [ite_eq_right (Ne.symm hpq), add_zero]
         by_cases hq : q ∈ primesUpTo n
         · have hqe : q ∈ (primesUpTo n).erase p := Finset.mem_erase.mpr ⟨Ne.symm hpq, hq⟩
           have hle := Finset.single_le_sum
@@ -178,7 +182,7 @@ theorem sourceInteger_factorization_head {p : ℕ} {ps : List ℕ}
   change (Capping.powProduct (p :: ps) (e :: es)).factorization p = e
   rw [Capping.powProduct_cons,
     Nat.factorization_mul (pow_ne_zero _ hp.ne_zero) (Capping.powProduct_ne_zero hprime es),
-    Finsupp.add_apply, hp.factorization_pow, Finsupp.single_apply, if_pos rfl,
+    add_apply, hp.factorization_pow, Finsupp.single_apply, ite_eq_left rfl,
     Capping.factorization_powProduct_notMem hprime es hnot, add_zero]
 
 theorem sourceInteger_factorization_tail {p q : ℕ} {ps : List ℕ}
@@ -190,7 +194,7 @@ theorem sourceInteger_factorization_tail {p q : ℕ} {ps : List ℕ}
     (Capping.powProduct ps es).factorization q
   rw [Capping.powProduct_cons,
     Nat.factorization_mul (pow_ne_zero _ hp.ne_zero) (Capping.powProduct_ne_zero hprime es),
-    Finsupp.add_apply, hp.factorization_pow, Finsupp.single_apply, if_neg hpq, zero_add]
+    add_apply, hp.factorization_pow, Finsupp.single_apply, ite_eq_right (Ne.symm hpq), zero_add]
 
 /-- For distinct prime coordinates, the deficit sum of the product's
 factorization is exactly the sum of the actual coordinate deficits. -/

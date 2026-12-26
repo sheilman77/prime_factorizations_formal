@@ -1,4 +1,8 @@
-import Arratia.Scan
+module
+
+public import Arratia.Scan
+
+@[expose] public section
 
 namespace Arratia.Grid
 open Arithmetic Scan Real

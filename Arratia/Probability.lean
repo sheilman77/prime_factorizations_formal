@@ -1,6 +1,10 @@
-import Arratia.Hall
-import Mathlib.Probability.ProbabilityMassFunction.Constructions
-import Mathlib.Tactic.NormNum
+module
+
+public import Arratia.Hall
+public import Mathlib.Probability.ProbabilityMassFunction.Constructions
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
 
 /-!
 # Probability distributions and restoration of a capped source
@@ -146,7 +150,7 @@ theorem fiberKernel_support (ρ : PMF M) (cap : M → S) {s : S}
     (hs : s ∈ (ρ.map cap).support) {m : M}
     (hm : m ∈ (fiberKernel ρ cap s).support) : cap m = s := by
   classical
-  simp only [fiberKernel, dif_pos hs] at hm
+  simp only [fiberKernel, dite_eq_left hs] at hm
   exact ((PMF.mem_support_filter_iff _).mp hm).1
 
 open scoped Classical in
@@ -155,14 +159,14 @@ theorem fiberKernel_mass (ρ : PMF M) (cap : M → S) (s : S) (m : M) :
     (ρ.map cap) s * fiberKernel ρ cap s m = if cap m = s then ρ m else 0 := by
   classical
   by_cases hs : s ∈ (ρ.map cap).support
-  · rw [fiberKernel, dif_pos hs, PMF.filter_apply]
+  · rw [fiberKernel, dite_eq_left hs, PMF.filter_apply]
     have hsum : (∑' a, ({m | cap m = s} : Set M).indicator ρ a) =
         (ρ.map cap) s := by
-      simp only [PMF.map_apply, Set.indicator_apply, Set.mem_setOf_eq]
+      simp only [PMF.map_apply, Set.indicator_apply, Set.mem_ofPred_eq]
       simp only [eq_comm]
     rw [hsum]
     by_cases hm : cap m = s
-    · simp only [Set.indicator_apply, Set.mem_setOf_eq, hm, if_true]
+    · simp only [Set.indicator_apply, Set.mem_ofPred_eq, hm, ite_true]
       rw [← mul_assoc, mul_comm ((ρ.map cap) s) (ρ m)]
       exact ENNReal.mul_inv_cancel_right ((PMF.mem_support_iff _ _).mp hs)
         ((ρ.map cap).apply_ne_top s)
@@ -171,7 +175,7 @@ theorem fiberKernel_mass (ρ : PMF M) (cap : M → S) (s : S) (m : M) :
       simpa only [PMF.mem_support_iff, not_not] using hs
     rw [hzero, zero_mul]
     by_cases hm : cap m = s
-    · rw [if_pos hm]
+    · rw [ite_eq_left hm]
       symm
       by_contra hp
       apply hs
@@ -273,7 +277,7 @@ theorem flowPMF_first (flow : α → β → ℕ) (w : α → ℕ) (Q : ℕ)
   simp only [PMF.map_apply, tsum_fintype, flowPMF, weightedPMF_apply]
   rw [Fintype.sum_prod_type]
   simp only [Finset.sum_ite_irrel, Finset.sum_const_zero, Finset.sum_ite_eq,
-    Finset.mem_univ, if_true]
+    Finset.mem_univ, ite_true]
   rw [← Finset.sum_mul, ← Nat.cast_sum, hrow]
 
 theorem flowPMF_second (flow : α → β → ℕ) (w : α → ℕ) (v : β → ℕ) (Q : ℕ)
@@ -286,7 +290,7 @@ theorem flowPMF_second (flow : α → β → ℕ) (w : α → ℕ) (v : β → �
   simp only [PMF.map_apply, tsum_fintype, flowPMF, weightedPMF_apply]
   rw [Fintype.sum_prod_type, Finset.sum_comm]
   simp only [Finset.sum_ite_irrel, Finset.sum_const_zero, Finset.sum_ite_eq,
-    Finset.mem_univ, if_true]
+    Finset.mem_univ, ite_true]
   rw [← Finset.sum_mul, ← Nat.cast_sum, hcol]
 
 /-- Finite integer weighted Hall produces a supported probability coupling

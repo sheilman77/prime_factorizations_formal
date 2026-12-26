@@ -1,5 +1,9 @@
-import Arratia.ProductLog
-import Arratia.GridLow
+module
+
+public import Arratia.ProductLog
+public import Arratia.GridLow
+
+@[expose] public section
 
 /-! A finite lower bound for the initial Chebyshev sum. -/
 

@@ -1,4 +1,8 @@
-import Arratia.Lower4Step
+module
+
+public import Arratia.Lower4Step
+
+@[expose] public section
 
 /-!
 # From integer tests to the two real bounds

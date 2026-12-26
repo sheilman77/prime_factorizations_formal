@@ -1,5 +1,9 @@
-import Arratia.ProductMoment
-import Mathlib.Tactic.NormNum.Prime
+module
+
+public import Arratia.ProductMoment
+public import Mathlib.Tactic.NormNum.Prime
+
+@[expose] public section
 
 namespace Arratia.Product
 open Arithmetic Real
@@ -30,7 +34,7 @@ theorem error_sum (n m : ℕ) (hm : 256 ≤ m) :
       intro q hq
       obtain ⟨hle,hp⟩ := mem_primesUpTo.mp hq
       rw [error,if_pos hle]
-      exact add_le_add_left ((log_le_log (by exact_mod_cast hp.pos)
+      exact add_le_add_right ((log_le_log (by exact_mod_cast hp.pos)
         (by exact_mod_cast hle : (q:ℝ) ≤ 256)).trans log_256) _
     simpa only [Finset.sum_const, count_256, nsmul_eq_mul, Nat.cast_ofNat,
       sub_self, mul_zero, add_zero] using hs

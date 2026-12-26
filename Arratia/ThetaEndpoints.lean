@@ -1,5 +1,9 @@
-import Arratia.ScanProof
-import Arratia.ThetaWitness
+module
+
+public import Arratia.ScanProof
+public import Arratia.ThetaWitness
+
+@[expose] public section
 
 /-!
 # A terminal check in the integer scan proves a whole infinite row

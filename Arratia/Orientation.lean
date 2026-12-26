@@ -1,9 +1,13 @@
-import Arratia.Arithmetic
-import Arratia.Prefix
-import Mathlib.Algebra.Order.Floor.Semifield
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
+module
+
+public import Arratia.Arithmetic
+public import Arratia.Prefix
+public import Mathlib.Algebra.Order.Floor.Semifield
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-!
 # Fractional orientations and the charging argument
@@ -336,7 +340,7 @@ theorem integer_boundary_edge_mapsTo (U : Set ℕ) (targets : Finset ℕ)
     (hpos m hm) (hcutoff m hm) (hword m hm)
   have hsort : List.Pairwise (· ≤ ·) (r ++ [(edgeOf m).1, (edgeOf m).2]) := by
     rw [← hword m hm]
-    exact Nat.primeFactorsList_sorted m
+    exact (Nat.primeFactorsList_sorted m).pairwise
   have hsortp : List.Pairwise (· ≤ ·) (r ++ [(edgeOf m).1]) :=
     hsort.sublist ((List.sublist_append_left [(edgeOf m).1] [(edgeOf m).2]).append_left r)
   have hsortq : List.Pairwise (· ≤ ·) (r ++ [(edgeOf m).2]) :=
@@ -399,7 +403,7 @@ theorem composite_remainder_count_le (targets : Finset ℕ) (r : List ℕ) (p n 
       exact List.mem_append_right _ hq
     have hsort : List.Pairwise (· ≤ ·) (a ++ remainder m) := by
       rw [show a ++ remainder m = m.primeFactorsList from (hword m hm).symm]
-      exact Nat.primeFactorsList_sorted m
+      exact (Nat.primeFactorsList_sorted m).pairwise
     have hge : ∀ q ∈ remainder m, p ≤ q := by
       intro q hq
       exact (List.pairwise_append.mp hsort).2.2 p (by simp [a]) q hq

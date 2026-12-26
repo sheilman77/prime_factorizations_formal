@@ -1,4 +1,8 @@
-import Arratia.CrudeMertensPairs
+module
+
+public import Arratia.CrudeMertensPairs
+
+@[expose] public section
 
 /-!
 # A stronger finite product estimate for thresholds at least 241

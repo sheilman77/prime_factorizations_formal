@@ -1,4 +1,8 @@
-import Arratia.Wheel
+module
+
+public import Arratia.Wheel
+
+@[expose] public section
 
 namespace Arratia.Wheel
 set_option maxRecDepth 30000

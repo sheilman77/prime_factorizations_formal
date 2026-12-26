@@ -1,5 +1,9 @@
-import Arratia.StripesProof
-import Arratia.BroadTests
+module
+
+public import Arratia.StripesProof
+public import Arratia.BroadTests
+
+@[expose] public section
 
 namespace Arratia.Stripes.Broad
 

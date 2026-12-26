@@ -1,5 +1,9 @@
-import Arratia.Remaining
-import Arratia.SelbergTail
+module
+
+public import Arratia.Remaining
+public import Arratia.SelbergTail
+
+@[expose] public section
 
 /-!
 # Explicit premises for the analytic route to the coupling

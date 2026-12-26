@@ -1,6 +1,10 @@
-import Arratia.ProductUniform
-import Arratia.SelbergTwelve
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
+module
+
+public import Arratia.ProductUniform
+public import Arratia.SelbergTwelve
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+
+@[expose] public section
 
 /-!
 # A sharpened summation by parts for the large-prime sieve
@@ -64,7 +68,8 @@ theorem primitive_deriv {s x : ℝ} (hx : 0 < x) :
 
 theorem derivative {s x : ℝ} (hx : 0 < x) :
     HasDerivAt (fun t => primitive t s - 7/8 * log t) (kernel x s - 7/8 / x) x := by
-  simpa only [div_eq_mul_inv] using
+  rw [div_eq_mul_inv (7/8 : ℝ) x]
+  exact
     ((primitive_deriv (s:=s) hx).sub ((Real.hasDerivAt_log hx.ne').const_mul (7/8)))
 
 theorem integral_step {x s : ℝ} (hx : 1 ≤ x) (hs : 0 ≤ s) (hs' : s ≤ 1/8) :

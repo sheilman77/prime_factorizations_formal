@@ -1,5 +1,9 @@
-import Arratia.ChebUpper
-import Arratia.SelbergTail
+module
+
+public import Arratia.ChebUpper
+public import Arratia.SelbergTail
+
+@[expose] public section
 
 /-!
 # An unconditional upper bound for the prime count

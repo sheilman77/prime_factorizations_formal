@@ -1,9 +1,11 @@
+module
+
 import Arratia
-import Lean.Util.CollectAxioms
+import Lean
 
 /-!
 A transitive axiom audit of every theorem in the project modules,
-including compiler-generated lemmas and private names. This is a diagnostic program, not an extra mathematical axiom.
+including compiler-generated lemmas and private names.
 It fails if a theorem depends on any axiom outside Lean's three standard
 classical foundations. It therefore rejects `sorryAx`, native-evaluation
 trust axioms, and any additional project-specific axiom.
@@ -11,30 +13,46 @@ trust axioms, and any additional project-specific axiom.
 
 open Lean Elab Command in
 run_cmd do
-  let env ← getEnv
+  -- A normal module import hides proof bodies and private declarations.
+  -- Load the compiled data separately, without initializing any extensions.
+  let env ← importModules #[{ module := `Arratia }] {} (level := .private)
   let allowed : Array Name := #[``propext, ``Classical.choice, ``Quot.sound]
-  let mut checked := 0
-  -- Reuse Lean's own dependency collector with one visited set. Shared
-  -- mathlib dependencies are traversed once; every project theorem is a
-  -- traversal root, so the resulting axiom set is their exact union.
-  let mut traversal : CollectAxioms.State := {}
-  for (name, info) in env.constants.toList do
-    let some idx := env.getModuleIdxFor? name | continue
-    if (`Arratia).isPrefixOf env.header.moduleNames[idx.toNat]! then
+  let mut pending : Array Name := #[]
+  let mut visited : NameHashSet := {}
+  let mut checked : Nat := 0
+  -- Skip Mathlib's declarations here. We visit external dependencies below.
+  for mod in env.header.moduleNames, data in env.header.moduleData do
+    unless (`Arratia).isPrefixOf mod do continue
+    for info in data.constants do
       match info with
-      | .axiomInfo _ => throwError "Project axiom is forbidden: {name}"
+      | .axiomInfo _ => throwError "Project axiom is forbidden: {info.name}"
       | .thmInfo _ =>
-        let (_, next) := ((CollectAxioms.collect name).run env).run traversal
-        traversal := next
+        -- Distinct modules can generate lemmas with the same name.
+        -- Inspect each stored proof before deduplicating its dependencies.
         checked := checked + 1
+        visited := visited.insert info.name
+        for dep in info.getUsedConstantsAsSet do
+          unless visited.contains dep do
+            pending := pending.push dep
       | _ => pure ()
   unless checked > 0 do
     throwError "No project theorem declarations were found."
-  for axiomName in traversal.axioms do
-    unless allowed.contains axiomName do
-      throwError "Unexpected transitive project dependency: {axiomName}"
+  -- Walk remaining dependencies, including types and opaque values.
+  let mut axioms : NameSet := {}
+  while let some name := pending.back? do
+    pending := pending.pop
+    if visited.contains name then continue
+    visited := visited.insert name
+    let some info := env.find? name | throwError "Missing declaration {name}"
+    if let .axiomInfo _ := info then
+      unless allowed.contains name do
+        throwError "Unexpected transitive project dependency: {name}"
+      axioms := axioms.insert name
+    for dep in info.getUsedConstantsAsSet do
+      unless visited.contains dep do
+        pending := pending.push dep
   logInfo m!"PASS  Checked {checked} Arratia theorem declarations."
-  logInfo m!"The complete axiom set is {traversal.axioms}."
+  logInfo m!"The complete axiom set is {axioms.toList}."
 
 #print axioms Arratia.arratia_one_prime
 #print axioms Arratia.onePrimeWithMultiplier

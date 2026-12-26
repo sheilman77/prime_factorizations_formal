@@ -1,4 +1,8 @@
-import Arratia.BandCounts
+module
+
+public import Arratia.BandCounts
+
+@[expose] public section
 
 namespace Arratia.Stripes.Band
 

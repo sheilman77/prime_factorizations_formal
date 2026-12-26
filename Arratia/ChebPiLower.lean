@@ -1,4 +1,8 @@
-import Arratia.ChebThetaLower
+module
+
+public import Arratia.ChebThetaLower
+
+@[expose] public section
 
 /-!
 # A finite-range lower bound with leading constant one

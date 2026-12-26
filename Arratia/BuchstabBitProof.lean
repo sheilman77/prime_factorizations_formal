@@ -1,5 +1,9 @@
-import Arratia.BuchstabBits
-import Arratia.PackedCount
+module
+
+public import Arratia.BuchstabBits
+public import Arratia.PackedCount
+
+@[expose] public section
 
 /-!
 # Soundness of the one-bit sieve

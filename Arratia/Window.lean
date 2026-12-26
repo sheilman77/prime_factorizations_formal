@@ -1,4 +1,8 @@
-import Arratia.Remaining
+module
+
+public import Arratia.Remaining
+
+@[expose] public section
 
 /-!
 # Shorter window for large primes

@@ -1,4 +1,8 @@
-import Arratia.ProductPanel
+module
+
+public import Arratia.ProductPanel
+
+@[expose] public section
 
 /-! The decreasing kernel for the semiprime count needs only the first panel. -/
 

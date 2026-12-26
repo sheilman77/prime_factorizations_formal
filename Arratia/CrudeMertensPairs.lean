@@ -1,4 +1,8 @@
-import Arratia.CrudeTransfer
+module
+
+public import Arratia.CrudeTransfer
+
+@[expose] public section
 
 /-!
 # A stronger finite Euler-product lower bound by counting ordered pairs

@@ -1,4 +1,8 @@
-import Arratia.PrefixRoutes
+module
+
+public import Arratia.PrefixRoutes
+
+@[expose] public section
 
 /-!
 # A finite network with at most 2n+2 vertices and 5n-1 arcs

@@ -1,4 +1,8 @@
-import Arratia.Buchstab
+module
+
+public import Arratia.Buchstab
+
+@[expose] public section
 
 /-!
 # Abel summation with sharp control of the initial term

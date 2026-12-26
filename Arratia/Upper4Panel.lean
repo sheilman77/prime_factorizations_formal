@@ -1,4 +1,8 @@
-import Arratia.Upper4Tools
+module
+
+public import Arratia.Upper4Tools
+
+@[expose] public section
 
 /-!
 # Two logarithmic panels on the first strip

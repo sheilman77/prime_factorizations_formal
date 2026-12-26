@@ -1,5 +1,9 @@
-import Arratia.ProductAbel
-import Arratia.ProductTransfer
+module
+
+public import Arratia.ProductAbel
+public import Arratia.ProductTransfer
+
+@[expose] public section
 
 /-!
 # Unconditional large-prime tail beginning at the ninth power
@@ -63,13 +67,12 @@ theorem nine_loss {p : ℕ} (hpT : 100000000 ≤ p) {y u : ℝ}
   have hs0 := step_pos hL0
   have hm := step_mul hL0
   have hmu := congrArg (fun x => x * u) hm
-  dsimp at hmu
   have h₁ := mul_le_mul_of_nonneg_left log25_upper hs0.le
   have h₂ := mul_le_mul_of_nonneg_left (log_large_upper hL) hs0.le
   have h₃ := mul_le_mul_of_nonneg_right hs (Real.log_nonneg (by linarith : 1 ≤ u))
   have h₄ := LongRange.log_linear hu0 (by norm_num : (0:ℝ) < 9)
   unfold tailLoss
-  apply (add_le_add_right (sharp_loss (p:=p) (by omega) hs0 hs4 hm _) _).trans
+  apply (add_le_add_left (sharp_loss (p:=p) (by omega) hs0 hs4 hm _) _).trans
   rw [log_level hy hu0 hL0 (by norm_num) hlog]
   linarith only [hmu,hm,h₁,h₂,h₃,h₄,hs,hu,log_nine_lt]
 

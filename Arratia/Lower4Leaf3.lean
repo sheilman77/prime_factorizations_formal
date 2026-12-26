@@ -1,4 +1,8 @@
-import Arratia.Lower4Verify
+module
+
+public import Arratia.Lower4Verify
+
+@[expose] public section
 
 namespace Arratia.Lower4.Table
 set_option maxRecDepth 35000

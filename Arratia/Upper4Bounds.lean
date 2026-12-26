@@ -1,5 +1,9 @@
-import Arratia.Upper4Fourth
-import Arratia.Theta4Result
+module
+
+public import Arratia.Upper4Fourth
+public import Arratia.Theta4Result
+
+@[expose] public section
 
 /-!
 # Unconditional large-prime window

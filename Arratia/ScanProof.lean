@@ -1,4 +1,8 @@
-import Arratia.Scan
+module
+
+public import Arratia.Scan
+
+@[expose] public section
 
 /-! # Soundness of a scan through all the required integer comparisons -/
 

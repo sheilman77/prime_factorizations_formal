@@ -1,4 +1,8 @@
-import Arratia.ProbabilityCharging
+module
+
+public import Arratia.ProbabilityCharging
+
+@[expose] public section
 
 /-!
 # Neighborhoods for the last-two deletion condition
@@ -42,8 +46,8 @@ theorem word_eq {m : ℕ} {a : List ℕ} (h : a.Sublist m.primeFactorsList) :
     a.prod.primeFactorsList = a := by
   have hp : ∀ p ∈ a, p.Prime :=
     fun p hmem => Nat.prime_of_mem_primeFactorsList (h.subset hmem)
-  exact (List.eq_of_perm_of_sorted (Nat.primeFactorsList_unique rfl hp)
-    ((Nat.primeFactorsList_sorted m).sublist h) (Nat.primeFactorsList_sorted a.prod)).symm
+  exact ((Nat.primeFactorsList_unique rfl hp).eq_of_pairwise'
+    ((Nat.primeFactorsList_sorted m).pairwise.sublist h) (Nat.primeFactorsList_sorted a.prod).pairwise).symm
 
 theorem endpoints {A : Finset ℕ} {m : ℕ} (hm : m ∈ A)
     {r : List ℕ} {p q : ℕ} (hw : m.primeFactorsList = r ++ [p,q]) :

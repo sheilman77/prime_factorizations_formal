@@ -1,4 +1,8 @@
-import Arratia.ProductFirstSum
+module
+
+public import Arratia.ProductFirstSum
+
+@[expose] public section
 
 /-! Bounding the normalized rough count up to and including the cube. -/
 

@@ -1,5 +1,9 @@
-import Arratia.ProductSmoothTransfer
-import Arratia.BuchstabPanels
+module
+
+public import Arratia.ProductSmoothTransfer
+public import Arratia.BuchstabPanels
+
+@[expose] public section
 
 /-! # A one-sided prime-count estimate with its endpoint correction -/
 

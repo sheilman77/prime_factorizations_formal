@@ -1,6 +1,10 @@
-import Arratia.RationalLift
-import Arratia.Prefix
-import Arratia.Geometric
+module
+
+public import Arratia.RationalLift
+public import Arratia.Prefix
+public import Arratia.Geometric
+
+@[expose] public section
 
 /-!
 # Hall's criterion for a finite prefix observation
@@ -191,7 +195,7 @@ theorem coupling (ρ : PMF ℕ) (n : ℕ) (hn : 0 < n)
       exact (PMF.mem_support_map_iff _ _ _).mpr ⟨(m, i), hmi, rfl⟩
     simpa only [index_value] using hs _ _ hji
   refine ⟨lifted.map (fun mi => (mi.1, targetValue mi.2)), ?_, ?_, ?_, ?_⟩
-  · simpa only [PMF.map_id] using map_isCoupling hl id targetValue
+  · simpa only [PMF.map_id, id_eq] using map_isCoupling hl id targetValue
   · exact map_supported hs' id targetValue (fun _ _ h => h)
   · apply hasRationalMass_map_injective lifted hlrat
     intro a b h

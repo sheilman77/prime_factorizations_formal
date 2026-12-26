@@ -1,4 +1,8 @@
-import Arratia.LogBounds
+module
+
+public import Arratia.LogBounds
+
+@[expose] public section
 
 /-! # Certified constants for the two factorial estimates -/
 

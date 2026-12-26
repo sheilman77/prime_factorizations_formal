@@ -1,4 +1,8 @@
-import Mathlib.Data.Nat.GCD.Basic
+module
+
+public import Mathlib.Data.Nat.GCD.Basic
+
+@[expose] public section
 
 /-! # A finite test of the discrepancy over the period 510510 -/
 

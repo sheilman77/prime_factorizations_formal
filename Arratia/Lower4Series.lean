@@ -1,6 +1,10 @@
-import Arratia.Lower4Bound
-import Arratia.Lower4Envelope
-import Arratia.Lower4Tables
+module
+
+public import Arratia.Lower4Bound
+public import Arratia.Lower4Envelope
+public import Arratia.Lower4Tables
+
+@[expose] public section
 
 /-!
 # Verification of the small-threshold window from a prime-counting estimate

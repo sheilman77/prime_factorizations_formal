@@ -1,7 +1,11 @@
-import Arratia.BonferroniBounds
-import Arratia.PackedTransfer
-import Arratia.ProductUniform
-import Arratia.Cheb953Result
+module
+
+public import Arratia.BonferroniBounds
+public import Arratia.PackedTransfer
+public import Arratia.ProductUniform
+public import Arratia.Cheb953Result
+
+@[expose] public section
 
 /-!
 # From affine bounds on the excess to the master inequality

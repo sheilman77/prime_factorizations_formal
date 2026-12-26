@@ -1,7 +1,11 @@
-import Arratia.BuchstabMeshBits
-import Arratia.BuchstabAbel
-import Arratia.ProductMoment
-import Arratia.ThetaSeven
+module
+
+public import Arratia.BuchstabMeshBits
+public import Arratia.BuchstabAbel
+public import Arratia.ProductMoment
+public import Arratia.ThetaSeven
+
+@[expose] public section
 
 /-!
 # Directed estimates on a single panel

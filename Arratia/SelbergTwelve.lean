@@ -1,4 +1,8 @@
-import Arratia.ElevenTransfer
+module
+
+public import Arratia.ElevenTransfer
+
+@[expose] public section
 
 /-!
 # Unconditional master inequality above the twelfth power for large primes
@@ -93,7 +97,7 @@ theorem corrected_step
     _ ≤ _ := hbound
     _ = (1387:ℝ)/1000 * (k*h + power p (k*h) - 1) := by field_simp; ring
     _ ≤ _ := mul_le_mul_of_nonneg_left
-      (sub_le_sub_right (add_le_add_left hexp _) 1) (by norm_num)
+      (sub_le_sub_right (add_le_add_right hexp _) 1) (by norm_num)
 
 theorem corrected_loss
     {p : ℕ} (hp : 1 ≤ p) (hbig : 92/5 ≤ log p) {h : ℝ} (hh : 0 < h) (hh4 : 4*h ≤ 1/8)
@@ -101,7 +105,7 @@ theorem corrected_loss
     log (loss p z (4*h)) ≤ -(4*h) * log z + (1387:ℝ)/1000 * (4*h + 483/100) - 1/2 := by
   apply (log_loss_panels p z hh.le).trans
   rw [add_sub_assoc]
-  apply add_le_add_left
+  apply add_le_add_right
   have h₀ := mul_le_mul_of_nonneg_left (corrected_primeSum hp hbig
     (le_refl (0 : ℝ)) (by norm_num)) hh.le
   rw [primitive, if_pos rfl] at h₀
@@ -124,12 +128,11 @@ theorem twelve_loss_bound {p : ℕ} (hp : p.Prime) {y u : ℝ}
   have hs0 := step_pos hL0
   have hm := step_mul hL0
   have hmu := congrArg (fun x => x * u) hm
-  dsimp at hmu
   have h₁ := mul_le_mul_of_nonneg_left log80_upper hs0.le
   have h₂ := mul_le_mul_of_nonneg_left (log_large_upper hL) hs0.le
   have h₃ := mul_le_mul_of_nonneg_right hs (Real.log_nonneg (by linarith : 1 ≤ u))
   unfold tailLoss
-  apply (add_le_add_right (corrected_loss hp.one_le hL
+  apply (add_le_add_left (corrected_loss hp.one_le hL
     hs0 hs4 hm _) _).trans
   rw [log_level hy hu0 hL0 (by norm_num) hlog]
   linarith only [hmu,hm,h₁,h₂,h₃,hs]

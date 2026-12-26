@@ -1,4 +1,8 @@
-import Arratia.Buchstab
+module
+
+public import Arratia.Buchstab
+
+@[expose] public section
 
 /-! # Prime statistics for the discrepancy grid -/
 

@@ -1,5 +1,9 @@
-import Arratia.Orientation
-import Arratia.EulerProduct
+module
+
+public import Arratia.Orientation
+public import Arratia.EulerProduct
+
+@[expose] public section
 
 /-!
 # Actual semiprime loads and the arithmetic master inequality

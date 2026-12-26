@@ -1,6 +1,10 @@
-import Arratia.BuchstabReciprocal
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
+module
+
+public import Arratia.BuchstabReciprocal
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+
+@[expose] public section
 
 /-!
 # Three logarithmic kernels on the first strip

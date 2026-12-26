@@ -1,14 +1,22 @@
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Data.Nat.GCD.Basic
-import Mathlib.Data.Set.Lattice
-import Mathlib.Data.Finset.Card
-import Mathlib.Tactic.Common
-import Mathlib.Combinatorics.Hall.Finite
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Algebra.GCDMonoid.Finset
-import Mathlib.Algebra.GCDMonoid.Nat
-import Mathlib.NumberTheory.Divisors
+module
+
+public import Mathlib.Data.Nat.Prime.Basic
+public import Mathlib.Data.Nat.GCD.Basic
+public import Mathlib.Data.Set.Lattice.Bounded
+public import Mathlib.Data.Set.Lattice.Disjoint
+public import Mathlib.Data.Set.Lattice.Image
+public import Mathlib.Data.Set.Lattice.Indexed
+public import Mathlib.Data.Set.Lattice.Order
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Tactic.Common
+public import Mathlib.Combinatorics.Hall.Finite
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Algebra.GCDMonoid.Finset
+public import Mathlib.Algebra.GCDMonoid.Nat
+public import Mathlib.NumberTheory.Divisors
+
+@[expose] public section
 
 /-!
 # Divisibility Hall reductions for the one-prime coupling
@@ -88,13 +96,13 @@ theorem complement_enlargement (D : Set ℕ) :
   classical
   ext m
   simp only [Set.mem_compl_iff, mem_enlargement_iff, mem_core]
-  push_neg
+  push Not
   tauto
 
 /-- The corresponding identity after restricting to any target set. -/
 theorem target_sdiff_enlargement (T D : Set ℕ) :
     T \ enlargement D = T ∩ core Dᶜ := by
-  rw [Set.diff_eq, complement_enlargement]
+  rw [Set.sdiff_eq, complement_enlargement]
 
 theorem subset_enlargement (D : Set ℕ) : D ⊆ enlargement D :=
   fun _ hm => Or.inl hm
@@ -303,7 +311,8 @@ instance {w : α → ℕ} : DecidableEq (Clones w) := inferInstanceAs (Decidable
 
 omit [DecidableEq α] in
 @[simp] theorem card_clones (w : α → ℕ) : Fintype.card (Clones w) = ∑ a, w a := by
-  simp [Clones, Fintype.card_sigma]
+  change Fintype.card (Σ a : α, Fin (w a)) = _
+  simp
 
 /-- All clones of a specified set of original vertices. -/
 def clonesOver (w : α → ℕ) (A : Finset α) : Finset (Clones w) :=
@@ -312,7 +321,7 @@ def clonesOver (w : α → ℕ) (A : Finset α) : Finset (Clones w) :=
 omit [Fintype α] [DecidableEq α] in
 @[simp] theorem mem_clonesOver {w : α → ℕ} {A : Finset α} {x : Clones w} :
     x ∈ clonesOver w A ↔ x.1 ∈ A := by
-  simp [clonesOver, Clones]
+  exact Finset.mem_sigma.trans ⟨And.left, fun h => ⟨h, Finset.mem_univ _⟩⟩
 
 omit [Fintype α] [DecidableEq α] in
 @[simp] theorem card_clonesOver (w : α → ℕ) (A : Finset α) :
@@ -365,6 +374,7 @@ theorem integer_weightedHall_equiv
   refine ⟨e, ?_⟩
   intro x
   have hx := mem_clonesOver.mp (hr x)
+  change r x.1 (f x).1
   simpa using hx
 
 /-- Integer mass sent along an edge by a bijection of clones. -/

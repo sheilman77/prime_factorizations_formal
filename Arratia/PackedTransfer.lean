@@ -1,7 +1,11 @@
-import Arratia.PackedSound
-import Arratia.BinomialTransfer
-import Arratia.GridResults
-import Arratia.ThetaWitness
+module
+
+public import Arratia.PackedSound
+public import Arratia.BinomialTransfer
+public import Arratia.GridResults
+public import Arratia.ThetaWitness
+
+@[expose] public section
 
 /-!
 # The affine budgets used by the packed checker

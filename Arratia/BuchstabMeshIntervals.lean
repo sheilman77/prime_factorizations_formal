@@ -1,14 +1,18 @@
-import Arratia.BuchstabMeshProof
-import Arratia.BuchstabMeshBlocks0
-import Arratia.BuchstabMeshBlocks1
-import Arratia.BuchstabMeshBlocks2
-import Arratia.BuchstabMeshBlocks3
-import Arratia.BuchstabMeshBlocks4
-import Arratia.BuchstabMeshBlocks5
-import Arratia.BuchstabMeshBlocks6
-import Arratia.BuchstabMeshBlocks7
-import Arratia.BuchstabMeshBlocks8
-import Arratia.BuchstabMeshBlocks9
+module
+
+public import Arratia.BuchstabMeshProof
+public import Arratia.BuchstabMeshBlocks0
+public import Arratia.BuchstabMeshBlocks1
+public import Arratia.BuchstabMeshBlocks2
+public import Arratia.BuchstabMeshBlocks3
+public import Arratia.BuchstabMeshBlocks4
+public import Arratia.BuchstabMeshBlocks5
+public import Arratia.BuchstabMeshBlocks6
+public import Arratia.BuchstabMeshBlocks7
+public import Arratia.BuchstabMeshBlocks8
+public import Arratia.BuchstabMeshBlocks9
+
+@[expose] public section
 
 /-! Concatenate all grouped panel certificates. -/
 namespace Arratia.Buchstab.Mesh

@@ -1,4 +1,8 @@
-import Arratia.BuchstabPrime
+module
+
+public import Arratia.BuchstabPrime
+
+@[expose] public section
 
 /-!
 # A uniform first-strip envelope

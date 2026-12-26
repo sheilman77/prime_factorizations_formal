@@ -1,5 +1,9 @@
-import Arratia.Probability
-import Arratia.Prefix
+module
+
+public import Arratia.Probability
+public import Arratia.Prefix
+
+@[expose] public section
 
 /-!
 # Common integer denominators for finite rational probability laws
@@ -110,7 +114,7 @@ theorem weightedPMF_outerMass (w : α → ℕ) (Q : ℕ) (hQ : 0 < Q)
       (Hall.weightedMass w f D : ℝ≥0∞) * (Q : ℝ≥0∞)⁻¹ := by
   classical
   rw [PMF.toOuterMeasure_apply_fintype]
-  simp only [Set.indicator_apply, Set.mem_setOf_eq, weightedPMF_apply]
+  simp only [Set.indicator_apply, Set.mem_ofPred_eq, weightedPMF_apply]
   rw [← Finset.sum_filter, ← Finset.sum_mul, ← Nat.cast_sum]
   rfl
 
@@ -129,7 +133,7 @@ theorem uniform_fraction_le_scaled_iff (n c k m : ℕ) (hn : 0 < n) (hc : 0 < c)
         rw [ENNReal.mul_inv_cancel hn0 (by simp), one_mul]
   have hright : (m : ℝ≥0∞) * ((n*c : ℕ) : ℝ≥0∞)⁻¹ * (n*c : ℕ) = (m : ℝ≥0∞) := by
     rw [mul_assoc, ENNReal.inv_mul_cancel hQ0 hQtop, mul_one]
-  rw [← ENNReal.mul_le_mul_right hQ0 hQtop, hleft, hright]
+  rw [← ENNReal.mul_le_mul_iff_left hQ0 hQtop, hleft, hright]
   norm_cast
 
 end Arratia.Probability

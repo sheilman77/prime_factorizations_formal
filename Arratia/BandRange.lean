@@ -1,5 +1,9 @@
-import Arratia.StripesProof
-import Arratia.BandTests
+module
+
+public import Arratia.StripesProof
+public import Arratia.BandTests
+
+@[expose] public section
 
 namespace Arratia.Stripes.Band
 

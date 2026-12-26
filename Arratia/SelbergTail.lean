@@ -1,4 +1,8 @@
-import Arratia.SelbergSum
+module
+
+public import Arratia.SelbergSum
+
+@[expose] public section
 
 /-!
 # Applying the Selberg bound to both analytic tails
@@ -125,7 +129,6 @@ theorem log_tailLoss {p : ℕ} (hp : p.Prime) {y u A : ℝ}
     (step_pos hL0) hs4 (step_mul hL0) _).trans
   rw [log_level hy hu hL0 hA hlog]
   have hm := congrArg (fun x => x * u) (step_mul hL0)
-  dsimp at hm
   linarith only [hm]
 
 theorem uniform_log_tailLoss {p : ℕ} (hp : p.Prime) (hp241 : 241 ≤ p) {y u : ℝ}

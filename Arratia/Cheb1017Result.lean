@@ -1,5 +1,9 @@
-import Arratia.ChebLarge
-import Arratia.Cheb1017
+module
+
+public import Arratia.ChebLarge
+public import Arratia.Cheb1017
+
+@[expose] public section
 
 /-! # Directed numerical evaluation of the upper table -/
 

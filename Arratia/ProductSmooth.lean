@@ -1,4 +1,8 @@
-import Arratia.ProductPotential
+module
+
+public import Arratia.ProductPotential
+
+@[expose] public section
 
 /-!
 # A weighted double sum of logarithmic factorials

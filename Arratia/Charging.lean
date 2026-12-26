@@ -1,4 +1,8 @@
-import Arratia.Orientation
+module
+
+public import Arratia.Orientation
+
+@[expose] public section
 
 /-!
 # The concrete first-entry charging decomposition
@@ -108,7 +112,7 @@ theorem coreTargets_covered {U : Set ℕ} (hroot : 1 ∉ U) (n : ℕ) :
     · rw [Nat.prod_primeFactorsList (show r ≠ 0 from ha0)]
       exact hpbound
     · rw [hcanon]
-      exact (Nat.primeFactorsList_sorted m).sublist hpref.sublist
+      exact (Nat.primeFactorsList_sorted m).pairwise.sublist hpref.sublist
     · rwa [hcanon]
   apply Finset.mem_biUnion.mpr
   refine ⟨r, hrmem, ?_⟩

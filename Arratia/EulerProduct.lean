@@ -1,6 +1,10 @@
-import Arratia.Arithmetic
-import Mathlib.NumberTheory.EulerProduct.Basic
-import Mathlib.NumberTheory.Harmonic.Bounds
+module
+
+public import Arratia.Arithmetic
+public import Mathlib.NumberTheory.EulerProduct.Basic
+public import Mathlib.NumberTheory.Harmonic.Bounds
+
+@[expose] public section
 
 /-!
 # The elementary Euler-product bound for orientation weights
@@ -51,7 +55,8 @@ theorem harmonic_le_inverse_alpha (p : ℕ) (hp : 1 ≤ p) :
     (fun m _ => inv_nonneg.mpr (Nat.cast_nonneg m.1)) (reciprocal_smooth_hasSum p)
   simp only [harmonic, Rat.cast_sum, Rat.cast_inv, Rat.cast_natCast]
   rw [← Fin.sum_univ_eq_sum_range]
-  simpa [Finset.sum_map, emb] using h
+  rw [Finset.sum_map] at h
+  exact h
 
 /-- The elementary bound used to ensure that every fractional orientation
 weight lies between zero and one. -/

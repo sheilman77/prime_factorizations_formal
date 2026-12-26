@@ -1,5 +1,9 @@
-import Arratia.Cheb1045Result
-import Arratia.ChebPacketTest
+module
+
+public import Arratia.Cheb1045Result
+public import Arratia.ChebPacketTest
+
+@[expose] public section
 
 /-!
 # Large argument variant of the table criterion

@@ -1,4 +1,8 @@
-import Arratia.BuchstabMesh
+module
+
+public import Arratia.BuchstabMesh
+
+@[expose] public section
 
 /-! Grouped panel certificates for consecutive half-open intervals. -/
 namespace Arratia.Buchstab.Mesh

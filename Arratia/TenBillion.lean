@@ -1,8 +1,12 @@
-import Arratia.StripeCover
-import Arratia.BroadRange
-import Arratia.BandRange
-import Arratia.AboveRange
-import Arratia.FarRange
+module
+
+public import Arratia.StripeCover
+public import Arratia.BroadRange
+public import Arratia.BandRange
+public import Arratia.AboveRange
+public import Arratia.FarRange
+
+@[expose] public section
 
 /-!
 # A coupling for every positive n through ten billion

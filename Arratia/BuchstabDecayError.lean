@@ -1,5 +1,9 @@
-import Arratia.BuchstabDecaySum
-import Arratia.SmallTailDiscrepancy
+module
+
+public import Arratia.BuchstabDecaySum
+public import Arratia.SmallTailDiscrepancy
+
+@[expose] public section
 
 /-!
 # The centered rough count and its small-prime boundary term

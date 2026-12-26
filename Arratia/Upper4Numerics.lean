@@ -1,4 +1,8 @@
-import Arratia.Upper4Raw
+module
+
+public import Arratia.Upper4Raw
+
+@[expose] public section
 
 /-!
 # Analytic majorants on the first strip

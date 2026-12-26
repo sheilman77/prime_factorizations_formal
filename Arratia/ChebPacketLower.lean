@@ -1,4 +1,8 @@
-import Arratia.ChebLarge
+module
+
+public import Arratia.ChebLarge
+
+@[expose] public section
 
 /-!
 # A packed comparison for lower estimates
@@ -21,7 +25,6 @@ theorem acceptsLower_sound {P M : Table} {K T : ℕ} (hp : valid P = true)
   have hall (k : ℕ) (h0 : 0 < k) (hK : k ≤ K) : remSum k M ≤ T + remSum k P := by
     have hs : (slack P M (T+1) K).testBit (64*k+63) = false := by
       have hc := congrArg (fun x : ℕ => x.testBit (64*k+63)) hbit
-      dsimp at hc
       rw [Nat.testBit_and,mask_bit h0 hK, Bool.and_true] at hc
       simpa using hc
     have hval := residue_lt (M:=M) (T:=T+1) h₁

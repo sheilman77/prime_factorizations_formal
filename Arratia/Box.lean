@@ -1,4 +1,8 @@
-import Arratia.ScanProof
+module
+
+public import Arratia.ScanProof
+
+@[expose] public section
 
 /-! # Simultaneous bounds for every prime in an interval -/
 

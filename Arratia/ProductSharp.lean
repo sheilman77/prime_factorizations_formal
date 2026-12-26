@@ -1,6 +1,10 @@
-import Arratia.ProductFloor
-import Arratia.GridLow
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
+module
+
+public import Arratia.ProductFloor
+public import Arratia.GridLow
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+
+@[expose] public section
 
 /-!
 # One-sided Chebyshev estimates suffice for the refined lower product

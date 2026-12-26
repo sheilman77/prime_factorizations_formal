@@ -1,4 +1,8 @@
-import Arratia.Capping
+module
+
+public import Arratia.Capping
+
+@[expose] public section
 
 #print axioms Arratia.Capping.factorization_powProduct_cap
 #print axioms Arratia.Capping.factorization_cutoffLCM_le

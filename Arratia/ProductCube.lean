@@ -1,7 +1,11 @@
-import Arratia.ProductWide
-import Arratia.ProductFirst
-import Arratia.ProductNine
-import Arratia.ProductRefined
+module
+
+public import Arratia.ProductWide
+public import Arratia.ProductFirst
+public import Arratia.ProductNine
+public import Arratia.ProductRefined
+
+@[expose] public section
 
 /-! # Coverage through the cube at the lower prime cutoff -/
 

@@ -1,5 +1,9 @@
-import Arratia.BuchstabDecay
-import Arratia.ProductFirst
+module
+
+public import Arratia.BuchstabDecay
+public import Arratia.ProductFirst
+
+@[expose] public section
 
 /-!
 # A shorter residual range via the two-step contraction

@@ -1,5 +1,9 @@
-import Arratia.BuchstabDecayError
-import Arratia.Affine
+module
+
+public import Arratia.BuchstabDecayError
+public import Arratia.Affine
+
+@[expose] public section
 
 /-!
 # Double propagation of a one-sided discrepancy estimate
@@ -112,8 +116,8 @@ theorem init_real (H : Initial) {p : ℕ} {x : ℝ} (hp : p.Prime) (hp' : 59 ≤
 
 theorem propagate (H : Initial) (p : ℕ) (hp : p.Prime) (hp' : 59 ≤ p)
     (x : ℝ) (hx : 0 < x) (hu : 2*log p ≤ log x) : error p x ≤ 7 * size p x := by
-  induction p using Nat.strong_induction_on generalizing x with
-  | h p ih =>
+  induction p using Nat.strongRecOn generalizing x with
+  | ind p ih =>
     by_cases hc : log x < 4*log p ∨ log x < 4*log 512
     · exact init_real H hp hp' hx hu hc
     push_neg at hc

@@ -1,4 +1,8 @@
-import Arratia.JointLaw
+module
+
+public import Arratia.JointLaw
+
+@[expose] public section
 
 /-!
 # Individual atoms of the geometric integer law
@@ -81,7 +85,7 @@ theorem sourceLaw_support_iff (n m : ℕ) :
   rintro ⟨hm,hsub⟩
   have hr : (∏ q ∈ primesUpTo n, q ^ m.factorization q) = m := by
     rw [← Nat.support_factorization] at hsub
-    have h := Nat.factorization_prod_pow_eq_self hm.ne'
+    have h := Nat.prod_factorization_pow_eq_self hm.ne'
     rw [Finsupp.prod] at h
     refine Eq.trans (Finset.prod_subset hsub ?_).symm h
     intro p _ hp

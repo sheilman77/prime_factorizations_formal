@@ -1,5 +1,9 @@
-import Arratia.Hall
-import Mathlib.Data.Nat.Factorization.Basic
+module
+
+public import Arratia.Hall
+public import Mathlib.Data.Nat.Factorization.Basic
+
+@[expose] public section
 
 /-!
 # Exponent capping preserves the finite divisor source
@@ -49,11 +53,11 @@ theorem factorization_powProduct_notMem {ps : List ℕ}
     | cons e es =>
       have hp := hprime p (by simp)
       have hrest : ∀ a ∈ ps, a.Prime := fun a ha => hprime a (by simp [ha])
-      have hqp : p ≠ q := by intro h; exact hq (by simp [h])
+      have hqp : q ≠ p := by intro h; exact hq (by simp [h])
       have hqrest : q ∉ ps := fun h => hq (by simp [h])
       rw [powProduct_cons, Nat.factorization_mul (pow_ne_zero _ hp.ne_zero)
-        (powProduct_ne_zero hrest es), Finsupp.add_apply, hp.factorization_pow,
-        Finsupp.single_apply, if_neg hqp, ih hrest es hqrest, zero_add]
+        (powProduct_ne_zero hrest es), add_apply, hp.factorization_pow,
+        Finsupp.single_apply, ite_eq_right hqp, ih hrest es hqrest, zero_add]
 
 /-- Capping distinct prime coordinates caps each prime factorization exponent. -/
 theorem factorization_powProduct_cap {ps : List ℕ}
@@ -75,13 +79,13 @@ theorem factorization_powProduct_cap {ps : List ℕ}
       rw [Nat.factorization_mul (pow_ne_zero _ hp.ne_zero)
         (powProduct_ne_zero hrest _),
         Nat.factorization_mul (pow_ne_zero _ hp.ne_zero) (powProduct_ne_zero hrest es)]
-      simp only [Finsupp.add_apply, hp.factorization_pow, Finsupp.single_apply]
-      by_cases hpq : p = q
+      simp only [add_apply, hp.factorization_pow, Finsupp.single_apply]
+      by_cases hpq : q = p
       · subst q
-        rw [if_pos rfl, if_pos rfl, ih hrest hnd,
+        rw [ite_eq_left rfl, ite_eq_left rfl, ih hrest hnd,
           factorization_powProduct_notMem hrest es hpnot]
         simp
-      · rw [if_neg hpq, if_neg hpq, zero_add, zero_add, ih hrest hnd]
+      · rw [ite_eq_right hpq, ite_eq_right hpq, zero_add, zero_add, ih hrest hnd]
 
 theorem factorization_finset_lcm_le (S : Finset ℕ) (n q : ℕ)
     (hpos : ∀ m ∈ S, m ≠ 0) (hbound : ∀ m ∈ S, m.factorization q ≤ n) :

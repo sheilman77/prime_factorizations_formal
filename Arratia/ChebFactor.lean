@@ -1,5 +1,9 @@
-import Arratia.Factorial
-import Arratia.LogBounds
+module
+
+public import Arratia.Factorial
+public import Arratia.LogBounds
+
+@[expose] public section
 
 /-!
 # Legendre's formula with floor weights
@@ -19,7 +23,7 @@ theorem F_eq {m n : ℕ} (hm : m ≤ n) :
   have hp : ∀ q ∈ S, q.Prime := by
     intro q h
     by_contra hn
-    exact (Finsupp.mem_support_iff.mp h) (Nat.factorization_eq_zero_of_non_prime _ hn)
+    exact (Finsupp.mem_support_iff.mp h) (Nat.factorization_eq_zero_of_not_prime _ hn)
   have hs : S ⊆ primesUpTo n := by
     intro q hq
     refine mem_primesUpTo.mpr ⟨?_,hp q hq⟩
@@ -27,13 +31,13 @@ theorem F_eq {m n : ℕ} (hm : m ≤ n) :
     exact Finsupp.mem_support_iff.mp hq
       (Nat.factorization_factorial_eq_zero_of_lt (hm.trans_lt h))
   have he : ∏ q ∈ S, q ^ m.factorial.factorization q = m.factorial :=
-    Nat.factorization_prod_pow_eq_self (Nat.factorial_ne_zero _)
+    Nat.prod_factorization_pow_eq_self (Nat.factorial_ne_zero _)
   have hne : ∀ q ∈ S, (q:ℝ)^m.factorial.factorization q ≠ 0 :=
     fun q hq => pow_ne_zero _ (by exact_mod_cast (hp q hq).ne_zero)
   unfold F
   conv_lhs => rw [← he,Nat.cast_prod]
   simp only [Nat.cast_pow]
-  rw [log_prod _ _ hne]
+  rw [log_prod hne]
   simp only [log_pow]
   apply Finset.sum_subset hs
   intro q _ hq

@@ -1,4 +1,8 @@
-import Arratia.Upper4Strip
+module
+
+public import Arratia.Upper4Strip
+
+@[expose] public section
 
 /-!
 # Fourth-power bound down to z = 216000
@@ -60,8 +64,7 @@ theorem reciprocal {t a b : ℝ} (H : PrimeBounds t) (ha : t ≤ a) (hab : a ≤
     have hlog := log_pos (by exact_mod_cast hp.one_lt : (1:ℝ) < q)
     have hq0 : (0:ℝ) < q := by exact_mod_cast hp.pos
     field_simp
-  · dsimp
-    rw [neg_sub_neg]
+  · rw [neg_sub_neg]
     apply add_le_add le_rfl
     have hd : D ≤ δ * log a := by
       unfold D δ

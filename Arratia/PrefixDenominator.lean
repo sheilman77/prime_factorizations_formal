@@ -1,5 +1,9 @@
-import Arratia.PrefixAtoms
-import Mathlib.Data.Rat.Lemmas
+module
+
+public import Arratia.PrefixAtoms
+public import Mathlib.Data.Rat.Lemmas
+
+@[expose] public section
 
 /-!
 # A common denominator for the finite prefix law

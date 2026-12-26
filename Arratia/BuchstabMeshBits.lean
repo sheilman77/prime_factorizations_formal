@@ -1,6 +1,10 @@
-import Arratia.BuchstabMesh
-import Arratia.BuchstabBitProof
-import Arratia.BuchstabMembership
+module
+
+public import Arratia.BuchstabMesh
+public import Arratia.BuchstabBitProof
+public import Arratia.BuchstabMembership
+
+@[expose] public section
 
 /-!
 # Correctness of the panel counts

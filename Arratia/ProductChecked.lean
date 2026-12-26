@@ -1,4 +1,8 @@
-import Arratia.ProductScan
+module
+
+public import Arratia.ProductScan
+
+@[expose] public section
 
 /-! Kernel evaluations for the fixed-precision bounds. Each row begins with
 the previous row's integer endpoints. All junctions are type-checked. -/

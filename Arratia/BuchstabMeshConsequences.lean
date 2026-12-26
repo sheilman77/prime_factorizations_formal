@@ -1,7 +1,11 @@
-import Arratia.BuchstabMeshProof
-import Arratia.BuchstabDensity
-import Arratia.ProductExtended
-import Arratia.ProductThetaSeed
+module
+
+public import Arratia.BuchstabMeshProof
+public import Arratia.BuchstabDensity
+public import Arratia.ProductExtended
+public import Arratia.ProductThetaSeed
+
+@[expose] public section
 
 /-!
 # Extracting endpoint and interval estimates from a panel certificate

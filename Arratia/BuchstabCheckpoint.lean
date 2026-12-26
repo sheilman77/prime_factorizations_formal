@@ -1,16 +1,20 @@
-import Arratia.BuchstabMembership
-import Arratia.BuchstabCountLemma
-import Arratia.BuchstabEndpoint
-import Arratia.BuchstabBlocks0
-import Arratia.BuchstabBlocks1
-import Arratia.BuchstabBlocks2
-import Arratia.BuchstabBlocks3
-import Arratia.BuchstabBlocks4
-import Arratia.BuchstabBlocks5
-import Arratia.BuchstabBlocks6
-import Arratia.BuchstabBlocks7
-import Arratia.BuchstabBlocks8
-import Arratia.BuchstabBlocks9
+module
+
+public import Arratia.BuchstabMembership
+public import Arratia.BuchstabCountLemma
+public import Arratia.BuchstabEndpoint
+public import Arratia.BuchstabBlocks0
+public import Arratia.BuchstabBlocks1
+public import Arratia.BuchstabBlocks2
+public import Arratia.BuchstabBlocks3
+public import Arratia.BuchstabBlocks4
+public import Arratia.BuchstabBlocks5
+public import Arratia.BuchstabBlocks6
+public import Arratia.BuchstabBlocks7
+public import Arratia.BuchstabBlocks8
+public import Arratia.BuchstabBlocks9
+
+@[expose] public section
 
 /-!
 # Exact verification of π(100,000,000)

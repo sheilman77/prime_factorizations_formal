@@ -1,6 +1,10 @@
-import Arratia.Lower4Defs
-import Arratia.GridProof
-import Arratia.ProductLog
+module
+
+public import Arratia.Lower4Defs
+public import Arratia.GridProof
+public import Arratia.ProductLog
+
+@[expose] public section
 
 /-!
 # Certified prime statistics on the power grid

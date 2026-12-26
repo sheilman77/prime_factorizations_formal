@@ -1,6 +1,10 @@
-import Arratia.ProductSmoothed
-import Arratia.ProductTransfer
-import Arratia.Cheb953Result
+module
+
+public import Arratia.ProductSmoothed
+public import Arratia.ProductTransfer
+public import Arratia.Cheb953Result
+
+@[expose] public section
 
 /-! # The middle region using the smoothed first moment -/
 

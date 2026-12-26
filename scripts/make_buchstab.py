@@ -9,6 +9,7 @@ Run from any directory with Python 3.10 or later. Allow 200 MB of RAM.
 from argparse import ArgumentParser
 from pathlib import Path
 from textwrap import wrap
+from lean_header import module_header
 
 ROOT = Path(__file__).resolve().parents[1] / "Arratia"
 END = 100_000_000
@@ -47,7 +48,7 @@ def count_sources(ds, bits):
     namespace = "Arratia.Buchstab.Bits"
     literal = "\n  ".join(wrap(str(ds), 95))
     yield "BuchstabTable", (
-        "import Arratia.BuchstabBits\n\n"
+        f"{module_header('Arratia.BuchstabBits')}\n\n"
         "/-! A fixed table used by the segmented kernel checks.\n"
         "Its exact membership and length are proved in BuchstabMembership. -/\n"
         f"namespace {namespace}\n\n"
@@ -58,7 +59,7 @@ def count_sources(ds, bits):
     assert sum(counts) == 5_760_227
     for group in range(10):
         body = (
-            "import Arratia.BuchstabTable\n\n"
+            f"{module_header('Arratia.BuchstabTable')}\n\n"
             "/-! Ten consecutive blocks of one million positions. -/\n"
             f"namespace {namespace}\n\n{OPTIONS}"
             "set_option maxHeartbeats 20000000\n\n"
@@ -138,7 +139,7 @@ def mesh_sources(blocks):
     groups = [(i, min(i + 40, len(blocks))) for i in range(0, len(blocks), 40)]
     for group, (i, j) in enumerate(groups):
         body = (
-            "import Arratia.BuchstabMesh\n\n"
+            f"{module_header('Arratia.BuchstabMesh')}\n\n"
             "/-! Grouped panel certificates for consecutive half-open intervals. -/\n"
             f"namespace {namespace}\n\n{OPTIONS}"
             "set_option maxHeartbeats 30000000\n\n"
@@ -153,9 +154,8 @@ def mesh_sources(blocks):
         values = (blocks[i][0], s+w*k) + blocks[i][3:8] + blocks[j-1][-5:]
         return "Span " + " ".join(map(str, values))
 
-    body = "import Arratia.BuchstabMeshProof\n"
-    for group in range(len(groups)):
-        body += f"import Arratia.BuchstabMeshBlocks{group}\n"
+    imports = [f"Arratia.BuchstabMeshBlocks{group}" for group in range(len(groups))]
+    body = module_header("Arratia.BuchstabMeshProof", *imports) + "\n"
     body += (
         "\n/-! Concatenate all grouped panel certificates. -/\n"
         f"namespace {namespace}\n\n{OPTIONS}"

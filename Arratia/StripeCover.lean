@@ -1,7 +1,11 @@
-import Arratia.StripesProof
-import Arratia.Medium
-import Arratia.ProductUniform
-import Arratia.Base
+module
+
+public import Arratia.StripesProof
+public import Arratia.Medium
+public import Arratia.ProductUniform
+public import Arratia.Base
+
+@[expose] public section
 
 /-!
 # A staircase of rough-count checks

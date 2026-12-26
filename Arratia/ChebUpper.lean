@@ -1,5 +1,9 @@
-import Arratia.ChebUpperCore
-import Arratia.GridResults
+module
+
+public import Arratia.ChebUpperCore
+public import Arratia.GridResults
+
+@[expose] public section
 
 /-!
 # Global theta upper bound

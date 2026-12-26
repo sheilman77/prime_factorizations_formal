@@ -1,5 +1,9 @@
-import Arratia.WheelProof
-import Arratia.Medium
+module
+
+public import Arratia.WheelProof
+public import Arratia.Medium
+
+@[expose] public section
 
 /-!
 # Completion of the tail through threshold 601

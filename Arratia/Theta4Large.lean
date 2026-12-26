@@ -1,4 +1,8 @@
-import Arratia.ChebInterval
+module
+
+public import Arratia.ChebInterval
+
+@[expose] public section
 
 /-!
 # A logarithmic correction in the prime-count estimates

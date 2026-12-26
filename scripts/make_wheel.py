@@ -1,7 +1,8 @@
 import math
 from pathlib import Path
+from lean_header import module_header
 root=Path(__file__).resolve().parents[1]; f=root/"Arratia/WheelTest.lean"
-s="""import Arratia.Wheel
+s=module_header("Arratia.Wheel")+"""
 
 namespace Arratia.Wheel
 set_option maxRecDepth 30000
@@ -18,8 +19,8 @@ def join(a):
  if len(a)==1:return f'(correct batch{a[0]})'
  k=len(a)//2
  return f'(combine\n   {join(a[:k])}\n   {join(a[k:])})'
-(root/"Arratia/WheelFull.lean").write_text('''import Arratia.WheelTest
-import Arratia.WheelProof
+header = module_header("Arratia.WheelTest", "Arratia.WheelProof")
+(root/"Arratia/WheelFull.lean").write_text(header+'''
 
 namespace Arratia.Wheel
 

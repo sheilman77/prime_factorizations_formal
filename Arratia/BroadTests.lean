@@ -1,3 +1,5 @@
-import Arratia.BroadPart01
-import Arratia.BroadPart02
-import Arratia.BroadPart03
+module
+
+public import Arratia.BroadPart01
+public import Arratia.BroadPart02
+public import Arratia.BroadPart03

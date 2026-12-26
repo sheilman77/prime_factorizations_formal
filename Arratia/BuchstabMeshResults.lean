@@ -1,6 +1,10 @@
-import Arratia.BuchstabMeshConsequences
-import Arratia.BuchstabMeshIntervals
-import Arratia.Cheb1017Result
+module
+
+public import Arratia.BuchstabMeshConsequences
+public import Arratia.BuchstabMeshIntervals
+public import Arratia.Cheb1017Result
+
+@[expose] public section
 
 /-!
 # Unconditional arithmetic estimates through the cutoff

@@ -1,4 +1,8 @@
-import Arratia.ProductFloor
+module
+
+public import Arratia.ProductFloor
+
+@[expose] public section
 
 /-!
 # An explicit upper bound on the logarithmic prime moment
@@ -40,7 +44,7 @@ theorem contributions (n : ℕ) :
   · intro q hq
     have hp : q.Prime := by
       by_contra hn
-      exact (Finsupp.mem_support_iff.mp hq) (Nat.factorization_eq_zero_of_non_prime _ hn)
+      exact (Finsupp.mem_support_iff.mp hq) (Nat.factorization_eq_zero_of_not_prime _ hn)
     apply mem_primesUpTo.mpr
     refine ⟨?_,hp⟩
     by_contra! h

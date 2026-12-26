@@ -1,6 +1,10 @@
-import Arratia.ChebKernel
-import Arratia.ChebStirling
-import Arratia.ChebLogs
+module
+
+public import Arratia.ChebKernel
+public import Arratia.ChebStirling
+public import Arratia.ChebLogs
+
+@[expose] public section
 
 /-!
 # Explicit upper bound for the Chebyshev theta function
@@ -58,8 +62,8 @@ theorem theta_step {n : ℕ} (h : 216000 ≤ n)
 /-- A finite initial segment is enough for the global inequality. -/
 theorem theta_from_initial (hb : ∀ n : ℕ, n ≤ 216000 → theta n ≤ (1071:ℝ)/1000*n)
     (n : ℕ) : theta n ≤ (1071:ℝ)/1000*n := by
-  induction n using Nat.strong_induction_on with
-  | h n ih =>
+  induction n using Nat.strongRecOn with
+  | ind n ih =>
     by_cases h : n ≤ 216000
     · exact hb n h
     exact theta_step (by omega) (ih _ (by omega))

@@ -1,5 +1,9 @@
-import Arratia.Factorial
-import Arratia.LogBounds
+module
+
+public import Arratia.Factorial
+public import Arratia.LogBounds
+
+@[expose] public section
 
 /-!
 # Controlling the floor loss using a decreasing envelope

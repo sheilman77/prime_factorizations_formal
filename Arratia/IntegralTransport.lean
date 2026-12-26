@@ -1,5 +1,9 @@
-import Arratia.LastTwoCoupling
-import Arratia.PrefixDenominator
+module
+
+public import Arratia.LastTwoCoupling
+public import Arratia.PrefixDenominator
+
+@[expose] public section
 
 /-!
 # An integral last-two transport with the cutoff LCM as total weight

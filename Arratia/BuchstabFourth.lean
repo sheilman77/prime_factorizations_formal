@@ -1,5 +1,9 @@
-import Arratia.BuchstabCompact
-import Arratia.ChebThetaLower
+module
+
+public import Arratia.BuchstabCompact
+public import Arratia.ChebThetaLower
+
+@[expose] public section
 
 /-! # A sufficient pair of first-strip estimates for the fourth strip -/
 namespace Arratia.Buchstab.Decay
@@ -31,8 +35,7 @@ theorem reciprocal_coarse {a b : ℝ} (ha : 100000000 ≤ a) (hab : a ≤ b) :
     have hq0 : (0:ℝ) < q := by exact_mod_cast hp.pos
     field_simp
 
-  · dsimp
-    rw [neg_sub_neg]
+  · rw [neg_sub_neg]
     apply add_le_add le_rfl
     have hl := (div_le_iff₀ ha0).mp (log_ratio_cutoff ha)
     have hu : 1017/1000*a - thetaBelow ⌈a⌉₊ ≤ δ * log a * a := by

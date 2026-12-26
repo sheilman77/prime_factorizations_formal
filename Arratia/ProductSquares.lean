@@ -1,4 +1,8 @@
-import Arratia.ProductSmooth
+module
+
+public import Arratia.ProductSmooth
+
+@[expose] public section
 
 /-!
 # A quadratic majorant for the smoothed floor error
@@ -103,13 +107,13 @@ theorem squares_error {x y : ℝ} (hy : 0 < y) {m : ℕ}
 
 theorem smooth_first {n q : ℕ} (hq : q ≤ n) (hp : q.Prime) :
     (n:ℝ)^3/3 / q ≤ smooth n (valuation q) + ceilingLoss n q := by
-  refine le_trans ?_ (add_le_add_right (smooth_valuation hp n) _)
+  refine le_trans ?_ (add_le_add_left (smooth_valuation hp n) _)
   unfold ceilingLoss
   split
   · apply squares_error (by exact_mod_cast hp.pos) (by exact_mod_cast Nat.div_mul_le_self n q)
     exact_mod_cast ((Nat.div_lt_iff_lt_mul hp.pos).mp (Nat.lt_succ_self (n/q))).le
   · have ht : ((n:ℝ)-q)^2 ≤ prefixSum (n/q) (fun j => ((n:ℝ)-j*(q:ℝ))^2) := by
-      simpa only [Nat.zero_add,Nat.cast_one,one_mul] using
+      simpa only [prefixSum, Nat.zero_add, Nat.cast_one, one_mul] using
         Finset.single_le_sum (f := fun i : ℕ => ((n:ℝ)-(i+1:ℕ)*(q:ℝ))^2)
           (fun i _ => sq_nonneg _) (Finset.mem_range.mpr (Nat.div_pos hq hp.pos))
     unfold lossLast

@@ -1,6 +1,10 @@
-import Arratia.ProductSmoothError
-import Arratia.ProductExplicit
-import Arratia.SelbergTail
+module
+
+public import Arratia.ProductSmoothError
+public import Arratia.ProductExplicit
+public import Arratia.SelbergTail
+
+@[expose] public section
 
 /-!
 # A uniform refined product bound from one finite moment and a constant theta bound
@@ -32,7 +36,7 @@ theorem smooth_moment (ht : ConstantTheta) {n : ℕ} (hn : 100000000 ≤ n) :
   have ht' := mul_le_mul_of_nonneg_left
     ((sub_le_self (tail 4096) (tail_nonneg hn0)).trans tail_4096)
     (show 0 ≤ (n:ℝ)^3/3 by positivity)
-  refine le_trans (add_le_add_right (moment_mono_step n) _) ?_
+  refine le_trans (add_le_add_left (moment_mono_step n) _) ?_
   apply le_of_mul_le_mul_left _ (show (0:ℝ) < (n:ℝ)^3/3 by positivity)
   change (n:ℝ)^3/3 * ((∑ q ∈ primesUpTo n, log q/(q-1:ℝ)) + _) ≤ _
   linarith only [hs,he,hf,hw,ht',smooth_other hx,show 0 ≤ (n:ℝ)^3 by positivity]

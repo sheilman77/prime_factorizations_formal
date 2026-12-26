@@ -1,6 +1,10 @@
-import Arratia.BuchstabBase
-import Arratia.BuchstabCheckpoint
-import Arratia.Certificates
+module
+
+public import Arratia.BuchstabBase
+public import Arratia.BuchstabCheckpoint
+public import Arratia.Certificates
+
+@[expose] public section
 
 /-!
 # The density and prime-count inputs follow from a single theta sandwich

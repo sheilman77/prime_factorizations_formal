@@ -1,5 +1,9 @@
-import Arratia.Frontier
-import Arratia.BuchstabCompact
+module
+
+public import Arratia.Frontier
+public import Arratia.BuchstabCompact
+
+@[expose] public section
 
 /-!
 # A fourth-power alternative for the remaining inequalities

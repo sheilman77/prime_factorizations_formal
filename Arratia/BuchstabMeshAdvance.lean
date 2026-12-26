@@ -1,5 +1,9 @@
-import Arratia.BuchstabMeshPanel
-import Arratia.GridResults
+module
+
+public import Arratia.BuchstabMeshPanel
+public import Arratia.GridResults
+
+@[expose] public section
 
 /-!
 # A verified transition between two neighboring panel endpoints

@@ -1,4 +1,8 @@
-import Arratia.ChebPacked
+module
+
+public import Arratia.ChebPacked
+
+@[expose] public section
 
 /-!
 # The weighted quotient digits of a packed table
@@ -31,7 +35,6 @@ theorem coeff_cons (d v : ℕ) (l : Table) :
   have ha := coeff_add ((d,v)::l) k
   rw [remSum,units] at ha
   have h := congrArg (fun x : ℕ => x*v) (Nat.div_add_mod k d)
-  dsimp at h
   linarith only [ha,h,coeff_add l k]
 
 theorem raw_word {l : Table} (hv : valid l = true) (k : ℕ) :
@@ -49,7 +52,6 @@ theorem raw_word {l : Table} (hv : valid l = true) (k : ℕ) :
     rw [coeff_cons,raw,word_add]
     rw [word_mul (d*v) (fun i => i/d)]
     have h := congrArg (fun x : ℕ => d*v*x) (stride_word hd.1 k)
-    dsimp at h
     linarith only [h,ih hl]
 
 def modulus (k : ℕ) := A^(k+1)
@@ -65,7 +67,6 @@ theorem packet_congr {l : Table} (hv : valid l = true) (k : ℕ) :
       word (coeff l) (k+1) + modulus k * (coeff l k * ones 64 (k+1)) := by
     have h := congrArg (fun x : ℕ => x * ones 64 (k+1)) (raw_word hv k)
     have hc := congrArg (fun x : ℕ => x * word (coeff l) (k+1)) ha
-    dsimp at h hc
     unfold packet modulus at *
     linarith only [h,hc]
   have hm (x y : ℕ) : x + modulus k * y ≡ x [MOD modulus k] := by

@@ -1,4 +1,8 @@
-import Arratia.ThetaAll
+module
+
+public import Arratia.ThetaAll
+
+@[expose] public section
 
 #print axioms Arratia.Theta.theta_le_of_diagonal
 #print axioms Arratia.Theta.theta_le_of_master

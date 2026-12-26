@@ -1,4 +1,8 @@
-import Arratia.ProbabilityCharging
+module
+
+public import Arratia.ProbabilityCharging
+
+@[expose] public section
 
 #print axioms Arratia.ProbabilityCharging.firstEntryCylinder_pairwiseDisjoint
 #print axioms Arratia.ProbabilityCharging.firstEntryCylinder_subset

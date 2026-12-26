@@ -1,8 +1,12 @@
-import Arratia.SmallTailTransfer
-import Arratia.EulerProduct
-import Arratia.SelbergSum
-import Arratia.Scan
-import Mathlib.NumberTheory.Primorial
+module
+
+public import Arratia.SmallTailTransfer
+public import Arratia.EulerProduct
+public import Arratia.SelbergSum
+public import Arratia.Scan
+public import Mathlib.NumberTheory.Primorial
+
+@[expose] public section
 
 /-!
 # A polynomial cutoff for the master inequality
@@ -19,7 +23,7 @@ theorem elementary_theta (y : ℝ) (hy : 0 ≤ y) : theta y ≤ (7:ℝ)/5*y := b
   have he : theta y = log (primorial m) := Scan.theta_eq_log_prim (m+1)
   rw [he]
   have h := Real.log_le_log (by exact_mod_cast primorial_pos m : (0:ℝ) < primorial m)
-    (by exact_mod_cast primorial_le_4_pow m : (primorial m:ℝ) ≤ 4^m)
+    (by exact_mod_cast primorial_le_four_pow m : (primorial m:ℝ) ≤ 4^m)
   rw [Real.log_pow, show (4:ℝ) = 2^2 by norm_num, Real.log_pow] at h
   have h' := mul_le_mul_of_nonneg_left log_two_lt_seven_tenths.le (Nat.cast_nonneg (α := ℝ) m)
   have hm : (m:ℝ) ≤ y := Nat.floor_le hy

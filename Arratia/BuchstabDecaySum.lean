@@ -1,5 +1,9 @@
-import Arratia.BuchstabDecayKernel
-import Arratia.BuchstabMeshResults
+module
+
+public import Arratia.BuchstabDecayKernel
+public import Arratia.BuchstabMeshResults
+
+@[expose] public section
 
 /-! # A weighted summation by parts with no endpoint loss -/
 namespace Arratia.Buchstab.Decay

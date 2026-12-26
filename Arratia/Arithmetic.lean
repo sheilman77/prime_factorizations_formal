@@ -1,12 +1,16 @@
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Algebra.Order.Floor.Ring
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Positivity
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Data.Nat.Prime.Basic
+public import Mathlib.Algebra.Order.Floor.Ring
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Positivity
+
+@[expose] public section
 
 /-!
 # Arithmetic reduction for the proposed Arratia orientation
@@ -156,8 +160,8 @@ theorem rough_count_partition_nat {p n : ℕ} (hp : 1 ≤ p) (hpn : p ≤ n) :
   have hfourth : (primesUpTo n).filter (fun q => ¬ q < p) =
       (primesUpTo n).filter (p ≤ ·) := by
     simp only [Nat.not_lt]
-  have hrough := (roughNumbers p n).filter_card_add_filter_neg_card_eq_card Nat.Prime
-  have hprimes := (primesUpTo n).filter_card_add_filter_neg_card_eq_card (· < p)
+  have hrough := (roughNumbers p n).card_filter_add_card_filter_not Nat.Prime
+  have hprimes := (primesUpTo n).card_filter_add_card_filter_not (· < p)
   rw [hfirst, hsecond, Finset.card_insert_of_notMem hone] at hrough
   rw [hthird, hfourth] at hprimes
   omega
@@ -230,7 +234,7 @@ theorem primeCount_split {p : ℕ} (hp : Nat.Prime p) {y : ℝ}
     primeCount y = (primesBelow p).card + 1 + (largerPrimes p y).card := by
   have hy : 0 ≤ y := le_trans (Nat.cast_nonneg p) hpy
   have hpn := (Nat.le_floor_iff hy).mpr hpy
-  have h := (primesUpTo ⌊y⌋₊).filter_card_add_filter_neg_card_eq_card (· ≤ p)
+  have h := (primesUpTo ⌊y⌋₊).card_filter_add_card_filter_not (· ≤ p)
   rw [primesUpTo_filter_le hp hpn, Finset.card_insert_of_notMem (by simp)] at h
   simpa [primeCount, largerPrimes, Nat.not_le] using h.symm
 

@@ -1,4 +1,8 @@
-import Arratia.BuchstabTable
+module
+
+public import Arratia.BuchstabTable
+
+@[expose] public section
 
 /-!
 # Certification of the sieve divisors

@@ -1,4 +1,8 @@
-import Arratia.ChebPacketLaw
+module
+
+public import Arratia.ChebPacketLaw
+
+@[expose] public section
 
 /-!
 # Verifying all floor inequalities by testing the top bit of each digit
@@ -110,7 +114,6 @@ theorem accepts_sound {P M : Table} {K T : ℕ} (hp : valid P = true)
   have hall (k : ℕ) (h0 : 0 < k) (hK : k ≤ K) : T + remSum k P ≤ remSum k M := by
     have hs : (slack P M T K).testBit (64*k+63) = true := by
       have hc := congrArg (fun x : ℕ => x.testBit (64*k+63)) hbit
-      dsimp at hc
       rw [Nat.testBit_and,mask_bit h0 hK, Bool.and_true] at hc
       exact hc
     rw [slack_word hp hm h₁ h₂,word_bit (residue P M T) _ hval k (by omega)] at hs

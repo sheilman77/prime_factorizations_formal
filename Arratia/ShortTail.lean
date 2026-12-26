@@ -1,4 +1,8 @@
-import Arratia.ShortLoss
+module
+
+public import Arratia.ShortLoss
+
+@[expose] public section
 
 namespace Arratia.ShortTail
 open Arithmetic Real

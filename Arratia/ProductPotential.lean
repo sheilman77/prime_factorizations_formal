@@ -1,5 +1,9 @@
-import Arratia.ProductBound
-import Arratia.Coverage
+module
+
+public import Arratia.ProductBound
+public import Arratia.Coverage
+
+@[expose] public section
 
 /-!
 # A discrete comparison principle for Mertens' product

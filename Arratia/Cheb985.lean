@@ -1,4 +1,8 @@
-import Arratia.ChebPacketLower
+module
+
+public import Arratia.ChebPacketLower
+
+@[expose] public section
 
 /-! # Integer coefficients and floor comparisons for the lower bound -/
 

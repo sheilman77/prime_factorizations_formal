@@ -1,4 +1,8 @@
-import Arratia.Lower4Grid
+module
+
+public import Arratia.Lower4Grid
+
+@[expose] public section
 
 /-!
 # Recovering cancellation from the surviving primes
@@ -114,7 +118,7 @@ theorem error_trivial {k A W B b p : ℕ} (hc : Cell k A W B b) (hp : edge k ≤
   apply mul_le_mul_of_nonneg_left _ D_pos.le
   apply (sub_le_self _ (mul_nonneg hy (alpha_nonneg p))).trans
   have h : roughCount p y ≤ ⌊y⌋₊ := by
-    simpa only [Nat.card_Icc, Nat.add_sub_cancel] using
+    simpa only [Nat.card_Icc, Nat.add_sub_cancel] using!
       Finset.card_filter_le (Finset.Icc 1 ⌊y⌋₊) (Rough p)
   exact (Nat.cast_le.mpr h).trans (Nat.floor_le hy)
 

@@ -1,5 +1,9 @@
-import Arratia.FiniteReduction
-import Arratia.RationalProbability
+module
+
+public import Arratia.FiniteReduction
+public import Arratia.RationalProbability
+
+@[expose] public section
 
 /-!
 # The probability core criterion with no chosen weights

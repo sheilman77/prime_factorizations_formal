@@ -1,5 +1,9 @@
-import Arratia.WheelTest
-import Arratia.WheelProof
+module
+
+public import Arratia.WheelTest
+public import Arratia.WheelProof
+
+@[expose] public section
 
 namespace Arratia.Wheel
 

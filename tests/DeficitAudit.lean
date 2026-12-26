@@ -1,4 +1,8 @@
-import Arratia.Deficit
+module
+
+public import Arratia.Deficit
+
+@[expose] public section
 
 #print axioms Arratia.Deficit.totalDeficit_eq_zero_iff
 #print axioms Arratia.Deficit.compatible_iff_totalDeficit_le_one

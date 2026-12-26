@@ -1,5 +1,9 @@
-import Arratia.ProductSquares
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
+module
+
+public import Arratia.ProductSquares
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+
+@[expose] public section
 
 /-! Integrating the decreasing upper bound on the weighted floor error. -/
 

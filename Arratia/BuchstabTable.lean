@@ -1,4 +1,8 @@
-import Arratia.BuchstabBits
+module
+
+public import Arratia.BuchstabBits
+
+@[expose] public section
 
 /-! A fixed table used by the segmented kernel checks.
 Its exact membership and length are proved in BuchstabMembership. -/

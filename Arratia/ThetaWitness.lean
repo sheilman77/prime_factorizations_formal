@@ -1,4 +1,8 @@
-import Arratia.ThetaSeven
+module
+
+public import Arratia.ThetaSeven
+
+@[expose] public section
 
 /-!
 # Finite endpoint witnesses for a whole half-line

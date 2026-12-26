@@ -1,4 +1,8 @@
-import Arratia.EulerProduct
+module
+
+public import Arratia.EulerProduct
+
+@[expose] public section
 
 /-!
 # The Chebyshev bound needed for the large vertices follows from the diagonal

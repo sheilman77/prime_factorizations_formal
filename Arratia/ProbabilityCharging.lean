@@ -1,6 +1,10 @@
-import Arratia.Charging
-import Arratia.WordCylinder
-import Arratia.Load
+module
+
+public import Arratia.Charging
+public import Arratia.WordCylinder
+public import Arratia.Load
+
+@[expose] public section
 
 /-!
 # From feasible semiprime loads to the actual Arratia coupling

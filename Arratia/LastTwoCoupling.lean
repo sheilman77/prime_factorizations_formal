@@ -1,6 +1,10 @@
-import Arratia.OnePrime
-import Arratia.LastTwoHall
-import Arratia.LastTwoLift
+module
+
+public import Arratia.OnePrime
+public import Arratia.LastTwoHall
+public import Arratia.LastTwoLift
+
+@[expose] public section
 
 /-!
 # A rational coupling with deletion of one of the last two factors

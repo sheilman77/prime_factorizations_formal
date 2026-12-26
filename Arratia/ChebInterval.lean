@@ -1,4 +1,8 @@
-import Arratia.ChebGap
+module
+
+public import Arratia.ChebGap
+
+@[expose] public section
 
 /-!
 # Prime-count bounds down to the mesh endpoint

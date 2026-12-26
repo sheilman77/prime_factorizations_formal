@@ -1,4 +1,8 @@
-import Arratia.SelbergFifteen
+module
+
+public import Arratia.SelbergFifteen
+
+@[expose] public section
 
 /-!
 # Large thresholds with shorter tails
@@ -50,13 +54,12 @@ theorem large_80_loss_bound {p : ℕ} (hp : p.Prime) {y u C : ℝ}
   have hs0 := step_pos hL0
   have hm := step_mul hL0
   have hmu := congrArg (fun x => x * u) hm
-  dsimp at hmu
   have h₁ := mul_le_mul_of_nonneg_left log80_upper hs0.le
   have h₂ := mul_le_mul_of_nonneg_left (log_large_upper hL) hs0.le
   have h₃ := mul_le_mul_of_nonneg_right hs (Real.log_nonneg (by linarith : 1 ≤ u))
   have h₄ := mul_le_mul_of_nonneg_left hs hC
   unfold tailLoss
-  apply (add_le_add_right (log_loss_weighted hC htheta hp.one_le
+  apply (add_le_add_left (log_loss_weighted hC htheta hp.one_le
     hs0 hs4 hm _) _).trans
   rw [log_level hy hu0 hL0 (by norm_num) hlog]
   linarith only [hmu,hm,h₁,h₂,h₃,h₄,hs]

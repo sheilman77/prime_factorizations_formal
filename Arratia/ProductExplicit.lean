@@ -1,5 +1,9 @@
-import Arratia.ProductChecked
-import Arratia.SelbergFifteen
+module
+
+public import Arratia.ProductChecked
+public import Arratia.SelbergFifteen
+
+@[expose] public section
 
 /-!
 # Explicit finite Euler-product estimates
@@ -30,7 +34,7 @@ theorem lower_from_theta {C c a : ℝ} (hC : 0 ≤ C)
   by_cases h : q ≤ 16383
   · exact ha'.trans (lower_16383 hq h)
   obtain ⟨hA,_,hT,_⟩ := seed_16384
-  refine ha.trans ((mul_le_mul hA (add_le_add_right hT c) hc' (alpha_nonneg _)).trans
+  refine ha.trans ((mul_le_mul hA (add_le_add_left hT c) hc' (alpha_nonneg _)).trans
     (product_lower (c := c) (by omega : 16384 ≤ q) ?_))
   intro n hn
   linarith only [moment_mono_step n, moment_upper hC ht hn, hc,
@@ -49,6 +53,6 @@ theorem lower_1017
 theorem upper {q : ℕ} (hq : 16384 ≤ q) : alpha q * log q ≤ (587:ℝ)/1000 := by
   obtain ⟨_,hA,hT,hT'⟩ := seed_16384
   refine (product_upper (c:=1) hq (fun n hn => moment_lower n (by omega))).trans ?_
-  exact (mul_le_mul hA (add_le_add_right hT' 1) (by linarith) (by norm_num)).trans (by norm_num)
+  exact (mul_le_mul hA (add_le_add_left hT' 1) (by linarith) (by norm_num)).trans (by norm_num)
 
 end Arratia.Product

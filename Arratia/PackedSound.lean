@@ -1,4 +1,8 @@
-import Arratia.PackedCount
+module
+
+public import Arratia.PackedCount
+
+@[expose] public section
 
 /-!
 # Coverage and soundness for adaptive subdivision

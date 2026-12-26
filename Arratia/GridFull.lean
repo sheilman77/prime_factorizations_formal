@@ -1,7 +1,11 @@
-import Arratia.GridSegment1
-import Arratia.GridSegment2
-import Arratia.GridSegment3
-import Arratia.GridSegment4
+module
+
+public import Arratia.GridSegment1
+public import Arratia.GridSegment2
+public import Arratia.GridSegment3
+public import Arratia.GridSegment4
+
+@[expose] public section
 
 namespace Arratia.Grid
 

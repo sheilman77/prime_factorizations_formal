@@ -1,4 +1,8 @@
-import Arratia.Charging
+module
+
+public import Arratia.Charging
+
+@[expose] public section
 
 /-!
 # First-entry count with only the last two deletions
@@ -67,7 +71,7 @@ theorem covered {U : Set ℕ} {n : ℕ} {A : Finset ℕ} (hroot : 1 ∉ U)
       (by simpa [r,Nat.mul_comm] using (Nat.le_of_dvd hmpos hd').trans hmn)
     have hpT : p ∈ firstEntryPrimes U r.primeFactorsList n := by
       rw [mem_firstEntryPrimes,hcanon]
-      exact ⟨hp,hb,(Nat.primeFactorsList_sorted m).sublist hpref.sublist,hfirst⟩
+      exact ⟨hp,hb,(Nat.primeFactorsList_sorted m).pairwise.sublist hpref.sublist,hfirst⟩
     refine Finset.mem_biUnion.mpr ⟨p,hpT,?_⟩
     unfold long
     refine Finset.mem_filter.mpr ⟨hm,?_⟩
@@ -119,7 +123,7 @@ theorem short_mapsTo {U : Set ℕ} {n r : ℕ} {A : Finset ℕ} (hA : A ⊆ Fins
   have hq : q.Prime := Nat.prime_of_mem_primeFactorsList (by rw [hword]; simp)
   have hs : List.Pairwise (· ≤ ·) (r.primeFactorsList ++ [p,q]) := by
     rw [← hword]
-    exact Nat.primeFactorsList_sorted m
+    exact (Nat.primeFactorsList_sorted m).pairwise
   have hpq : p ≤ q := by simpa using (List.pairwise_append.mp hs).2.1
   have hsp := hs.sublist ((List.sublist_append_left [p] [q]).append_left r.primeFactorsList)
   have hsq := hs.sublist ((List.sublist_cons_self p [q]).append_left r.primeFactorsList)

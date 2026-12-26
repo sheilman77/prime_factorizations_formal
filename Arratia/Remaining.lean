@@ -1,10 +1,14 @@
-import Arratia.PolynomialLoss
-import Arratia.CrudeTransfer
-import Arratia.QuarterMillion
-import Arratia.SelbergTwelve
-import Arratia.SmallTailUniform
-import Arratia.Uniform
-import Arratia.SmallTailFifteen
+module
+
+public import Arratia.PolynomialLoss
+public import Arratia.CrudeTransfer
+public import Arratia.QuarterMillion
+public import Arratia.SelbergTwelve
+public import Arratia.SmallTailUniform
+public import Arratia.Uniform
+public import Arratia.SmallTailFifteen
+
+@[expose] public section
 
 /-!
 # What remains after the unconditional reductions

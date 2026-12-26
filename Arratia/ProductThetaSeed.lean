@@ -1,4 +1,8 @@
-import Arratia.ProductThetaScan
+module
+
+public import Arratia.ProductThetaScan
+
+@[expose] public section
 
 /-! Certified lower sum of prime logarithms through 98304. -/
 

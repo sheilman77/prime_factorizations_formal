@@ -1,4 +1,8 @@
-import Arratia.PackedDigits
+module
+
+public import Arratia.PackedDigits
+
+@[expose] public section
 
 /-! # Turning a packed sieve into the exact count on any subsegment -/
 

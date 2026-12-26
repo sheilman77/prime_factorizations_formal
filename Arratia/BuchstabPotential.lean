@@ -1,4 +1,8 @@
-import Arratia.BuchstabPrime
+module
+
+public import Arratia.BuchstabPrime
+
+@[expose] public section
 
 /-!
 # A potential for recovering prime counts from theta

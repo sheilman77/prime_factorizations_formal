@@ -1,5 +1,9 @@
-import Arratia.Cheb981Result
-import Arratia.ChebPi
+module
+
+public import Arratia.Cheb981Result
+public import Arratia.ChebPi
+
+@[expose] public section
 
 /-!
 # Lower bounds on the Chebyshev functions
@@ -69,7 +73,7 @@ theorem psi_le_theta {B : ℕ} (hB : 0 < B) (n : ℕ) : V n (cut B) ≤ theta (n
     by_cases ht : t = 0
     · simp [ht]
     exact log_nonneg (by exact_mod_cast Nat.pos_of_ne_zero ht)
-  exact hs.trans (add_le_add_left (mul_le_mul_of_nonneg_right
+  exact hs.trans (add_le_add_right (mul_le_mul_of_nonneg_right
     (small_card (n:=n) (t:=t)) htL) _)
 
 theorem theta_lower_aux {n : ℕ} (hn : 100000000 ≤ n) :

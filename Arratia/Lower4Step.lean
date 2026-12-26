@@ -1,4 +1,8 @@
-import Arratia.Lower4Cost
+module
+
+public import Arratia.Lower4Cost
+
+@[expose] public section
 
 /-!
 # A discrepancy envelope for each block of prime thresholds
@@ -104,8 +108,8 @@ theorem block_good {P : ℕ → ℕ} (hP : ∀ i, i < 80 → (primesBelow (edge 
     (hcheck : ∀ i, i < 320 → updateOK P k A W B s v i) :
     ∀ i, i < 320 → ∀ p, Within k p → Good v i p := by
   intro i
-  induction i using Nat.strong_induction_on with
-  | h i ih =>
+  induction i using Nat.strongRecOn with
+  | ind i ih =>
     intro hi p hp y hy
     have hp1 : 1 ≤ p :=
       le_trans (by rw [edge_start]; decide : 1 ≤ edge 19) ((edge_mono hk).trans hp.1)

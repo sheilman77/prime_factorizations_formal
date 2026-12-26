@@ -30,9 +30,9 @@ if args.serial:
     graph = {}
     for source in sorted((project / "Arratia").glob("*.lean")):
         name = "Arratia." + source.stem
-        graph[name] = re.findall(r"^import (Arratia\.\w+)", source.read_text(encoding="utf-8"), re.M)
+        graph[name] = re.findall(r"^(?:public )?import (Arratia\.\w+)", source.read_text(encoding="utf-8"), re.M)
     commands.extend([*lake, "build", name] for name in TopologicalSorter(graph).static_order())
-commands.append([*lake, 'build'])
+commands.append([*lake, 'build', 'Arratia', 'Challenge', 'Solution'])
 # The two correspondence checks deliberately share declaration names.
 # Run each in a separate Lean process.
 for source in (
@@ -44,6 +44,7 @@ for source in (
 ):
     commands.append([*lake, 'env', 'lean', '-j1', '-DElab.async=false', '-DautoImplicit=false', source])
 commands.append([sys.executable, 'scripts/audit_sources.py'])
+commands.append([sys.executable, 'scripts/check-lean-sources.py'])
 for command in commands:
     print('+ ' + ' '.join(command), flush=True)
     result = subprocess.run(command, cwd=project)

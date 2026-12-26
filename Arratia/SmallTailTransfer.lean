@@ -1,5 +1,9 @@
-import Arratia.Coverage
-import Mathlib.Data.Nat.Choose.Factorization
+module
+
+public import Arratia.Coverage
+public import Mathlib.Data.Nat.Choose.Factorization
+
+@[expose] public section
 
 /-!
 # Lower bounds for the transferred mass using only a central binomial
@@ -32,11 +36,11 @@ theorem centralBinom_le_pow_primeCount {n : ℕ} (hn : 0 < n) :
     unfold primesUpTo
     refine Finset.prod_filter_of_ne fun p _ h => ?_
     contrapose! h
-    rw [Nat.factorization_eq_zero_of_non_prime n.centralBinom h, pow_zero]
+    rw [Nat.factorization_eq_zero_of_not_prime n.centralBinom h, pow_zero]
   calc
     _ = _ := hprod.symm
     _ ≤ ∏ _q ∈ primesUpTo (2*n), 2*n :=
-      Finset.prod_le_prod' (fun _ _ => Nat.pow_factorization_choose_le (by omega : 0 < 2*n))
+      Finset.prod_le_prod (fun _ _ => Nat.pow_factorization_choose_le (by omega : 0 < 2*n))
     _ = _ := Finset.prod_const _
 
 /-- Uniform on the bounded range, with no use of an explicit prime theorem. -/
@@ -60,7 +64,7 @@ theorem count_lower {M : ℕ} (hM : 2 ≤ M) (hM' : M ≤ 2^128) :
   omega
 
 theorem alpha_le_one (p : ℕ) : alpha p ≤ 1 := by
-  apply Finset.prod_le_one
+  apply Finset.prod_le_one₀
   · intro q hq
     have hq1 : (1:ℝ) ≤ q := by exact_mod_cast (mem_primesBelow.mp hq).2.one_lt.le
     exact sub_nonneg.mpr ((inv_le_one₀ (by positivity)).mpr hq1)

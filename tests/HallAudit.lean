@@ -1,4 +1,8 @@
-import Arratia.Hall
+module
+
+public import Arratia.Hall
+
+@[expose] public section
 
 #print axioms Arratia.Hall.compatible_iff_prime_multiplier
 #print axioms Arratia.Hall.complement_enlargement

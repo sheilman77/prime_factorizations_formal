@@ -1,11 +1,15 @@
-import Mathlib.Probability.Independence.Basic
-import Mathlib.Data.Nat.Factorization.Basic
-import Mathlib.Tactic.Common
+module
+
+public import Mathlib.Probability.Independence.Basic
+public import Mathlib.Data.Nat.Factorization.Basic
+public import Mathlib.Tactic.Common
+
+@[expose] public section
 
 /-!
 # Equivalence of the two formulations using only Mathlib
 
-This file is independent of the project. Run it in a Mathlib 4.24.0
+This file is independent of the project. Run it in a Mathlib 4.37.0
 project with
     lake env lean -j1 -DautoImplicit=false -DElab.async=false ArratiaEquivalence.lean
 
@@ -44,7 +48,7 @@ theorem deficit_identity (n k : ℕ) (z : ℕ → ℕ) :
         max ((padicValNat p k : ℤ) - (z p : ℤ)) 0 := by
   rw [Nat.cast_sum,prime_interval]
   refine Finset.sum_congr rfl fun p hp => ?_
-  rw [positive_part,Nat.factorization_def k (Finset.mem_filter.mp hp).2]
+  rw [positive_part, Nat.factorization_def k (Finset.mem_filter.mp hp).2, Nat.padicValNat_def]
 
 /-- The product M has exactly the prescribed exponent at every prime in range. -/
 theorem exponent_of_product (n : ℕ) (z : ℕ → ℕ) {p : ℕ} (hp : p ∈ primes n) :
@@ -54,7 +58,7 @@ theorem exponent_of_product (n : ℕ) (z : ℕ → ℕ) {p : ℕ} (hp : p ∈ pr
   rw [Finset.sum_eq_single_of_mem p hp]
   · rw [((prime_index n p).mp hp).1.factorization_pow, Finsupp.single_eq_same]
   · intro q hq hne
-    rw [((prime_index n q).mp hq).1.factorization_pow, Finsupp.single_apply, if_neg hne]
+    rw [((prime_index n q).mp hq).1.factorization_pow, Finsupp.single_apply, ite_eq_right hne.symm]
 
 /-- Pointwise equivalence with the multiplier version. The witness is 1
 when possible, and otherwise is the unique deficient prime. -/
@@ -108,7 +112,7 @@ theorem multiplier_iff {n k : ℕ} (hk : k ∈ Set.Icc 1 n) (z : ℕ → ℕ) :
     refine ⟨P, .inr ⟨hp,hpn⟩, ?_, fun h => (hd h).elim,fun _ => ⟨hp,hpn,?_⟩⟩
     · apply (Nat.factorization_le_iff_dvd hk0 (mul_ne_zero hm hp.ne_zero)).mp
       intro p
-      rw [Nat.factorization_mul hm hp.ne_zero, Finsupp.add_apply]
+      rw [Nat.factorization_mul hm hp.ne_zero, add_apply]
       by_cases h : p = P
       · subst p
         rw [hz P hP,hp.factorization_self]
@@ -116,7 +120,7 @@ theorem multiplier_iff {n k : ℕ} (hk : k ∈ Set.Icc 1 n) (z : ℕ → ℕ) :
         omega
       exact (hrest p h).trans (Nat.le_add_right _ _)
     · intro p hpr hle
-      rw [← Nat.factorization_def k hpr]
+      rw [Nat.padicValNat_def, ← Nat.factorization_def k hpr]
       constructor
       · intro hlt
         by_contra hne
@@ -133,9 +137,9 @@ theorem multiplier_iff {n k : ℕ} (hk : k ∈ Set.Icc 1 n) (z : ℕ → ℕ) :
       exact h.1.ne_zero
     have hfac := (Nat.factorization_le_iff_dvd hk0 (mul_ne_zero hm hp0)).mpr hdiv
     have hle (p : ℕ) (h : p ∈ primes n) :
-        k.factorization p - z p ≤ (if P = p then 1 else 0) := by
+        k.factorization p - z p ≤ (if p = P then 1 else 0) := by
       have hh := hfac p
-      rw [Nat.factorization_mul hm hp0, Finsupp.add_apply, hz p h] at hh
+      rw [Nat.factorization_mul hm hp0, add_apply, hz p h] at hh
       rcases hP with rfl|⟨hp,_⟩
       · simp at hh
         exact (Nat.sub_eq_zero_of_le hh).le.trans (Nat.zero_le _)
@@ -181,14 +185,14 @@ def paperForm (n : ℕ) : Prop :=
 theorem forward (n : ℕ) (hn : 1 ≤ n) (hpublic : publicForm n) : paperForm n := by
   classical
   obtain ⟨μ,X,Z,hμ,_,hZ,hX,hi,ht,hd⟩ := hpublic
-  letI : IsProbabilityMeasure μ := hμ
+  let : IsProbabilityMeasure μ := hμ
   -- Off the interval the law assigns mass zero to each singleton.
   have hgood : ∀ᵐ ω ∂μ, X ω ∈ Set.Icc 1 n := by
     rw [ae_iff_of_countable]
     intro ω hω
     by_contra hout
     have hzero : μ {v | X v = X ω} = 0 := by
-      rw [hX,if_neg (show ¬(1 ≤ X ω ∧ X ω ≤ n) from hout)]
+      rw [hX,ite_eq_right (show ¬(1 ≤ X ω ∧ X ω ≤ n) from hout)]
     exact hω (measure_mono_null (show {ω} ⊆ {v | X v = X ω} from Set.singleton_subset_iff.mpr rfl) hzero)
   -- Modify only null samples so that N lands in [1,n] everywhere.
   let N := fun ω => if X ω ∈ Set.Icc 1 n then X ω else 1
@@ -197,7 +201,7 @@ theorem forward (n : ℕ) (hn : 1 ≤ n) (hpublic : publicForm n) : paperForm n 
     split
     · assumption
     exact ⟨le_rfl,hn⟩
-  have heq : ∀ᵐ ω ∂μ, N ω = X ω := hgood.mono fun _ h => if_pos h
+  have heq : ∀ᵐ ω ∂μ, N ω = X ω := hgood.mono fun _ h => ite_eq_left h
   let good (ω : ℕ × ℕ) := (∑ p ∈ primes n, ((N ω).factorization p - Z p ω)) ≤ 1
   have hdef : ∀ᵐ ω ∂μ, good ω := by
     filter_upwards [heq, hd] with ω he h
@@ -221,7 +225,6 @@ theorem forward (n : ℕ) (hn : 1 ≤ n) (hpublic : publicForm n) : paperForm n 
     have hNk : μ {ω | N ω = k} = μ {ω | X ω = k} := by
       apply measure_congr
       filter_upwards [heq] with ω h
-      change (N ω = k) = (X ω = k)
       rw [h]
     rw [measureReal_def,hNk,hX]
     simp only [Set.mem_Icc,apply_ite ENNReal.toReal,ENNReal.toReal_inv,ENNReal.toReal_natCast,
@@ -246,25 +249,25 @@ theorem forward (n : ℕ) (hn : 1 ≤ n) (hpublic : publicForm n) : paperForm n 
 original measure values, since all measures and products are finite. -/
 theorem backward (n : ℕ) (hn : 1 ≤ n) (hpaper : paperForm n) : publicForm n := by
   obtain ⟨μ,N,Z,P,hμ,hN,hZ,_,_,hX,hi,ht,_,hgood⟩ := hpaper
-  letI : IsProbabilityMeasure μ := hμ
+  let : IsProbabilityMeasure μ := hμ
   refine ⟨μ,N,Z,hμ,hN,hZ,?_,?_,?_,?_⟩
   · intro k
     have hne : (if 1 ≤ k ∧ k ≤ n then (n : ℝ≥0∞)⁻¹ else 0) ≠ ⊤ := by
       split
       · exact ENNReal.inv_ne_top.mpr (by exact_mod_cast (Nat.ne_of_gt hn))
       exact ENNReal.zero_ne_top
-    apply (ENNReal.toReal_eq_toReal (measure_ne_top _ _) hne).mp
+    apply (ENNReal.toReal_eq_toReal_iff' (measure_ne_top _ _) hne).mp
     simpa only [measureReal_def,Set.mem_Icc,one_div,apply_ite ENNReal.toReal,
       ENNReal.toReal_inv,ENNReal.toReal_natCast,ENNReal.toReal_zero] using hX k
   · apply iIndepFun_iff_measure_inter_preimage_eq_mul.mpr
     intro S A _
-    apply (ENNReal.toReal_eq_toReal (measure_ne_top _ _)
+    apply (ENNReal.toReal_eq_toReal_iff' (measure_ne_top _ _)
       (ENNReal.prod_ne_top (fun _ _ => measure_ne_top _ _))).mp
     simpa only [measureReal_def,ENNReal.toReal_prod] using hi S A
   · intro p hp hpn a
     have hne : ((p : ℝ≥0∞)^a)⁻¹ ≠ ⊤ :=
       ENNReal.inv_ne_top.mpr (pow_ne_zero _ (by exact_mod_cast hp.ne_zero))
-    apply (ENNReal.toReal_eq_toReal (measure_ne_top _ _) hne).mp
+    apply (ENNReal.toReal_eq_toReal_iff' (measure_ne_top _ _) hne).mp
     rw [ENNReal.toReal_inv, ENNReal.toReal_pow, ENNReal.toReal_natCast, ← one_div]
     exact ht p hp hpn a
   · have hnull := (prob_compl_eq_zero_iff MeasurableSet.of_discrete).mpr hgood

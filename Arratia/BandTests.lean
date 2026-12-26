@@ -1,1 +1,3 @@
-import Arratia.BandPart01
+module
+
+public import Arratia.BandPart01

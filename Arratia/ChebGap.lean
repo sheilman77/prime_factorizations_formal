@@ -1,5 +1,9 @@
-import Arratia.Cheb985Result
-import Arratia.BuchstabMeshResults
+module
+
+public import Arratia.Cheb985Result
+public import Arratia.BuchstabMeshResults
+
+@[expose] public section
 
 /-!
 # The difference between π(n) log n and θ(n)

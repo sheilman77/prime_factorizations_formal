@@ -1,6 +1,10 @@
-import Arratia.PrefixHall
-import Arratia.PrefixAtoms
-import Arratia.LastTwoWord
+module
+
+public import Arratia.PrefixHall
+public import Arratia.PrefixAtoms
+public import Arratia.LastTwoWord
+
+@[expose] public section
 
 /-!
 # Rational lift of the last-two prefix transport
@@ -40,7 +44,8 @@ theorem lift (n : ℕ) (hn : 0 < n)
   · intro m k h
     obtain ⟨hm,hk,hkn⟩ := Deficit.coupling_support_bounds hj h
     exact prefix_and_divisibility hm hk hkn (hs m k h)
-  · simpa only [PMF.map_id] using map_isCoupling hj (finiteSource n) id
+  · unfold project
+    simpa only [PMF.map_id, id_eq] using map_isCoupling hj (finiteSource n) id
   · exact map_supported hs (finiteSource n) id (fun _ _ h => h)
 
 end Arratia.LastTwo

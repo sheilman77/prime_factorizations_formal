@@ -1,5 +1,9 @@
-import Arratia.ChebPiLower
-import Arratia.Cheb985
+module
+
+public import Arratia.ChebPiLower
+public import Arratia.Cheb985
+
+@[expose] public section
 
 /-! # Directed numerical evaluation of the lower table -/
 

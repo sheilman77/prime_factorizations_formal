@@ -1,6 +1,10 @@
-import Arratia.CrudeMertens
-import Arratia.LongRange
-import Arratia.SmallTail
+module
+
+public import Arratia.CrudeMertens
+public import Arratia.LongRange
+public import Arratia.SmallTail
+
+@[expose] public section
 
 /-!
 # A lower bound on the transferred mass for large logarithmic ratio

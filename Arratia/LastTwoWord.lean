@@ -1,4 +1,8 @@
-import Arratia.LastTwoEvents
+module
+
+public import Arratia.LastTwoEvents
+
+@[expose] public section
 
 /-!
 # From a permitted prefix edge to an actual deletion

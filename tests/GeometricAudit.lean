@@ -1,4 +1,8 @@
-import Arratia.Geometric
+module
+
+public import Arratia.Geometric
+
+@[expose] public section
 
 #print axioms Arratia.Geometric.primeExponent_tail
 #print axioms Arratia.Geometric.cappedExponent_apply

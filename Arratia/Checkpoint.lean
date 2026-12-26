@@ -1,5 +1,9 @@
-import Arratia.Frontier
-import Arratia.BuchstabDensity
+module
+
+public import Arratia.Frontier
+public import Arratia.BuchstabDensity
+
+@[expose] public section
 
 /-!
 # Two sufficient inputs for the full coupling

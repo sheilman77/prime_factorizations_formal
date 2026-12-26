@@ -1,6 +1,10 @@
-import Arratia.ProductUniform
-import Arratia.ElevenTransfer
-import Arratia.ChebLower
+module
+
+public import Arratia.ProductUniform
+public import Arratia.ElevenTransfer
+public import Arratia.ChebLower
+
+@[expose] public section
 
 /-! # An unconditional transfer estimate at all ratios u ≥ 2 -/
 

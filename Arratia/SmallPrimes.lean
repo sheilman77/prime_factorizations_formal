@@ -1,5 +1,9 @@
-import Arratia.Coverage
-import Arratia.LogBounds
+module
+
+public import Arratia.Coverage
+public import Arratia.LogBounds
+
+@[expose] public section
 
 /-!
 # Unconditional master inequalities at the three smallest primes

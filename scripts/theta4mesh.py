@@ -6,6 +6,7 @@ the panel boundaries and directed logarithms from the Buchstab certificates.
 """
 
 from argparse import ArgumentParser
+from lean_header import module_header
 
 from make_buchstab import (ROOT, SCALE, INITIAL, OPTIONS, prime_table, make_panels,
                            lower_log, upper_log, join)
@@ -43,7 +44,7 @@ def sources(blocks):
     groups = [(i, min(i+40, len(blocks))) for i in range(0, len(blocks), 40)]
     for group, (i, j) in enumerate(groups):
         body = (
-            "import Arratia.Theta4Mesh\n\n"
+            f"{module_header('Arratia.Theta4Mesh')}\n\n"
             "/-! Directed theta and prime-count bounds on consecutive panels. -/\n"
             f"namespace {namespace}\n\n{OPTIONS}"
             "set_option maxHeartbeats 30000000\n\n"
@@ -58,9 +59,8 @@ def sources(blocks):
         values = (blocks[i][0], s+w*k) + blocks[i][3:6] + blocks[j-1][-3:]
         return "Span " + " ".join(map(str, values))
 
-    body = "import Arratia.Theta4MeshProof\n"
-    for group in range(len(groups)):
-        body += f"import Arratia.Theta4Blocks{group}\n"
+    imports = [f"Arratia.Theta4Blocks{group}" for group in range(len(groups))]
+    body = module_header("Arratia.Theta4MeshProof", *imports) + "\n"
     body += (
         "\n/-! Concatenate all grouped panel certificates. -/\n"
         f"namespace {namespace}\n\n{OPTIONS}"

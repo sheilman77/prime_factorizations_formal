@@ -1,6 +1,10 @@
-import Arratia.Arithmetic
-import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.NormNum.Prime
+module
+
+public import Arratia.Arithmetic
+public import Mathlib.Tactic.IntervalCases
+public import Mathlib.Tactic.NormNum.Prime
+
+@[expose] public section
 
 /-!
 # Exact coverage of the orientation parameters

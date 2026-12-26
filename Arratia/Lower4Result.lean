@@ -1,5 +1,9 @@
-import Arratia.Lower4Series
-import Arratia.Cheb953Result
+module
+
+public import Arratia.Lower4Series
+public import Arratia.Cheb953Result
+
+@[expose] public section
 
 /-! # The lower window through threshold 215999 -/
 

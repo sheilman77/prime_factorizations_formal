@@ -1,5 +1,9 @@
-import Arratia.Arithmetic
-import Mathlib.Data.Nat.Choose.Factorization
+module
+
+public import Arratia.Arithmetic
+public import Mathlib.Data.Nat.Choose.Factorization
+
+@[expose] public section
 
 /-! # The elementary prime sum bound obtained from a factorial -/
 
@@ -26,7 +30,7 @@ theorem factorial_log_sum (p : ℕ) :
   have hpr : ∀ q ∈ S, q.Prime := by
     intro q h
     by_contra hn
-    exact (Finsupp.mem_support_iff.mp h) (Nat.factorization_eq_zero_of_non_prime _ hn)
+    exact (Finsupp.mem_support_iff.mp h) (Nat.factorization_eq_zero_of_not_prime _ hn)
   have hsub : primesBelow p ⊆ S := by
     intro q hq
     obtain ⟨hqp, hp⟩ := mem_primesBelow.mp hq
@@ -36,14 +40,14 @@ theorem factorial_log_sum (p : ℕ) :
     rw [hz, mul_zero] at this
     omega
   have eq : ∏ q ∈ S, q ^ p.factorial.factorization q = p.factorial :=
-    Nat.factorization_prod_pow_eq_self (Nat.factorial_ne_zero _)
+    Nat.prod_factorization_pow_eq_self (Nat.factorial_ne_zero _)
   have hne : ∀ q ∈ S, (q:ℝ) ^ p.factorial.factorization q ≠ 0 :=
     fun q hq => pow_ne_zero _ (by exact_mod_cast (hpr q hq).ne_zero)
   have hlog := Real.log_le_log (by exact_mod_cast Nat.factorial_pos p : (0:ℝ) < p.factorial)
     (by exact_mod_cast Nat.factorial_le_pow p : (p.factorial : ℝ) ≤ (p:ℝ)^p)
   rw [← eq, Nat.cast_prod, Real.log_pow] at hlog
   simp only [Nat.cast_pow] at hlog
-  rw [Real.log_prod _ _ hne] at hlog
+  rw [Real.log_prod hne] at hlog
   simp only [Real.log_pow] at hlog
   exact le_trans (Finset.sum_le_sum_of_subset_of_nonneg hsub fun q hq _ =>
     mul_nonneg (Nat.cast_nonneg _) (Real.log_nonneg (by exact_mod_cast (hpr q hq).one_le))) hlog

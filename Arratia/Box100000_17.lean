@@ -1,4 +1,8 @@
-import Arratia.Box
+module
+
+public import Arratia.Box
+
+@[expose] public section
 
 namespace Arratia.Scan
 

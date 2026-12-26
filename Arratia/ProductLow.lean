@@ -1,4 +1,8 @@
-import Arratia.ProductExplicit
+module
+
+public import Arratia.ProductExplicit
+
+@[expose] public section
 
 /-!
 # The complete low-ratio range from a single Chebyshev upper bound

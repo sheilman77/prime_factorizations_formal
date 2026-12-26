@@ -1,6 +1,10 @@
-import Arratia.Cylinder
-import Arratia.Deficit
-import Mathlib.Probability.Independence.Basic
+module
+
+public import Arratia.Cylinder
+public import Arratia.Deficit
+public import Mathlib.Probability.Independence.Basic
+
+@[expose] public section
 
 /-!
 # The coupling in the language of probability measures
@@ -36,11 +40,11 @@ theorem cylinder (hμ : μ.map Prod.fst = sourceLaw n)
     constructor
     · intro h q _
       by_cases hq : q ∈ s
-      · simpa only [B, if_pos hq] using h q hq
+      · simpa only [B, ite_eq_left hq] using h q hq
       · simp [B,hq]
     · intro h q hq
       have hmem : q ∈ primeList n := List.mem_toFinset.mp (hlist.symm ▸ hs hq)
-      simpa only [B, if_pos hq] using h q hmem
+      simpa only [B, ite_eq_left hq] using h q hmem
   rw [PMF.toMeasure_apply_eq_toOuterMeasure, he, ← PMF.toOuterMeasure_map_apply,
     hμ, sourceLaw_factorCoordinateEvent, coordinateEvent_probability,
     ← List.prod_toFinset _ (primeList_nodup n), hlist]
@@ -48,10 +52,10 @@ theorem cylinder (hμ : μ.map Prod.fst = sourceLaw n)
   refine Finset.prod_subset_one_on_sdiff hs ?_ ?_
   · intro q hq
     have hnot := (Finset.mem_sdiff.mp hq).2
-    simp only [B, if_neg hnot]
+    simp only [B, ite_eq_right hnot]
     exact (PMF.toOuterMeasure_apply_eq_one_iff _ _).mpr (Set.subset_univ _)
   · intro q hq
-    simp only [B, if_pos hq]
+    simp only [B, ite_eq_left hq]
 
 theorem marginal (hμ : μ.map Prod.fst = sourceLaw n)
     {p : ℕ} (hp : p ∈ primesUpTo n) (A : Set ℕ) :
@@ -78,13 +82,13 @@ theorem independent (hμ : μ.map Prod.fst = sourceLaw n) :
   have he : (⋂ p ∈ s, (fun ω : ℕ × ℕ => ω.1.factorization p.val) ⁻¹' A p) =
       {ω : ℕ × ℕ | ∀ q ∈ s.map f, ω.1.factorization q ∈ B q} := by
     ext ω
-    simp only [Set.mem_iInter, Set.mem_preimage, Set.mem_setOf_eq]
+    simp only [Set.mem_iInter, Set.mem_preimage, Set.mem_ofPred_eq]
     constructor
     · intro h q hq
       obtain ⟨p,hp,rfl⟩ := Finset.mem_map.mp hq
-      simpa only [B, f, Function.Embedding.coeFn_mk, dif_pos p.property] using h p hp
+      simpa only [B, f, Function.Embedding.coeFn_mk, dite_eq_left p.property] using h p hp
     · intro h p hp
-      simpa only [B, f, Function.Embedding.coeFn_mk, dif_pos p.property] using
+      simpa only [B, f, Function.Embedding.coeFn_mk, dite_eq_left p.property] using
         h (f p) (Finset.mem_map.mpr ⟨p,hp,rfl⟩)
   rw [he, cylinder hμ _ hs B, Finset.prod_map]
   refine Finset.prod_congr rfl ?_
@@ -92,7 +96,7 @@ theorem independent (hμ : μ.map Prod.fst = sourceLaw n) :
   change (primeExponent p.val).toOuterMeasure (B p.val) =
     μ.toMeasure {ω | ω.1.factorization p.val ∈ A p}
   rw [marginal hμ p.property]
-  simp only [B, dif_pos p.property]
+  simp only [B, dite_eq_left p.property]
 
 /-- On the support, M is exactly the product of the sampled prime powers. -/
 theorem reconstruct {m : ℕ} (hm : m ∈ (sourceLaw n).support) :
@@ -105,7 +109,7 @@ theorem reconstruct {m : ℕ} (hm : m ∈ (sourceLaw n).support) :
     have hnot : p ∉ primeList n := by simpa [and_comm] using h
     exact (Finsupp.mem_support_iff.mp hp) (Capping.factorization_powProduct_notMem
       (fun q hq => (mem_primeList.mp hq).1) es hnot)
-  have h := Nat.factorization_prod_pow_eq_self h0
+  have h := Nat.prod_factorization_pow_eq_self h0
   rw [Finsupp.prod] at h
   refine Eq.trans (Finset.prod_subset hsub ?_).symm h
   intro p _ hp
@@ -135,8 +139,8 @@ theorem multiplier_spec {m k : ℕ} (hm : 0 < m) (hk : 0 < k) (hkn : k ≤ n)
     (mul_ne_zero hm.ne' hP.ne_zero)).mpr hdiv
   have other (p : ℕ) (hne : p ≠ P) : k.factorization p ≤ m.factorization p := by
     have hl := hfac p
-    rwa [Nat.factorization_mul hm.ne' hP.ne_zero, Finsupp.add_apply,
-      hP.factorization, Finsupp.single_apply, if_neg (Ne.symm hne), add_zero] at hl
+    rwa [Nat.factorization_mul hm.ne' hP.ne_zero, add_apply,
+      hP.factorization, Finsupp.single_apply, ite_eq_right hne, add_zero] at hl
   have hlt : m.factorization P < k.factorization P := by
     by_contra! hle
     apply hd
@@ -147,8 +151,8 @@ theorem multiplier_spec {m k : ℕ} (hm : 0 < m) (hk : 0 < k) (hkn : k ≤ n)
     exact other p hp
   have hx : k.factorization P - m.factorization P = 1 := by
     have hu := hfac P
-    rw [Nat.factorization_mul hm.ne' hP.ne_zero, Finsupp.add_apply,
-      hP.factorization, Finsupp.single_apply, if_pos rfl] at hu
+    rw [Nat.factorization_mul hm.ne' hP.ne_zero, add_apply,
+      hP.factorization, Finsupp.single_apply, ite_eq_left rfl] at hu
     omega
   have hmem := mem_primesUpTo.mpr ⟨hPn,hP⟩
   have he : multiplier n m k = P := by

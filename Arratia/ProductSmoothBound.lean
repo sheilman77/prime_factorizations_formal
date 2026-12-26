@@ -1,4 +1,8 @@
-import Arratia.ProductIntegral
+module
+
+public import Arratia.ProductIntegral
+
+@[expose] public section
 
 /-! A weighted bound for the contribution of prime powers to log-factorials. -/
 

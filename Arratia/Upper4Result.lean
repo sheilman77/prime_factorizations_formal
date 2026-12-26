@@ -1,5 +1,9 @@
-import Arratia.Upper4Window
-import Arratia.Upper4Bounds
+module
+
+public import Arratia.Upper4Window
+public import Arratia.Upper4Bounds
+
+@[expose] public section
 
 /-! # The unbounded window and its square-to-cube corollary -/
 namespace Arratia.Upper4

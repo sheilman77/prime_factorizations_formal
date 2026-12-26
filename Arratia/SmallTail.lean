@@ -1,6 +1,10 @@
-import Arratia.SmallTailMargin
-import Arratia.SmallTailSieve
-import Arratia.SmallTailTransfer
+module
+
+public import Arratia.SmallTailMargin
+public import Arratia.SmallTailSieve
+public import Arratia.SmallTailTransfer
+
+@[expose] public section
 
 /-!
 # Unconditional master inequality on the small-prime tails
@@ -16,7 +20,7 @@ open Arratia.Arithmetic
 
 theorem thetaBelow_le_square (p : ℕ) : thetaBelow p ≤ (p:ℝ)^2 := by
   have hcard : (primesBelow p).card ≤ p := by
-    simpa using (Finset.card_filter_le (Finset.range p) Nat.Prime)
+    simpa [primesBelow] using (Finset.card_filter_le (Finset.range p) Nat.Prime)
   calc
     _ ≤ ∑ _q ∈ primesBelow p, (p:ℝ) := by
       apply Finset.sum_le_sum

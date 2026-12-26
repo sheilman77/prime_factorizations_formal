@@ -1,8 +1,12 @@
-import Arratia.Lower4Data
-import Arratia.Lower4Leaf0
-import Arratia.Lower4Leaf1
-import Arratia.Lower4Leaf2
-import Arratia.Lower4Leaf3
+module
+
+public import Arratia.Lower4Data
+public import Arratia.Lower4Leaf0
+public import Arratia.Lower4Leaf1
+public import Arratia.Lower4Leaf2
+public import Arratia.Lower4Leaf3
+
+@[expose] public section
 
 namespace Arratia.Lower4
 open Arithmetic

@@ -1,5 +1,9 @@
-import Arratia.Theta4Mesh
-import Arratia.Buchstab
+module
+
+public import Arratia.Theta4Mesh
+public import Arratia.Buchstab
+
+@[expose] public section
 
 /-!
 # Real-variable bounds inside one panel

@@ -1,7 +1,11 @@
-import Arratia.Geometric
-import Arratia.Prefix
-import Arratia.Arithmetic
-import Mathlib.Data.ENNReal.BigOperators
+module
+
+public import Arratia.Geometric
+public import Arratia.Prefix
+public import Arratia.Arithmetic
+public import Mathlib.Basic.ENNReal.BigOperators
+
+@[expose] public section
 
 /-!
 # Exact probabilities of prime-exponent entry cylinders
@@ -40,11 +44,11 @@ theorem coordinateEvent_probability (A : ℕ → Set ℕ) (ps : List ℕ) :
             {es | coordinateEvent A ps es} else 0 := by
       rw [PMF.toOuterMeasure_map_apply]
       by_cases he : e ∈ A p
-      · rw [if_pos he]
+      · rw [ite_eq_left he]
         congr 1
         ext es
         simp [coordinateEvent, he]
-      · rw [if_neg he]
+      · rw [ite_eq_right he]
         have hempty : (List.cons e) ⁻¹' {es | coordinateEvent A (p :: ps) es} = ∅ := by
           ext es
           simp [coordinateEvent, he]
@@ -71,15 +75,15 @@ theorem entryCoordinate_probability (p : ℕ) (exponents : ℕ → ℕ)
     (primeExponent q).toOuterMeasure (entryCoordinate p exponents q) =
       ENNReal.ofReal (entryFactor p exponents q) := by
   by_cases hlt : q < p
-  · rw [entryCoordinate, if_pos hlt, PMF.toOuterMeasure_apply_singleton,
+  · rw [entryCoordinate, ite_eq_left hlt, PMF.toOuterMeasure_apply_singleton,
       primeExponent_apply hq]
     simp [entryFactor, hlt, hlt.le, mul_comm]
   · by_cases heq : q = p
     · subst q
-      rw [entryCoordinate, if_neg (lt_irrefl p), if_pos rfl, primeExponent_tail hq]
+      rw [entryCoordinate, ite_eq_right (lt_irrefl p), ite_eq_left rfl, primeExponent_tail hq]
       simp [entryFactor]
     · have hgt : p < q := by omega
-      rw [entryCoordinate, if_neg hlt, if_neg heq, PMF.toOuterMeasure_apply]
+      rw [entryCoordinate, ite_eq_right hlt, ite_eq_right heq, PMF.toOuterMeasure_apply]
       simp [entryFactor, hlt, Nat.not_le.mpr hgt]
 
 theorem entryFactor_nonneg (p : ℕ) (exponents : ℕ → ℕ) {q : ℕ} (hq : q.Prime) :
@@ -201,7 +205,7 @@ theorem coordinateEvent_iff_factorization (A : ℕ → Set ℕ) {ps : List ℕ}
         change (Capping.powProduct (p :: ps) (e :: es)).factorization p = e
         rw [Capping.powProduct_cons,
           Nat.factorization_mul (pow_ne_zero _ hp.ne_zero) (Capping.powProduct_ne_zero hrest es),
-          Finsupp.add_apply, hp.factorization_pow, Finsupp.single_apply, if_pos rfl,
+          add_apply, hp.factorization_pow, Finsupp.single_apply, ite_eq_left rfl,
           Capping.factorization_powProduct_notMem hrest es hpnot, add_zero]
       have htail (q : ℕ) (hq : q ∈ ps) :
           (sourceInteger (p :: ps) (e :: es)).factorization q =
@@ -211,7 +215,7 @@ theorem coordinateEvent_iff_factorization (A : ℕ → Set ℕ) {ps : List ℕ}
           (Capping.powProduct ps es).factorization q
         rw [Capping.powProduct_cons,
           Nat.factorization_mul (pow_ne_zero _ hp.ne_zero) (Capping.powProduct_ne_zero hrest es),
-          Finsupp.add_apply, hp.factorization_pow, Finsupp.single_apply, if_neg hpq, zero_add]
+          add_apply, hp.factorization_pow, Finsupp.single_apply, ite_eq_right (Ne.symm hpq), zero_add]
       change (e ∈ A p ∧ coordinateEvent A ps es) ↔
         ∀ q ∈ p :: ps, (sourceInteger (p :: ps) (e :: es)).factorization q ∈ A q
       rw [ih hrest hnd es hlen']

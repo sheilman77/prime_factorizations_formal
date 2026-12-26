@@ -1,4 +1,8 @@
-import Arratia.Stripes
+module
+
+public import Arratia.Stripes
+
+@[expose] public section
 
 namespace Arratia.Stripes.Broad
 

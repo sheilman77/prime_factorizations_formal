@@ -1,5 +1,9 @@
-import Arratia.ProductSmoothTransfer
-import Arratia.BuchstabMeshResults
+module
+
+public import Arratia.ProductSmoothTransfer
+public import Arratia.BuchstabMeshResults
+
+@[expose] public section
 
 /-!
 # Uniform product and middle-region bounds with no prime-estimate assumptions

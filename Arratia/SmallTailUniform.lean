@@ -1,5 +1,9 @@
-import Arratia.SmallTail
-import Arratia.SmallPrimes
+module
+
+public import Arratia.SmallTail
+public import Arratia.SmallPrimes
+
+@[expose] public section
 
 /-!
 # An unconditional terminal range for every prime
@@ -99,7 +103,7 @@ theorem terminal_ge_two {p : ℕ} (hp : 4 ≤ p) : 2 ≤ terminal p := by
 
 theorem terminal_le {p : ℕ} (hp : 4 ≤ p) : terminal p ≤ 2^(16*p) := by
   have hcard : (primesBelow p).card ≤ p := by
-    simpa using (Finset.card_filter_le (Finset.range p) Nat.Prime)
+    simpa [primesBelow] using (Finset.card_filter_le (Finset.range p) Nat.Prime)
   have htwo : 2^(primesBelow p).card ≤ (2:ℕ)^(p*2) :=
     pow_le_pow_right' (by decide) (by omega)
   have hone := p.lt_two_pow_self.le

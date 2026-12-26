@@ -1,4 +1,8 @@
-import Arratia.Packed
+module
+
+public import Arratia.Packed
+
+@[expose] public section
 
 /-!
 # Shared segmented sieve

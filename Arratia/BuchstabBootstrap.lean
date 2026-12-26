@@ -1,4 +1,8 @@
-import Arratia.BuchstabReciprocal
+module
+
+public import Arratia.BuchstabReciprocal
+
+@[expose] public section
 
 /-!
 # Bootstrapping density estimates from the first strip to the ninth power

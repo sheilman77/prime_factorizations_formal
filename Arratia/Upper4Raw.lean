@@ -1,4 +1,8 @@
-import Arratia.Upper4Panel
+module
+
+public import Arratia.Upper4Panel
+
+@[expose] public section
 
 /-!
 # First-strip estimate retaining the negative square

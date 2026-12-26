@@ -1,4 +1,8 @@
-import Arratia.ProductSmoothBound
+module
+
+public import Arratia.ProductSmoothBound
+
+@[expose] public section
 
 /-! # Explicit bounds for the remainder of the weighted factorial formula -/
 
@@ -51,7 +55,7 @@ theorem smoothError_sum (ht : theta 4096 ≤ 4200) (n m : ℕ)
       obtain ⟨hle,hp⟩ := mem_primesUpTo.mp hq
       rw [smoothError,if_pos hle]
       apply mul_le_mul_of_nonneg_left _ (by positivity)
-      exact add_le_add_left ((log_le_log (by exact_mod_cast hp.pos)
+      exact add_le_add_right ((log_le_log (by exact_mod_cast hp.pos)
         (by exact_mod_cast hle : (q:ℝ) ≤ 4096)).trans log_4096) _
     rw [Finset.sum_const,nsmul_eq_mul] at hs
     rw [sub_self,mul_zero,add_zero]

@@ -1,6 +1,10 @@
-import Arratia.Lower4Check
-import Arratia.LogBounds
-import Arratia.SmallTailDiscrepancy
+module
+
+public import Arratia.Lower4Check
+public import Arratia.LogBounds
+public import Arratia.SmallTailDiscrepancy
+
+@[expose] public section
 
 /-!
 # The geometric grid

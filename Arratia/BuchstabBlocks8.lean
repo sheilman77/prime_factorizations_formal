@@ -1,4 +1,8 @@
-import Arratia.BuchstabTable
+module
+
+public import Arratia.BuchstabTable
+
+@[expose] public section
 
 /-! Ten consecutive blocks of one million positions. -/
 namespace Arratia.Buchstab.Bits

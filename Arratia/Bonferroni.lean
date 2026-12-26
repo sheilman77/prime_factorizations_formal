@@ -1,4 +1,8 @@
-import Arratia.ThetaSmall
+module
+
+public import Arratia.ThetaSmall
+
+@[expose] public section
 
 /-!
 # A finite Bonferroni bound for the uniform upper discrepancy

@@ -1,15 +1,19 @@
-import Mathlib.Data.List.Infix
-import Mathlib.Algebra.BigOperators.Group.List.Basic
-import Mathlib.Algebra.BigOperators.Field
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Algebra.Order.Field.Rat
-import Mathlib.Data.Finset.Max
-import Mathlib.Data.Nat.Factors
-import Mathlib.Data.Nat.Find
-import Mathlib.Data.Rat.BigOperators
-import Mathlib.Tactic.FieldSimp
-import Arratia.Hall
+module
+
+public import Mathlib.Data.List.Infix
+public import Mathlib.Algebra.BigOperators.Group.List.Basic
+public import Mathlib.Algebra.BigOperators.Field
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Algebra.Order.Field.Rat
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Data.Nat.Factors
+public import Mathlib.Data.Nat.Find
+public import Mathlib.Data.Rat.BigOperators
+public import Mathlib.Tactic.FieldSimp
+public import Arratia.Hall
+
+@[expose] public section
 
 /-!
 # Prefix words in the Arratia reduction
@@ -280,9 +284,9 @@ theorem primeFactorsList_prod_of_prefix {m : ℕ} {a : List ℕ}
   have hprime : ∀ p ∈ a, p.Prime := fun p hp =>
     Nat.prime_of_mem_primeFactorsList (ha.sublist.subset hp)
   have hperm : a.Perm a.prod.primeFactorsList := Nat.primeFactorsList_unique rfl hprime
-  exact (List.eq_of_perm_of_sorted hperm
-    ((Nat.primeFactorsList_sorted m).sublist ha.sublist)
-    (Nat.primeFactorsList_sorted a.prod)).symm
+  exact (hperm.eq_of_pairwise'
+    ((Nat.primeFactorsList_sorted m).pairwise.sublist ha.sublist)
+    (Nat.primeFactorsList_sorted a.prod).pairwise).symm
 
 /-- The integer deletion core implies the literal word deletion condition. -/
 theorem primeFactorsList_wordCore {U : Set ℕ} {m : ℕ} (hm : m ≠ 0)
@@ -323,7 +327,7 @@ theorem integer_core_lastTwo_endpoints {U : Set ℕ} {m : ℕ} (hm : m ≠ 0)
   have hq : q.Prime := Nat.prime_of_mem_primeFactorsList (by rw [hword]; simp)
   have hsort : List.Pairwise (· ≤ ·) (r ++ [p, q]) := by
     rw [← hword]
-    exact Nat.primeFactorsList_sorted m
+    exact (Nat.primeFactorsList_sorted m).pairwise
   have hpq : p ≤ q := by simpa using (List.pairwise_append.mp hsort).2.1
   have hw : WordCore (productSet U) (r ++ [p, q]) := by
     rw [← hword]

@@ -1,6 +1,10 @@
-import Arratia.BuchstabTable
-import Arratia.ProductLog
-import Arratia.Grid
+module
+
+public import Arratia.BuchstabTable
+public import Arratia.ProductLog
+public import Arratia.Grid
+
+@[expose] public section
 
 /-!
 # A grouped sieve for the low theta and Mertens estimates

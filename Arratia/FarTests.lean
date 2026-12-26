@@ -1,8 +1,10 @@
-import Arratia.FarPart01
-import Arratia.FarPart02
-import Arratia.FarPart03
-import Arratia.FarPart04
-import Arratia.FarPart05
-import Arratia.FarPart06
-import Arratia.FarPart07
-import Arratia.FarPart08
+module
+
+public import Arratia.FarPart01
+public import Arratia.FarPart02
+public import Arratia.FarPart03
+public import Arratia.FarPart04
+public import Arratia.FarPart05
+public import Arratia.FarPart06
+public import Arratia.FarPart07
+public import Arratia.FarPart08

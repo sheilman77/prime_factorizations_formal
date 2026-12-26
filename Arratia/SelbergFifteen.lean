@@ -1,5 +1,9 @@
-import Arratia.LongRange
-import Arratia.SelbergTail
+module
+
+public import Arratia.LongRange
+public import Arratia.SelbergTail
+
+@[expose] public section
 
 /-!
 # A prime-estimate-free upper bound for the rough-count excess at u ≥ 15
@@ -18,7 +22,7 @@ theorem theta_primorial (y : ℝ) (hy : 0 ≤ y) : theta y ≤ (1387:ℝ)/1000*y
   have he : theta y = log (primorial m) := Scan.theta_eq_log_prim (m+1)
   rw [he]
   have h := Real.log_le_log (by exact_mod_cast primorial_pos m : (0:ℝ) < primorial m)
-    (by exact_mod_cast primorial_le_4_pow m : (primorial m:ℝ) ≤ 4^m)
+    (by exact_mod_cast primorial_le_four_pow m : (primorial m:ℝ) ≤ 4^m)
   rw [Real.log_pow, show (4:ℝ) = 2^2 by norm_num, Real.log_pow] at h
   have h' := mul_le_mul_of_nonneg_left LogBounds.log_two_bounds.2 (Nat.cast_nonneg (α := ℝ) m)
   have hm : (m:ℝ) ≤ y := Nat.floor_le hy
@@ -86,7 +90,7 @@ theorem fifteen_loss {p : ℕ} (hp : p.Prime) {y u : ℝ} (hy : 0 < y) (hu : 15 
   have hs4 : 4 * step (log p) ≤ 1 :=
     by linarith [step_small (show 5 ≤ log p by linarith)]
   unfold tailLoss
-  apply (add_le_add_right (log_loss_weighted (by norm_num : (0:ℝ) ≤ 1387/1000) theta_primorial
+  apply (add_le_add_left (log_loss_weighted (by norm_num : (0:ℝ) ≤ 1387/1000) theta_primorial
     hp.one_le (step_pos hL0) hs4 (step_mul hL0) _) _).trans
   rw [log_level hy hu0 hL0 (by norm_num) hlog]
   apply le_trans _ (fifteen_comparison hL hu)

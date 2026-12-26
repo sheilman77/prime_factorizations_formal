@@ -1,4 +1,8 @@
-import Arratia.EulerProduct
+module
+
+public import Arratia.EulerProduct
+
+@[expose] public section
 
 #print axioms Arratia.EulerProduct.reciprocal_smooth_hasSum
 #print axioms Arratia.EulerProduct.harmonic_le_inverse_alpha

@@ -1,4 +1,8 @@
-import Arratia.ProductCount
+module
+
+public import Arratia.ProductCount
+
+@[expose] public section
 
 /-! A one-sided version of the first Buchstab panel. -/
 

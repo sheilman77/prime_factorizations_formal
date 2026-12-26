@@ -1,6 +1,10 @@
-import Arratia.Stripes
-import Arratia.PackedSound
-import Arratia.SmallTailSieve
+module
+
+public import Arratia.Stripes
+public import Arratia.PackedSound
+public import Arratia.SmallTailSieve
+
+@[expose] public section
 
 /-!
 # Soundness of the shared sieve

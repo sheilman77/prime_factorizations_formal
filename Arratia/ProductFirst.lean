@@ -1,5 +1,9 @@
-import Arratia.ProductFirstBound
-import Arratia.ProductResults
+module
+
+public import Arratia.ProductFirstBound
+public import Arratia.ProductResults
+
+@[expose] public section
 
 /-!
 # Unconditional master inequality up to the cube for large primes

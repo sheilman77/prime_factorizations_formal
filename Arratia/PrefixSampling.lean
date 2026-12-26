@@ -1,4 +1,8 @@
-import Arratia.PrefixAtoms
+module
+
+public import Arratia.PrefixAtoms
+
+@[expose] public section
 
 /-!
 # Conditional sampling given the finite prefix
@@ -18,7 +22,7 @@ noncomputable def prefixSampler (n j q : ℕ) : PMF ℕ :=
   if q ∈ fixedPrimes n j then PMF.pure (j.factorization q)
   else (primeExponent q).map (j.factorization q + ·)
 
-private theorem has_prefix {n j : ℕ} (hj : 0 < j) (hjn : j ≤ n) :
+theorem has_prefix {n j : ℕ} (hj : 0 < j) (hjn : j ≤ n) :
     ∃ m ∈ {x | finiteSource n x = j}, m ∈ (sourceLaw n).support := by
   have h := (finiteSource_support_iff (hj.trans_le hjn) j).mpr ⟨hj,hjn⟩
   obtain ⟨m,hm,he⟩ := (PMF.mem_support_map_iff _ _ _).mp h
@@ -83,12 +87,12 @@ theorem prefixCoordinate_inter {n q : ℕ} (hq : q ∈ primesUpTo n) (j : ℕ) (
     simp only [fixedPrimes, Finset.mem_filter, hq, true_and]
   unfold prefixSampler prefixCoordinate
   by_cases h : q < prefixTop j ∨ q ≤ n/j
-  · rw [if_pos h,if_pos (hiff.mpr h),PMF.toOuterMeasure_pure_apply]
+  · rw [ite_eq_left h,ite_eq_left (hiff.mpr h),PMF.toOuterMeasure_pure_apply]
     by_cases hb : j.factorization q ∈ B
-    · rw [if_pos hb, mul_one, Set.inter_eq_self_of_subset_left (Set.singleton_subset_iff.mpr hb)]
+    · rw [ite_eq_left hb, mul_one, Set.inter_eq_self_of_subset_left (Set.singleton_subset_iff.mpr hb)]
     have hempty : {j.factorization q} ∩ B = ∅ := by ext x; simp; grind
     simp [hb,hempty]
-  rw [if_neg h,if_neg (mt hiff.mp h)]
+  rw [ite_eq_right h,ite_eq_right (mt hiff.mp h)]
   exact primeExponent_tail_event (mem_primesUpTo.mp hq).2 _ _
 
 private theorem full_event (n : ℕ) (A : ℕ → Set ℕ) :
@@ -135,7 +139,7 @@ theorem givenPrefix_full {n j : ℕ} (hj : 0 < j) (hjn : j ≤ n) (B : ℕ → S
 theorem givenPrefix_fiber {n j : ℕ} (hj : 0 < j) (hjn : j ≤ n) :
     Probability.fiberKernel (sourceLaw n) (finiteSource n) j = givenPrefix hj hjn := by
   have h := (finiteSource_support_iff (hj.trans_le hjn) j).mpr ⟨hj,hjn⟩
-  rw [Probability.fiberKernel, dif_pos h]
+  rw [Probability.fiberKernel, dite_eq_left h]
   rfl
 
 /-- The product rule holds for every subset of the primes through n. -/
@@ -151,19 +155,19 @@ theorem givenPrefix_cylinder {n j : ℕ} (hj : 0 < j) (hjn : j ≤ n)
     constructor
     · intro h q _
       by_cases hq : q ∈ s
-      · simpa only [B,if_pos hq] using h q hq
+      · simpa only [B,ite_eq_left hq] using h q hq
       simp [B,hq]
     intro h q hq
     have hmem : q ∈ primeList n := by simpa [and_comm] using hs hq
-    simpa only [B,if_pos hq] using h q hmem
+    simpa only [B,ite_eq_left hq] using h q hmem
   rw [he,givenPrefix_full]
   symm
   refine Finset.prod_subset_one_on_sdiff hs ?_ ?_
   · intro q hq
-    simp only [B,if_neg (Finset.mem_sdiff.mp hq).2]
+    simp only [B,ite_eq_right (Finset.mem_sdiff.mp hq).2]
     exact (PMF.toOuterMeasure_apply_eq_one_iff _ _).mpr (Set.subset_univ _)
   intro q hq
-  simp only [B,if_pos hq]
+  simp only [B,ite_eq_left hq]
 
 theorem givenPrefix_event {n j q : ℕ} (hj : 0 < j) (hjn : j ≤ n)
     (hq : q ∈ primesUpTo n) (A : Set ℕ) :
@@ -196,13 +200,13 @@ theorem givenPrefix_independent {n j : ℕ} (hj : 0 < j) (hjn : j ≤ n) :
   have he : (⋂ p ∈ s, (fun m : ℕ => m.factorization p.val) ⁻¹' A p) =
       {m : ℕ | ∀ q ∈ s.map f, m.factorization q ∈ B q} := by
     ext m
-    simp only [Set.mem_iInter, Set.mem_preimage, Set.mem_setOf_eq]
+    simp only [Set.mem_iInter, Set.mem_preimage, Set.mem_ofPred_eq]
     constructor
     · intro h q hq
       obtain ⟨p,hp,rfl⟩ := Finset.mem_map.mp hq
-      simpa only [B, f, Function.Embedding.coeFn_mk, dif_pos p.property] using h p hp
+      simpa only [B, f, Function.Embedding.coeFn_mk, dite_eq_left p.property] using h p hp
     intro h p hp
-    simpa only [B, f, Function.Embedding.coeFn_mk, dif_pos p.property] using
+    simpa only [B, f, Function.Embedding.coeFn_mk, dite_eq_left p.property] using
       h (f p) (Finset.mem_map.mpr ⟨p,hp,rfl⟩)
   rw [he, PMF.toMeasure_apply_eq_toOuterMeasure, givenPrefix_cylinder hj hjn _ hs B,
     Finset.prod_map]
@@ -211,6 +215,6 @@ theorem givenPrefix_independent {n j : ℕ} (hj : 0 < j) (hjn : j ≤ n) :
   change (prefixSampler n j p.val).toOuterMeasure (B p.val) =
     (givenPrefix hj hjn).toMeasure {m | m.factorization p.val ∈ A p}
   rw [PMF.toMeasure_apply_eq_toOuterMeasure, givenPrefix_event hj hjn p.property]
-  simp only [B,dif_pos p.property]
+  simp only [B,dite_eq_left p.property]
 
 end Arratia.Geometric

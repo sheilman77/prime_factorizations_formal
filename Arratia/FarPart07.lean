@@ -1,4 +1,8 @@
-import Arratia.FarCounts
+module
+
+public import Arratia.FarCounts
+
+@[expose] public section
 
 namespace Arratia.Stripes.Far
 

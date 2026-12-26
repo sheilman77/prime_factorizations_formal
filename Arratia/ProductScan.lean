@@ -1,6 +1,10 @@
-import Arratia.ProductLog
-import Arratia.ProductPotential
-import Arratia.GridProof
+module
+
+public import Arratia.ProductLog
+public import Arratia.ProductPotential
+public import Arratia.GridProof
+
+@[expose] public section
 
 /-! # Finite certificates for the product and its logarithmic moment -/
 

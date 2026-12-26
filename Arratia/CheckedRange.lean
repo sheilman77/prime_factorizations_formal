@@ -1,5 +1,9 @@
-import Arratia.Box100000_17
-import Arratia.ThetaAll
+module
+
+public import Arratia.Box100000_17
+public import Arratia.ThetaAll
+
+@[expose] public section
 
 /-! # Unconditional coupling on the verified initial interval -/
 

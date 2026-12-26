@@ -1,6 +1,10 @@
-import Arratia.LastTwoCount
-import Arratia.LastTwoWord
-import Arratia.Local
+module
+
+public import Arratia.LastTwoCount
+public import Arratia.LastTwoWord
+public import Arratia.Local
+
+@[expose] public section
 
 /-!
 # The Hall inequalities with last-two prefix neighborhoods

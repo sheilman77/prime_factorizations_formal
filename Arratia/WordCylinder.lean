@@ -1,5 +1,9 @@
-import Arratia.Cylinder
-import Arratia.PrimeWords
+module
+
+public import Arratia.Cylinder
+public import Arratia.PrimeWords
+
+@[expose] public section
 
 /-!
 # Exact probabilities of actual sorted-prime-word cylinders
@@ -16,12 +20,12 @@ open scoped ENNReal
 /-- The factorization profile event is exactly the sorted-word prefix
 event, for a sorted prime word ending in `p ≤ n`. -/
 theorem prefix_iff_factorEntry (n p : ℕ) (r : List ℕ) (hpn : p ≤ n)
-    (hsorted : List.Sorted (· ≤ ·) (r++[p]))
+    (hsorted : List.Pairwise (· ≤ ·) (r++[p]))
     (hprime : ∀ q ∈ r++[p], q.Prime) (m : ℕ) :
     r++[p] <+: m.primeFactorsList ↔
       m ∈ factorEntryCylinder n p (fun q => (r++[p]).count q) := by
   have hp : p.Prime := hprime p (by simp)
-  rw [PrimeWords.entry_prefix_iff_counts hsorted (Nat.primeFactorsList_sorted m)]
+  rw [PrimeWords.entry_prefix_iff_counts hsorted (Nat.primeFactorsList_sorted m).pairwise]
   simp only [Nat.primeFactorsList_count_eq]
   constructor
   · rintro ⟨hsmall, htop⟩ q hq
@@ -41,14 +45,14 @@ theorem prefix_iff_factorEntry (n p : ℕ) (r : List ℕ) (hpn : p ≤ n)
           simpa [entryCoordinate, hqp] using h
         exact heq.symm
       · have hnot : q ∉ r++[p] := fun hmem => hq (hprime q hmem)
-        rw [List.count_eq_zero.mpr hnot, Nat.factorization_eq_zero_of_non_prime _ hq]
+        rw [List.count_eq_zero.mpr hnot, Nat.factorization_eq_zero_of_not_prime _ hq]
     · have hpmem : p ∈ primeList n := mem_primeList.mpr ⟨hp, hpn⟩
       have h := hevent p hpmem
       simpa [entryCoordinate] using h
 
 /-- Exact cylinder mass `α_p/(r*p)` for the actual independent source law. -/
 theorem word_prefix_probability (n p : ℕ) (r : List ℕ) (hpn : p ≤ n)
-    (hsorted : List.Sorted (· ≤ ·) (r++[p]))
+    (hsorted : List.Pairwise (· ≤ ·) (r++[p]))
     (hprime : ∀ q ∈ r++[p], q.Prime) :
     (sourceLaw n).toOuterMeasure {m | r++[p] <+: m.primeFactorsList} =
       ENNReal.ofReal (alpha p / ((r++[p]).prod : ℝ)) := by
@@ -66,7 +70,7 @@ theorem word_prefix_probability (n p : ℕ) (r : List ℕ) (hpn : p ≤ n)
 
 /-- The same identity in real arithmetic, for the finite charging sum. -/
 theorem word_prefix_probability_toReal (n p : ℕ) (r : List ℕ) (hpn : p ≤ n)
-    (hsorted : List.Sorted (· ≤ ·) (r++[p]))
+    (hsorted : List.Pairwise (· ≤ ·) (r++[p]))
     (hprime : ∀ q ∈ r++[p], q.Prime) :
     ((sourceLaw n).toOuterMeasure {m | r++[p] <+: m.primeFactorsList}).toReal =
       alpha p / ((r++[p]).prod : ℝ) := by

@@ -1,4 +1,8 @@
-import Arratia.Orientation
+module
+
+public import Arratia.Orientation
+
+@[expose] public section
 
 #print axioms Arratia.Orientation.FractionalOrientation.induced_card_le_capacity
 #print axioms Arratia.Orientation.FractionalOrientation.restricted_incident_mass_le

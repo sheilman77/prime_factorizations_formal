@@ -1,4 +1,8 @@
-import Arratia.ChebFactor
+module
+
+public import Arratia.ChebFactor
+
+@[expose] public section
 
 /-!
 # A period-420 weight for the upper Chebyshev bound
@@ -35,8 +39,8 @@ theorem step420 (k : ℕ) : pos420 (k+420) = pos420 k + 566 ∧
   omega
 
 theorem nonneg420 (k : ℕ) : neg420 k ≤ pos420 k := by
-  induction k using Nat.strong_induction_on with
-  | h k ih =>
+  induction k using Nat.strongRecOn with
+  | ind k ih =>
     by_cases hk : k < 420
     · exact (Nat.le_add_right _ _).trans (small420 ⟨k,hk⟩)
     have h := ih (k-420) (by omega)

@@ -1,5 +1,9 @@
-import Arratia.Theta4Large
-import Arratia.Theta4Intervals
+module
+
+public import Arratia.Theta4Large
+public import Arratia.Theta4Intervals
+
+@[expose] public section
 
 /-!
 # Unconditional estimates for theta and the prime-counting function

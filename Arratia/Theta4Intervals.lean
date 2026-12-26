@@ -1,14 +1,18 @@
-import Arratia.Theta4MeshProof
-import Arratia.Theta4Blocks0
-import Arratia.Theta4Blocks1
-import Arratia.Theta4Blocks2
-import Arratia.Theta4Blocks3
-import Arratia.Theta4Blocks4
-import Arratia.Theta4Blocks5
-import Arratia.Theta4Blocks6
-import Arratia.Theta4Blocks7
-import Arratia.Theta4Blocks8
-import Arratia.Theta4Blocks9
+module
+
+public import Arratia.Theta4MeshProof
+public import Arratia.Theta4Blocks0
+public import Arratia.Theta4Blocks1
+public import Arratia.Theta4Blocks2
+public import Arratia.Theta4Blocks3
+public import Arratia.Theta4Blocks4
+public import Arratia.Theta4Blocks5
+public import Arratia.Theta4Blocks6
+public import Arratia.Theta4Blocks7
+public import Arratia.Theta4Blocks8
+public import Arratia.Theta4Blocks9
+
+@[expose] public section
 
 /-! Concatenate all grouped panel certificates. -/
 namespace Arratia.Theta4.Mesh

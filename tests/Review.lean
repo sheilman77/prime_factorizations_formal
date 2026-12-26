@@ -1,4 +1,8 @@
-import Arratia
+module
+
+public import Arratia
+
+@[expose] public section
 
 /-! Expand the definitions used by the main statements for review. -/
 

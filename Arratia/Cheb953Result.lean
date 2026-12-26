@@ -1,5 +1,9 @@
-import Arratia.ChebBits
-import Arratia.Cheb953
+module
+
+public import Arratia.ChebBits
+public import Arratia.Cheb953
+
+@[expose] public section
 
 /-! # Directed numerical evaluation of the lower table -/
 

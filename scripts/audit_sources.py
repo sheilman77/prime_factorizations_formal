@@ -53,7 +53,7 @@ def without_comments_and_strings(source: str) -> str:
 
 def main() -> int:
     files = [ROOT / 'Arratia.lean', *sorted((ROOT / 'Arratia').glob('*.lean'))]
-    imports = set(re.findall(r'^import Arratia\.(\w+)\s*$', files[0].read_text(encoding="utf-8"), re.M))
+    imports = set(re.findall(r'^(?:public )?import Arratia\.(\w+)\s*$', files[0].read_text(encoding="utf-8"), re.M))
     expected = {p.stem for p in files[1:]}
     if imports != expected:
         print(f'Root import list differs from project sources: {sorted(imports ^ expected)}', file=sys.stderr)
@@ -70,9 +70,33 @@ def main() -> int:
     body = shared.partition(start)[2].rstrip()
     if not sep or 'theorem equivalent ' not in body or start + body + '\n' not in application:
         failures.append('The statement checks must share their definitions and equivalence proof.')
-    if re.search(r'^import (?!Mathlib(?:\.|$))', standalone, re.M):
+    if re.search(r'^(?:public )?import (?!Mathlib(?:\.|$))', standalone, re.M):
         failures.append('ArratiaEquivalence.lean must use only Mathlib imports.')
-    for path in files + checks:
+    # This catches accidental statement drift before the expensive build.
+    # Palomar separately compares the elaborated declarations.
+    challenge, solution, original = (
+        without_comments_and_strings((ROOT / name).read_text(encoding='utf-8'))
+        for name in ('Challenge.lean', 'Solution.lean', 'Arratia/OnePrime.lean')
+    )
+
+    def signature(source, name):
+        _, found, body = source.partition('theorem ' + name + ' ')
+        header, marker, _ = body.partition(':= by')
+        if not found or not marker:
+            failures.append(f'Cannot find statement of {name}.')
+        return header.split()
+
+    target = 'ArratiaSubmission.main_result'
+    if not (signature(challenge, target) == signature(solution, target)
+            == signature(original, 'arratia_one_prime')):
+        failures.append('The challenge, solution and original theorem signatures differ.')
+    if re.search(r'^(?:public )?import (?!Mathlib\.)', challenge, re.M):
+        failures.append('Challenge.lean must use only Mathlib imports.')
+    if re.findall(r'^(?:public )?import (\S+)', solution, re.M) != ['Arratia.OnePrime']:
+        failures.append('Solution.lean must import only Arratia.OnePrime.')
+    if forbidden.findall(challenge) != ['sorry']:
+        failures.append('Expected just the single placeholder in Challenge.lean.')
+    for path in files + checks + [ROOT / 'Solution.lean']:
         stripped = without_comments_and_strings(path.read_text(encoding="utf-8"))
         for match in forbidden.finditer(stripped):
             line = stripped.count('\n', 0, match.start()) + 1
@@ -80,8 +104,8 @@ def main() -> int:
     if failures:
         print('\n'.join(failures), file=sys.stderr)
         return 1
-    print(f'PASS: scanned {len(files)} project modules and {len(checks)} statement checks. '
-          'Root imports match. No forbidden tokens found.')
+    print(f'PASS: scanned {len(files)} project modules, the solution and {len(checks)} statement checks. '
+          'Root imports and theorem signatures match. Only the challenge has a placeholder.')
     return 0
 
 

@@ -1,5 +1,9 @@
-import Arratia.ThetaEndpoints
-import Arratia.SmallTailDiscrepancy
+module
+
+public import Arratia.ThetaEndpoints
+public import Arratia.SmallTailDiscrepancy
+
+@[expose] public section
 
 /-!
 # Unconditional master inequalities through prime 31

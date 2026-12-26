@@ -1,4 +1,8 @@
-import Arratia.Deficit
+module
+
+public import Arratia.Deficit
+
+@[expose] public section
 
 /-!
 # Restoring the sampled exponents from the integer source
@@ -70,7 +74,8 @@ theorem decodePair_injOn (hμ : μ.map Prod.fst = sourceLaw n) :
 
 theorem decodePair_coupling (hμ : IsCoupling μ (sourceLaw n) (uniformInitial n hn)) :
     IsCoupling (μ.map (decodePair n)) (exponentVector (primeList n)) (uniformInitial n hn) := by
-  simpa only [decode_sourceLaw, PMF.map_id] using map_isCoupling hμ (decode n) id
+  unfold decodePair
+  simpa only [decode_sourceLaw, PMF.map_id, id_eq] using map_isCoupling hμ (decode n) id
 
 theorem decodePair_supported (hμ : IsCoupling μ (sourceLaw n) (uniformInitial n hn))
     (hs : Supported (fun m k => Hall.OnePrimeCompatible k m) μ) :

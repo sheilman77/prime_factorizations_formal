@@ -1,6 +1,10 @@
-import Arratia.Coverage
-import Arratia.LogBounds
-import Mathlib.Data.Nat.GCD.BigOperators
+module
+
+public import Arratia.Coverage
+public import Arratia.LogBounds
+public import Mathlib.Data.Nat.GCD.BigOperators
+
+@[expose] public section
 
 /-!
 # A finite proof by an integer scan

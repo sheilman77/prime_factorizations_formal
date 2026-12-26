@@ -1,6 +1,10 @@
-import Arratia.Local
-import Arratia.ThetaHigher
-import Arratia.ThetaFortyOne
+module
+
+public import Arratia.Local
+public import Arratia.ThetaHigher
+public import Arratia.ThetaFortyOne
+
+@[expose] public section
 
 /-! # The unconditional prime thresholds assembled into one theorem -/
 

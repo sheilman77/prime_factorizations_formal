@@ -1,4 +1,8 @@
-import Arratia.Charging
+module
+
+public import Arratia.Charging
+
+@[expose] public section
 
 #print axioms Arratia.Charging.coreTargets_covered
 #print axioms Arratia.Charging.longTargets_count_le

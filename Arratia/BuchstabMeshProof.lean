@@ -1,4 +1,8 @@
-import Arratia.BuchstabMeshAdvance
+module
+
+public import Arratia.BuchstabMeshAdvance
+
+@[expose] public section
 
 /-! # Soundness and composition of the grouped panel certificates -/
 namespace Arratia.Buchstab.Mesh

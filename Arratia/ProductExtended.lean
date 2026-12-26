@@ -1,4 +1,8 @@
-import Arratia.ProductChecked
+module
+
+public import Arratia.ProductChecked
+
+@[expose] public section
 
 /-! Additional fixed-precision product tests through 98303.
 The endpoints are proposed as integers and verified by kernel reduction. -/

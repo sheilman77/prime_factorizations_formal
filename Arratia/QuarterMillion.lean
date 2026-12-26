@@ -1,4 +1,8 @@
-import Arratia.CheckedRange
+module
+
+public import Arratia.CheckedRange
+
+@[expose] public section
 
 /-! # A checked coupling for every positive cutoff at most 250000
 

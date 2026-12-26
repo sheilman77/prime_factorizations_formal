@@ -1,7 +1,11 @@
-import Arratia.ProductExtended
-import Arratia.ProductLow
-import Arratia.ChebUpper
-import Arratia.QuarterMillion
+module
+
+public import Arratia.ProductExtended
+public import Arratia.ProductLow
+public import Arratia.ChebUpper
+public import Arratia.QuarterMillion
+
+@[expose] public section
 
 /-!
 # Unconditional Mertens bounds and the entire low-ratio region
@@ -23,7 +27,7 @@ theorem moment_large {n : ℕ} (hn : 98304 ≤ n) : moment n + (213:ℝ)/1000 �
   have hn0 : 0 < n := by omega
   have hn' := Nat.cast_nonneg (α:=ℝ) n
   have hx : (98304:ℝ) ≤ n := by exact_mod_cast hn
-  refine le_trans (add_le_add_right (moment_mono_step n) _) ?_
+  refine le_trans (add_le_add_left (moment_mono_step n) _) ?_
   apply le_of_mul_le_mul_left _ (by exact_mod_cast hn0 : (0:ℝ) < n)
   rw [mul_add]
   change (n:ℝ) * (∑ q ∈ primesUpTo n, log q/(q-1:ℝ)) + _ ≤ _
@@ -48,8 +52,8 @@ theorem extended_seed :
   have hu' : moment 98304 ≤ (109283:ℝ)/10000 := by linarith only [hu]
   constructor
   · exact le_trans (by norm_num)
-      (mul_le_mul ha' (add_le_add_right hl' (213/1000)) (by norm_num) (alpha_nonneg _))
-  · exact (mul_le_mul hb' (add_le_add_right hu' 1) (by linarith only [hl'])
+      (mul_le_mul ha' (add_le_add_left hl' (213/1000)) (by norm_num) (alpha_nonneg _))
+  · exact (mul_le_mul hb' (add_le_add_left hu' 1) (by linarith only [hl'])
       (by norm_num)).trans (by norm_num)
 
 theorem lower_all {q : ℕ} (hq : 241 ≤ q) :

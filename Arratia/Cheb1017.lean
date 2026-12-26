@@ -1,4 +1,8 @@
-import Arratia.ChebPacketTest
+module
+
+public import Arratia.ChebPacketTest
+
+@[expose] public section
 
 /-! # Integer coefficients and floor comparisons for the upper bound -/
 

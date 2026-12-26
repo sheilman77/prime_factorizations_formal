@@ -1,13 +1,17 @@
-import Arratia.FiniteReduction
-import Arratia.CoreCriterion
-import Arratia.RationalProbability
-import Arratia.Capping
-import Mathlib.Probability.Distributions.Geometric
-import Mathlib.Data.Finset.Sort
-import Mathlib.Data.Fin.Tuple.Basic
-import Mathlib.Data.List.OfFn
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
+module
+
+public import Arratia.FiniteReduction
+public import Arratia.CoreCriterion
+public import Arratia.RationalProbability
+public import Arratia.Capping
+public import Mathlib.Probability.Distributions.Geometric
+public import Mathlib.Data.Finset.Sort
+public import Mathlib.Data.Fin.Tuple.Basic
+public import Mathlib.Data.List.OfFn
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+
+@[expose] public section
 
 /-!
 # The concrete independent geometric source
@@ -22,11 +26,11 @@ namespace Arratia.Geometric
 
 open scoped ENNReal BigOperators
 
-private theorem success_pos {p : ℕ} (hp : p.Prime) : 0 < 1 - (p : ℝ)⁻¹ := by
+theorem success_pos {p : ℕ} (hp : p.Prime) : 0 < 1 - (p : ℝ)⁻¹ := by
   have h : (1 : ℝ) < p := by exact_mod_cast hp.one_lt
   exact sub_pos.mpr ((inv_lt_one₀ (by positivity)).mpr h)
 
-private theorem success_le_one (p : ℕ) : 1 - (p : ℝ)⁻¹ ≤ 1 := by
+theorem success_le_one (p : ℕ) : 1 - (p : ℝ)⁻¹ ≤ 1 := by
   have h : (0 : ℝ) ≤ (p : ℝ)⁻¹ := by positivity
   linarith
 
@@ -35,13 +39,17 @@ private theorem success_le_one (p : ℕ) : 1 - (p : ℝ)⁻¹ ≤ 1 := by
 `sourceLaw` below. -/
 noncomputable def primeExponent (p : ℕ) : PMF ℕ :=
   if hp : p.Prime then
-    ProbabilityTheory.geometricPMF (success_pos hp) (success_le_one p)
+    (ProbabilityTheory.geometricMeasure
+      ⟨1 - (p : ℝ)⁻¹, (success_pos hp).le, success_le_one p⟩).toPMF
   else PMF.pure 0
 
 /-- Exact atom probabilities of the geometric prime exponent. -/
 theorem primeExponent_apply {p : ℕ} (hp : p.Prime) (e : ℕ) :
     primeExponent p e = ENNReal.ofReal ((p : ℝ)⁻¹ ^ e * (1 - (p : ℝ)⁻¹)) := by
-  rw [primeExponent, dif_pos hp]
+  let s : unitInterval := ⟨1 - (p : ℝ)⁻¹, (success_pos hp).le, success_le_one p⟩
+  have hs : s ≠ 0 := fun h => (success_pos hp).ne' (congrArg Subtype.val h)
+  rw [primeExponent, dite_eq_left hp, MeasureTheory.Measure.toPMF_apply,
+    ProbabilityTheory.geometricMeasure_singleton hs]
   change ENNReal.ofReal ((1 - (1 - (p : ℝ)⁻¹)) ^ e * (1 - (p : ℝ)⁻¹)) = _
   rw [sub_sub_cancel]
 
@@ -106,7 +114,7 @@ theorem cappedExponent_at {p : ℕ} (hp : p.Prime) (k : ℕ) :
 theorem cappedExponent_above (p k e : ℕ) (he : k < e) : cappedExponent p k e = 0 := by
   classical
   rw [cappedExponent, PMF.map_apply]
-  apply ENNReal.tsum_eq_zero.mpr
+  apply tsum_eq_zero_iff.mpr
   intro z
   have h : e ≠ min z k := by omega
   simp [h]
@@ -144,7 +152,7 @@ for the head coordinate and all remaining coordinates. -/
       (∑' xs : List ℕ, if e = a ∧ es = xs then exponentVector ps xs else 0) =
         if e = a then exponentVector ps es else 0 := by
     by_cases h : e = a
-    · simp only [h, true_and, if_true]
+    · simp only [h, true_and, ite_true]
       rw [tsum_eq_single es]
       · simp
       · intro xs hxs
@@ -195,7 +203,7 @@ def primeList (n : ℕ) : List ℕ :=
   ((Finset.range (n + 1)).filter Nat.Prime).sort (· ≤ ·)
 
 @[simp] theorem mem_primeList {p n : ℕ} : p ∈ primeList n ↔ p.Prime ∧ p ≤ n := by
-  simp [primeList, Nat.lt_succ_iff, and_comm]
+  simp [primeList, and_comm]
 
 theorem primeList_nodup (n : ℕ) : (primeList n).Nodup := Finset.sort_nodup _ _
 
@@ -445,7 +453,7 @@ theorem arratiaAt_iff_exponentVectorCoupling (n : ℕ) (hn : 0 < n) :
       (sourceInteger (primeList n)) hj hs
   · rintro ⟨joint, hj, hs⟩
     refine ⟨joint.map (fun ek => (sourceInteger (primeList n) ek.1, ek.2)), ?_, ?_⟩
-    · simpa only [PMF.map_id] using
+    · simpa only [PMF.map_id, id_eq, sourceLaw] using
         Probability.map_isCoupling hj (sourceInteger (primeList n)) id
     · exact Probability.map_supported hs (sourceInteger (primeList n)) id
         (fun es k h => h)

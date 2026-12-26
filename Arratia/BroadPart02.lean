@@ -1,4 +1,8 @@
-import Arratia.BroadCounts
+module
+
+public import Arratia.BroadCounts
+
+@[expose] public section
 
 namespace Arratia.Stripes.Broad
 

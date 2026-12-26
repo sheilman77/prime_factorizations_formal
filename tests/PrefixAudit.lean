@@ -1,4 +1,8 @@
-import Arratia.Prefix
+module
+
+public import Arratia.Prefix
+
+@[expose] public section
 
 /- These commands print the transitive axiom dependencies of the main results.
 The expected dependencies are only Lean's standard `propext`,

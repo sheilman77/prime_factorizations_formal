@@ -1,4 +1,8 @@
-import Arratia.ProductWideBound
+module
+
+public import Arratia.ProductWideBound
+
+@[expose] public section
 
 /-! The semiprime estimate covers every prime from 216000 onwards. -/
 

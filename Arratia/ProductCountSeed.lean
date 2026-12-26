@@ -1,5 +1,9 @@
-import Arratia.ProductCount
-import Arratia.ProductThetaSeed
+module
+
+public import Arratia.ProductCount
+public import Arratia.ProductThetaSeed
+
+@[expose] public section
 
 /-! A directed starting value for partial summation of the prime count. -/
 

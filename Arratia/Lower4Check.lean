@@ -1,4 +1,8 @@
-import Arratia.Lower4Defs
+module
+
+public import Arratia.Lower4Defs
+
+@[expose] public section
 
 /-!
 # Integer checks on a two-sided discrepancy envelope

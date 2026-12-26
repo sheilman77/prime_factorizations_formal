@@ -1,4 +1,8 @@
-import Arratia.ThetaSmall
+module
+
+public import Arratia.ThetaSmall
+
+@[expose] public section
 
 namespace Arratia.ThetaSmall
 

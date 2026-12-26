@@ -1,6 +1,10 @@
-import Arratia.ProbabilityCharging
-import Arratia.SmallPrimes
-import Arratia.Deficit
+module
+
+public import Arratia.ProbabilityCharging
+public import Arratia.SmallPrimes
+public import Arratia.Deficit
+
+@[expose] public section
 
 /-!
 # Final assembly with explicit regional proof obligations

@@ -1,6 +1,10 @@
-import Arratia.Medium
-import Arratia.ProductExplicit
-import Arratia.Cheb1045Result
+module
+
+public import Arratia.Medium
+public import Arratia.ProductExplicit
+public import Arratia.Cheb1045Result
+
+@[expose] public section
 
 /-!
 # An unconditional Selberg tail at powers eleven and ten
@@ -114,7 +118,7 @@ theorem bound_loss {p : ℕ} (hp : p.Prime) {y u : ℝ} (hy : 0 < y)
   have hu0 : 0 < u := by rcases hr with h | h <;> linarith [h.2]
   have hs4 : 4 * step (log p) ≤ 1 := by linarith [step_small hL]
   unfold tailLoss
-  apply (add_le_add_right (log_loss_weighted (by norm_num : (0:ℝ) ≤ 1045/1000)
+  apply (add_le_add_left (log_loss_weighted (by norm_num : (0:ℝ) ≤ 1045/1000)
     Cheb.theta_1045 hp.one_le (step_pos hL0) hs4 (step_mul hL0) _) _).trans
   rw [log_level hy hu0 hL0 (by norm_num) hlog]
   apply le_trans _ (comparison hr)

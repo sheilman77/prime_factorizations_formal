@@ -1,5 +1,9 @@
-import Arratia.GridLow
-import Arratia.GridFull
+module
+
+public import Arratia.GridLow
+public import Arratia.GridFull
+
+@[expose] public section
 
 /-! # Unconditional estimates from the finite prime scan -/
 

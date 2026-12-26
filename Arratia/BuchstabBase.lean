@@ -1,4 +1,8 @@
-import Arratia.BuchstabConstants
+module
+
+public import Arratia.BuchstabConstants
+
+@[expose] public section
 
 /-!
 # Proving the first strip and endpoint from pointwise prime estimates

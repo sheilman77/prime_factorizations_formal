@@ -1,4 +1,8 @@
-import Arratia.ChebBounds
+module
+
+public import Arratia.ChebBounds
+
+@[expose] public section
 
 /-!
 # Certifying table logarithms by integer powers

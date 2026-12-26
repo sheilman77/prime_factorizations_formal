@@ -1,5 +1,9 @@
-import Arratia.CrudeMertensQuarter
-import Arratia.ThetaSmall
+module
+
+public import Arratia.CrudeMertensQuarter
+public import Arratia.ThetaSmall
+
+@[expose] public section
 
 /-!
 # Smaller cutoff for the elementary finite-prime tail

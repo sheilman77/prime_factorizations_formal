@@ -1,4 +1,8 @@
-import Arratia.CrudeMertensQuarter
+module
+
+public import Arratia.CrudeMertensQuarter
+
+@[expose] public section
 
 /-!
 # Using the central binomial coefficient for the transferred mass

@@ -1,5 +1,9 @@
-import Arratia.BuchstabPanels
-import Arratia.BuchstabBootstrap
+module
+
+public import Arratia.BuchstabPanels
+public import Arratia.BuchstabBootstrap
+
+@[expose] public section
 
 /-!
 # Prime estimates sufficient for the first strip

@@ -1,5 +1,9 @@
-import Arratia.BinomialTransfer
-import Arratia.SelbergFifteen
+module
+
+public import Arratia.BinomialTransfer
+public import Arratia.SelbergFifteen
+
+@[expose] public section
 
 /-!
 # The uniform tail with all analytic premises discharged

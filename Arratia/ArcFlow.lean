@@ -1,4 +1,8 @@
-import Arratia.LastTwoWord
+module
+
+public import Arratia.LastTwoWord
+
+@[expose] public section
 
 /-!
 # Integral arc flows from weighted reachability
@@ -60,7 +64,7 @@ private theorem route_one {E : Finset (V × V)} {a b : V} (w : ℕ)
           have hf : f (x,b) = w := by simp [f]
           rw [hf]
           congr 1
-          exact Finset.sum_congr rfl fun e h => by simp only [f, if_neg (Finset.mem_erase.mp h).1]
+          exact Finset.sum_congr rfl fun e h => by simp only [f, ite_eq_right (Finset.mem_erase.mp h).1]
         rw [split_sum Prod.snd,split_sum Prod.fst]
         rw [add_assoc, hbalance v]
         simp only

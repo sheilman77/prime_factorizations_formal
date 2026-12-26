@@ -1,4 +1,8 @@
-import Arratia.ChebTable
+module
+
+public import Arratia.ChebTable
+
+@[expose] public section
 
 /-! # Segmenting the finite floor proof keeps each reduction bounded. -/
 

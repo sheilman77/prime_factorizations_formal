@@ -1,5 +1,9 @@
-import Arratia.Theta4Panel
-import Arratia.BuchstabMeshPanel
+module
+
+public import Arratia.Theta4Panel
+public import Arratia.BuchstabMeshPanel
+
+@[expose] public section
 
 /-!
 # Soundness and composition of the joint theta and prime-count checks

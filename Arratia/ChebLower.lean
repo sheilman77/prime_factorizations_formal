@@ -1,5 +1,9 @@
-import Arratia.ChebLogs
-import Arratia.ChebStirling
+module
+
+public import Arratia.ChebLogs
+public import Arratia.ChebStirling
+
+@[expose] public section
 
 /-!
 # Explicit lower estimates for the prime count
@@ -51,8 +55,8 @@ def neg30 (k : ℕ) := k/2 + k/3 + k/5
 theorem small30 : ∀ k : Fin 30, pos30 k ≤ neg30 k + 1 := by decide +kernel
 
 theorem le30 (k : ℕ) : pos30 k ≤ neg30 k + 1 := by
-  induction k using Nat.strong_induction_on with
-  | h k ih =>
+  induction k using Nat.strongRecOn with
+  | ind k ih =>
     by_cases hk : k < 30
     · exact small30 ⟨k,hk⟩
     have hi := ih (k-30) (by omega)

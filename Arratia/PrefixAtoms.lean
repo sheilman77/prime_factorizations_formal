@@ -1,5 +1,9 @@
-import Arratia.SourceAtoms
-import Arratia.PrimeWords
+module
+
+public import Arratia.SourceAtoms
+public import Arratia.PrimeWords
+
+@[expose] public section
 
 /-!
 # Exact distribution of the finite prefix source
@@ -48,7 +52,7 @@ private theorem next_letter {j n m q : ℕ} (hj : 0 < j) (hj' : finiteSource n m
 private theorem tail_letter {j n m : ℕ} (hj : 0 < j) (hj' : finiteSource n m = j)
     {u : List ℕ} (hu : j.primeFactorsList ++ u = m.primeFactorsList)
     {q : ℕ} (hq : q ∈ u) : prefixTop j ≤ q ∧ n/j < q := by
-  have hsort := Nat.primeFactorsList_sorted m
+  have hsort := (Nat.primeFactorsList_sorted m).pairwise
   rw [← hu] at hsort
   have hs := List.pairwise_append.mp hsort
   constructor
@@ -66,15 +70,15 @@ private theorem prefix_of_coordinates {j n m : ℕ} (hj : 0 < j) (hjn : j ≤ n)
     (h : factorCoordinateEvent (prefixCoordinate n j) (primeList n) m) :
     j.primeFactorsList <+: m.primeFactorsList := by
   have ht := (prefixTop_le hj).trans hjn
-  apply PrimeWords.prefix_of_sorted_counts (Nat.primeFactorsList_sorted j)
-    (Nat.primeFactorsList_sorted m) (p:=prefixTop j) (fun _ hp => le_prefixTop hp)
+  apply PrimeWords.prefix_of_sorted_counts (Nat.primeFactorsList_sorted j).pairwise
+    (Nat.primeFactorsList_sorted m).pairwise (p:=prefixTop j) (fun _ hp => le_prefixTop hp)
   · intro q hq
     rw [Nat.primeFactorsList_count_eq,Nat.primeFactorsList_count_eq]
     by_cases hp : q.Prime
     · have hmem := h q (mem_primeList.mpr ⟨hp,hq.le.trans ht⟩)
       simpa [prefixCoordinate,hq,eq_comm] using hmem
-    rw [Nat.factorization_eq_zero_of_non_prime _ hp,
-      Nat.factorization_eq_zero_of_non_prime _ hp]
+    rw [Nat.factorization_eq_zero_of_not_prime _ hp,
+      Nat.factorization_eq_zero_of_not_prime _ hp]
   rw [Nat.primeFactorsList_count_eq,Nat.primeFactorsList_count_eq]
   by_cases hp : (prefixTop j).Prime
   · have hmem := h _ (mem_primeList.mpr ⟨hp,ht⟩)
@@ -82,7 +86,7 @@ private theorem prefix_of_coordinates {j n m : ℕ} (hj : 0 < j) (hjn : j ≤ n)
     split_ifs at hmem
     · exact (Set.mem_singleton_iff.mp hmem).ge
     exact hmem
-  rw [Nat.factorization_eq_zero_of_non_prime _ hp]
+  rw [Nat.factorization_eq_zero_of_not_prime _ hp]
   exact Nat.zero_le _
 
 /-- An exact cylinder description, valid even away from the support of the source law. -/

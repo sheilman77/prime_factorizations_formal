@@ -1,4 +1,8 @@
-import Arratia.Scan
+module
+
+public import Arratia.Scan
+
+@[expose] public section
 
 /-!
 # A segmented sieve using packed natural numbers

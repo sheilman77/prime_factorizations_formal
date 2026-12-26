@@ -1,4 +1,8 @@
-import Arratia.OnePrime
+module
+
+public import Arratia.OnePrime
+
+@[expose] public section
 
 /-!
 A restatement in Mathlib language. Only the proof term mentions a

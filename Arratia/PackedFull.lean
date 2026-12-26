@@ -1,6 +1,10 @@
-import Arratia.PackedBatch1
-import Arratia.PackedBatch2
-import Arratia.PackedBatch3
+module
+
+public import Arratia.PackedBatch1
+public import Arratia.PackedBatch2
+public import Arratia.PackedBatch3
+
+@[expose] public section
 
 namespace Arratia.Packed
 

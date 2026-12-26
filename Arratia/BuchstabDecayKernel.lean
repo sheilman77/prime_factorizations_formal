@@ -1,5 +1,9 @@
-import Arratia.BuchstabKernels
-import Arratia.LogBounds
+module
+
+public import Arratia.BuchstabKernels
+public import Arratia.LogBounds
+
+@[expose] public section
 
 /-! # A decreasing weight for discrepancy propagation -/
 namespace Arratia.Buchstab.Decay

@@ -1,0 +1,107 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Arratia's one-prime coupling for a uniformly random integer"
+  description: >-
+    For every positive integer n, a uniform random integer N in {1, …, n}
+    can be coupled with mutually independent geometric random variables
+    Z_p indexed by the primes p ≤ n, with Pr(Z_p ≥ a) = p^(-a) for
+    every nonnegative integer a. Almost surely, the sum over these primes
+    of max(v_p(N) − Z_p, 0) is at most one. Equivalently, deleting at most
+    one prime factor of N leaves a divisor of the product of p^Z_p.
+    The coupling may depend on n.
+  authors: ["Steven Heilman"]
+  responsible_maintainers: ["Steven Heilman"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.NT", "math.PR"]
+  msc2020: ["11N25", "60C05"]
+
+sources:
+  - title: "On the Dependence in the Prime Factorization of a Uniformly Random Integer"
+    id: "https://hexagonmath.org/2612.08170v1"
+    type: paper
+    location: "Theorem 2.1, the equivalence on page 4, and Appendix A.3"
+    contributors:
+      - name: "Steven Heilman"
+        role: "Hexagon contributor"
+    relationship: formalizes
+    license: "CC-BY-4.0"
+    note: >-
+      The Hexagon record credits the proof to ChatGPT 6.3. The paper's
+      AI usage statement credits both the proof and the formalization
+      to ChatGPT Astra 6.3.
+  - title: "On the Amount of Dependence in the Prime Factorization of a Uniform Random Integer"
+    authors: ["Richard Arratia"]
+    id: "https://arxiv.org/abs/1305.0941"
+    type: paper
+    location: "Contemporary Combinatorics (2002), 29–91, Conjecture 1, equation (27)"
+    relationship: background
+    note: "The original conjecture asks for a coupling with one extra prime."
+
+related_formalizations:
+  - id: "https://github.com/sheilman77/prime_factorizations_formal/tree/06c6bf92fbc2a93ceb93c21b81abf4545efcce95"
+    relationship: builds-on
+    note: >-
+      The Lean 4.24.0 development in this repository supplies the proof
+      and the existing checks of the statement. This revision adapts the
+      development to Palomar's module and comparison requirements.
+
+status:
+  scope: >-
+    The submitted claim is the deficit inequality in Theorem 2.1 for every
+    positive n. It asserts mutual independence within the geometric family
+    and allows N to depend on that family. The comparison concerns one
+    cutoff at a time. A joint law across cutoffs and prescribed deletion
+    probabilities are outside the claim.
+
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI ChatGPT Astra 6.3"]
+      framework: "ChatGPT"
+      tool_setup: >-
+        Generated the mathematical proof and its Lean 4 formalization.
+        The project uses Mathlib and includes scripts for reproducing
+        integer certificates checked in Lean.
+    - method: agent
+      models: ["OpenAI GPT-6"]
+      framework: "Codex"
+      tool_setup: >-
+        Prepared the Palomar port, the independent theorem statement,
+        the solution interface, and the submission metadata.
+  notes: >-
+    The original proof and formalization are AI-generated. The Hexagon
+    contributor disclaims credit for the mathematical discovery. The
+    project credits above concern the formalization and its maintenance.
+
+fidelity:
+  divergences: >-
+    The formal statement uses a probability measure on the countable space
+    ℕ × ℕ and truncated subtraction in ℕ for the positive part. If the
+    deficit is one, its unique deficient prime supplies the multiplier.
+    If it is zero, N already divides the product, and multiplying by 2
+    also satisfies Arratia's prime-only formulation. Restricting to the
+    event of probability one gives pointwise divisibility. Appendix A.3
+    describes differences in the estimates used in the Lean and written proofs.
+
+review:
+  status: "unchecked"
+  notes: >-
+    Local Lean 4.37.0 checks include the axiom audit and the statement
+    comparisons in tests/Statement.lean, ArratiaEquivalence.lean and
+    ArratiaStatementCheck.lean. See docs/Verification.md for their scope.
+    No independent human mathematical review is claimed here.
+
+alignment:
+  namespace: "ArratiaSubmission"
+  statements:
+    - source: "Hexagon 2612.08170v1, Theorem 2.1"
+      lean: "ArratiaSubmission.main_result"
+      module: "Solution"
+      note: >-
+        The compared declaration applies Arratia.arratia_one_prime
+        from Arratia.OnePrime. The geometric law extends over every
+        nonnegative threshold. For n = 1 the prime sum is empty.

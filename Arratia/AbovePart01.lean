@@ -1,4 +1,8 @@
-import Arratia.AboveCounts
+module
+
+public import Arratia.AboveCounts
+
+@[expose] public section
 
 namespace Arratia.Stripes.Above
 

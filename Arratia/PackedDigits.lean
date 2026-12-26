@@ -1,4 +1,8 @@
-import Arratia.Packed
+module
+
+public import Arratia.Packed
+
+@[expose] public section
 
 /-!
 # A proof of the bit representation of the segmented sieve

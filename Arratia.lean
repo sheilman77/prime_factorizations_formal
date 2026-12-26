@@ -1,321 +1,323 @@
-import Arratia.AboveCounts
-import Arratia.AbovePart01
-import Arratia.AbovePart02
-import Arratia.AbovePart03
-import Arratia.AbovePart04
-import Arratia.AboveRange
-import Arratia.AboveTests
-import Arratia.Affine
-import Arratia.ArcFlow
-import Arratia.Arithmetic
-import Arratia.BandCounts
-import Arratia.BandPart01
-import Arratia.BandRange
-import Arratia.BandTests
-import Arratia.Base
-import Arratia.BinomialTransfer
-import Arratia.Bonferroni
-import Arratia.BonferroniBounds
-import Arratia.Box
-import Arratia.Box100000_17
-import Arratia.BroadCounts
-import Arratia.BroadPart01
-import Arratia.BroadPart02
-import Arratia.BroadPart03
-import Arratia.BroadRange
-import Arratia.BroadTests
-import Arratia.Buchstab
-import Arratia.BuchstabAbel
-import Arratia.BuchstabBase
-import Arratia.BuchstabBitProof
-import Arratia.BuchstabBits
-import Arratia.BuchstabBlocks0
-import Arratia.BuchstabBlocks1
-import Arratia.BuchstabBlocks2
-import Arratia.BuchstabBlocks3
-import Arratia.BuchstabBlocks4
-import Arratia.BuchstabBlocks5
-import Arratia.BuchstabBlocks6
-import Arratia.BuchstabBlocks7
-import Arratia.BuchstabBlocks8
-import Arratia.BuchstabBlocks9
-import Arratia.BuchstabBootstrap
-import Arratia.BuchstabCheckpoint
-import Arratia.BuchstabCompact
-import Arratia.BuchstabCompletion
-import Arratia.BuchstabConstants
-import Arratia.BuchstabCountLemma
-import Arratia.BuchstabDecay
-import Arratia.BuchstabDecayError
-import Arratia.BuchstabDecayKernel
-import Arratia.BuchstabDecaySum
-import Arratia.BuchstabDensity
-import Arratia.BuchstabEndpoint
-import Arratia.BuchstabEnvelope
-import Arratia.BuchstabFourth
-import Arratia.BuchstabKernels
-import Arratia.BuchstabMembership
-import Arratia.BuchstabMesh
-import Arratia.BuchstabMeshAdvance
-import Arratia.BuchstabMeshBits
-import Arratia.BuchstabMeshBlocks0
-import Arratia.BuchstabMeshBlocks1
-import Arratia.BuchstabMeshBlocks2
-import Arratia.BuchstabMeshBlocks3
-import Arratia.BuchstabMeshBlocks4
-import Arratia.BuchstabMeshBlocks5
-import Arratia.BuchstabMeshBlocks6
-import Arratia.BuchstabMeshBlocks7
-import Arratia.BuchstabMeshBlocks8
-import Arratia.BuchstabMeshBlocks9
-import Arratia.BuchstabMeshConsequences
-import Arratia.BuchstabMeshIntervals
-import Arratia.BuchstabMeshPanel
-import Arratia.BuchstabMeshProof
-import Arratia.BuchstabMeshResults
-import Arratia.BuchstabPanels
-import Arratia.BuchstabPotential
-import Arratia.BuchstabPrime
-import Arratia.BuchstabProgression
-import Arratia.BuchstabReciprocal
-import Arratia.BuchstabTable
-import Arratia.Capping
-import Arratia.Certificates
-import Arratia.Charging
-import Arratia.Cheb1017
-import Arratia.Cheb1017Result
-import Arratia.Cheb1045
-import Arratia.Cheb1045Result
-import Arratia.Cheb953
-import Arratia.Cheb953Result
-import Arratia.Cheb981
-import Arratia.Cheb981Result
-import Arratia.Cheb985
-import Arratia.Cheb985Result
-import Arratia.ChebBits
-import Arratia.ChebBounds
-import Arratia.ChebFactor
-import Arratia.ChebGap
-import Arratia.ChebInterval
-import Arratia.ChebKernel
-import Arratia.ChebLarge
-import Arratia.ChebLogs
-import Arratia.ChebLower
-import Arratia.ChebPacked
-import Arratia.ChebPacketLaw
-import Arratia.ChebPacketLower
-import Arratia.ChebPacketTest
-import Arratia.ChebPi
-import Arratia.ChebPiLower
-import Arratia.ChebPsi
-import Arratia.ChebSegments
-import Arratia.ChebStirling
-import Arratia.ChebTable
-import Arratia.ChebThetaLower
-import Arratia.ChebUpper
-import Arratia.ChebUpperCore
-import Arratia.CheckedRange
-import Arratia.Checkpoint
-import Arratia.CoreCriterion
-import Arratia.Coverage
-import Arratia.CrudeMertens
-import Arratia.CrudeMertensMoment
-import Arratia.CrudeMertensPairs
-import Arratia.CrudeMertensQuarter
-import Arratia.CrudeTransfer
-import Arratia.Cylinder
-import Arratia.Decode
-import Arratia.Deficit
-import Arratia.ElevenTransfer
-import Arratia.EulerProduct
-import Arratia.Factorial
-import Arratia.FarCounts
-import Arratia.FarPart01
-import Arratia.FarPart02
-import Arratia.FarPart03
-import Arratia.FarPart04
-import Arratia.FarPart05
-import Arratia.FarPart06
-import Arratia.FarPart07
-import Arratia.FarPart08
-import Arratia.FarRange
-import Arratia.FarTests
-import Arratia.Final
-import Arratia.FiniteReduction
-import Arratia.FourthWindow
-import Arratia.Frontier
-import Arratia.FullTail
-import Arratia.Geometric
-import Arratia.Grid
-import Arratia.GridFull
-import Arratia.GridLow
-import Arratia.GridProof
-import Arratia.GridResults
-import Arratia.GridSegment1
-import Arratia.GridSegment2
-import Arratia.GridSegment3
-import Arratia.GridSegment4
-import Arratia.Hall
-import Arratia.IntegralTransport
-import Arratia.Interval
-import Arratia.JointLaw
-import Arratia.JointWitness
-import Arratia.LastTwoCount
-import Arratia.LastTwoCoupling
-import Arratia.LastTwoEvents
-import Arratia.LastTwoHall
-import Arratia.LastTwoLift
-import Arratia.LastTwoWord
-import Arratia.Load
-import Arratia.Local
-import Arratia.LogBounds
-import Arratia.LongRange
-import Arratia.Lower4Bound
-import Arratia.Lower4Check
-import Arratia.Lower4Cost
-import Arratia.Lower4Data
-import Arratia.Lower4Defs
-import Arratia.Lower4Envelope
-import Arratia.Lower4Grid
-import Arratia.Lower4Leaf0
-import Arratia.Lower4Leaf1
-import Arratia.Lower4Leaf2
-import Arratia.Lower4Leaf3
-import Arratia.Lower4Result
-import Arratia.Lower4Series
-import Arratia.Lower4Step
-import Arratia.Lower4Tables
-import Arratia.Lower4Verify
-import Arratia.Main
-import Arratia.Medium
-import Arratia.OnePrime
-import Arratia.Orientation
-import Arratia.Packed
-import Arratia.PackedBatch1
-import Arratia.PackedBatch2
-import Arratia.PackedBatch3
-import Arratia.PackedBlocks
-import Arratia.PackedCount
-import Arratia.PackedDigits
-import Arratia.PackedFull
-import Arratia.PackedSound
-import Arratia.PackedTransfer
-import Arratia.PolynomialLoss
-import Arratia.Prefix
-import Arratia.PrefixAtoms
-import Arratia.PrefixDenominator
-import Arratia.PrefixHall
-import Arratia.PrefixRoutes
-import Arratia.PrefixSampling
-import Arratia.PrimeWords
-import Arratia.Probability
-import Arratia.ProbabilityCharging
-import Arratia.ProductAbel
-import Arratia.ProductBound
-import Arratia.ProductChecked
-import Arratia.ProductCount
-import Arratia.ProductCountSeed
-import Arratia.ProductCountWide
-import Arratia.ProductCube
-import Arratia.ProductExplicit
-import Arratia.ProductExtended
-import Arratia.ProductFirst
-import Arratia.ProductFirstBound
-import Arratia.ProductFirstSum
-import Arratia.ProductFloor
-import Arratia.ProductIntegral
-import Arratia.ProductLog
-import Arratia.ProductLow
-import Arratia.ProductMoment
-import Arratia.ProductNine
-import Arratia.ProductPanel
-import Arratia.ProductPotential
-import Arratia.ProductRefined
-import Arratia.ProductResults
-import Arratia.ProductScan
-import Arratia.ProductSharp
-import Arratia.ProductSmooth
-import Arratia.ProductSmoothBound
-import Arratia.ProductSmoothError
-import Arratia.ProductSmoothTransfer
-import Arratia.ProductSmoothed
-import Arratia.ProductSquares
-import Arratia.ProductThetaScan
-import Arratia.ProductThetaSeed
-import Arratia.ProductTransfer
-import Arratia.ProductUniform
-import Arratia.ProductWide
-import Arratia.ProductWideBound
-import Arratia.ProductWideSum
-import Arratia.QuarterMillion
-import Arratia.RationalCoupling
-import Arratia.RationalLift
-import Arratia.RationalProbability
-import Arratia.Remaining
-import Arratia.Scan
-import Arratia.ScanProof
-import Arratia.Selberg
-import Arratia.SelbergEleven
-import Arratia.SelbergFifteen
-import Arratia.SelbergSum
-import Arratia.SelbergTail
-import Arratia.SelbergTwelve
-import Arratia.SevenTwentieths
-import Arratia.ShortLoss
-import Arratia.ShortTail
-import Arratia.SmallPrimes
-import Arratia.SmallTail
-import Arratia.SmallTailDiscrepancy
-import Arratia.SmallTailFifteen
-import Arratia.SmallTailMargin
-import Arratia.SmallTailSieve
-import Arratia.SmallTailTransfer
-import Arratia.SmallTailUniform
-import Arratia.SourceAtoms
-import Arratia.SparseFlow
-import Arratia.SparseNetwork
-import Arratia.StripReduction
-import Arratia.StripeCover
-import Arratia.Stripes
-import Arratia.StripesProof
-import Arratia.TenBillion
-import Arratia.Theta
-import Arratia.Theta4Blocks0
-import Arratia.Theta4Blocks1
-import Arratia.Theta4Blocks2
-import Arratia.Theta4Blocks3
-import Arratia.Theta4Blocks4
-import Arratia.Theta4Blocks5
-import Arratia.Theta4Blocks6
-import Arratia.Theta4Blocks7
-import Arratia.Theta4Blocks8
-import Arratia.Theta4Blocks9
-import Arratia.Theta4Intervals
-import Arratia.Theta4Large
-import Arratia.Theta4Mesh
-import Arratia.Theta4MeshProof
-import Arratia.Theta4Panel
-import Arratia.Theta4Result
-import Arratia.ThetaAll
-import Arratia.ThetaEndpoints
-import Arratia.ThetaFortyOne
-import Arratia.ThetaHigher
-import Arratia.ThetaSeven
-import Arratia.ThetaSmall
-import Arratia.ThetaWitness
-import Arratia.Uniform
-import Arratia.Upper4Bounds
-import Arratia.Upper4Fourth
-import Arratia.Upper4Numerics
-import Arratia.Upper4Panel
-import Arratia.Upper4Raw
-import Arratia.Upper4Result
-import Arratia.Upper4Strip
-import Arratia.Upper4Tools
-import Arratia.Upper4Window
-import Arratia.Wheel
-import Arratia.WheelFull
-import Arratia.WheelProof
-import Arratia.WheelTest
-import Arratia.Window
-import Arratia.WordCylinder
+module
+
+public import Arratia.AboveCounts
+public import Arratia.AbovePart01
+public import Arratia.AbovePart02
+public import Arratia.AbovePart03
+public import Arratia.AbovePart04
+public import Arratia.AboveRange
+public import Arratia.AboveTests
+public import Arratia.Affine
+public import Arratia.ArcFlow
+public import Arratia.Arithmetic
+public import Arratia.BandCounts
+public import Arratia.BandPart01
+public import Arratia.BandRange
+public import Arratia.BandTests
+public import Arratia.Base
+public import Arratia.BinomialTransfer
+public import Arratia.Bonferroni
+public import Arratia.BonferroniBounds
+public import Arratia.Box
+public import Arratia.Box100000_17
+public import Arratia.BroadCounts
+public import Arratia.BroadPart01
+public import Arratia.BroadPart02
+public import Arratia.BroadPart03
+public import Arratia.BroadRange
+public import Arratia.BroadTests
+public import Arratia.Buchstab
+public import Arratia.BuchstabAbel
+public import Arratia.BuchstabBase
+public import Arratia.BuchstabBitProof
+public import Arratia.BuchstabBits
+public import Arratia.BuchstabBlocks0
+public import Arratia.BuchstabBlocks1
+public import Arratia.BuchstabBlocks2
+public import Arratia.BuchstabBlocks3
+public import Arratia.BuchstabBlocks4
+public import Arratia.BuchstabBlocks5
+public import Arratia.BuchstabBlocks6
+public import Arratia.BuchstabBlocks7
+public import Arratia.BuchstabBlocks8
+public import Arratia.BuchstabBlocks9
+public import Arratia.BuchstabBootstrap
+public import Arratia.BuchstabCheckpoint
+public import Arratia.BuchstabCompact
+public import Arratia.BuchstabCompletion
+public import Arratia.BuchstabConstants
+public import Arratia.BuchstabCountLemma
+public import Arratia.BuchstabDecay
+public import Arratia.BuchstabDecayError
+public import Arratia.BuchstabDecayKernel
+public import Arratia.BuchstabDecaySum
+public import Arratia.BuchstabDensity
+public import Arratia.BuchstabEndpoint
+public import Arratia.BuchstabEnvelope
+public import Arratia.BuchstabFourth
+public import Arratia.BuchstabKernels
+public import Arratia.BuchstabMembership
+public import Arratia.BuchstabMesh
+public import Arratia.BuchstabMeshAdvance
+public import Arratia.BuchstabMeshBits
+public import Arratia.BuchstabMeshBlocks0
+public import Arratia.BuchstabMeshBlocks1
+public import Arratia.BuchstabMeshBlocks2
+public import Arratia.BuchstabMeshBlocks3
+public import Arratia.BuchstabMeshBlocks4
+public import Arratia.BuchstabMeshBlocks5
+public import Arratia.BuchstabMeshBlocks6
+public import Arratia.BuchstabMeshBlocks7
+public import Arratia.BuchstabMeshBlocks8
+public import Arratia.BuchstabMeshBlocks9
+public import Arratia.BuchstabMeshConsequences
+public import Arratia.BuchstabMeshIntervals
+public import Arratia.BuchstabMeshPanel
+public import Arratia.BuchstabMeshProof
+public import Arratia.BuchstabMeshResults
+public import Arratia.BuchstabPanels
+public import Arratia.BuchstabPotential
+public import Arratia.BuchstabPrime
+public import Arratia.BuchstabProgression
+public import Arratia.BuchstabReciprocal
+public import Arratia.BuchstabTable
+public import Arratia.Capping
+public import Arratia.Certificates
+public import Arratia.Charging
+public import Arratia.Cheb1017
+public import Arratia.Cheb1017Result
+public import Arratia.Cheb1045
+public import Arratia.Cheb1045Result
+public import Arratia.Cheb953
+public import Arratia.Cheb953Result
+public import Arratia.Cheb981
+public import Arratia.Cheb981Result
+public import Arratia.Cheb985
+public import Arratia.Cheb985Result
+public import Arratia.ChebBits
+public import Arratia.ChebBounds
+public import Arratia.ChebFactor
+public import Arratia.ChebGap
+public import Arratia.ChebInterval
+public import Arratia.ChebKernel
+public import Arratia.ChebLarge
+public import Arratia.ChebLogs
+public import Arratia.ChebLower
+public import Arratia.ChebPacked
+public import Arratia.ChebPacketLaw
+public import Arratia.ChebPacketLower
+public import Arratia.ChebPacketTest
+public import Arratia.ChebPi
+public import Arratia.ChebPiLower
+public import Arratia.ChebPsi
+public import Arratia.ChebSegments
+public import Arratia.ChebStirling
+public import Arratia.ChebTable
+public import Arratia.ChebThetaLower
+public import Arratia.ChebUpper
+public import Arratia.ChebUpperCore
+public import Arratia.CheckedRange
+public import Arratia.Checkpoint
+public import Arratia.CoreCriterion
+public import Arratia.Coverage
+public import Arratia.CrudeMertens
+public import Arratia.CrudeMertensMoment
+public import Arratia.CrudeMertensPairs
+public import Arratia.CrudeMertensQuarter
+public import Arratia.CrudeTransfer
+public import Arratia.Cylinder
+public import Arratia.Decode
+public import Arratia.Deficit
+public import Arratia.ElevenTransfer
+public import Arratia.EulerProduct
+public import Arratia.Factorial
+public import Arratia.FarCounts
+public import Arratia.FarPart01
+public import Arratia.FarPart02
+public import Arratia.FarPart03
+public import Arratia.FarPart04
+public import Arratia.FarPart05
+public import Arratia.FarPart06
+public import Arratia.FarPart07
+public import Arratia.FarPart08
+public import Arratia.FarRange
+public import Arratia.FarTests
+public import Arratia.Final
+public import Arratia.FiniteReduction
+public import Arratia.FourthWindow
+public import Arratia.Frontier
+public import Arratia.FullTail
+public import Arratia.Geometric
+public import Arratia.Grid
+public import Arratia.GridFull
+public import Arratia.GridLow
+public import Arratia.GridProof
+public import Arratia.GridResults
+public import Arratia.GridSegment1
+public import Arratia.GridSegment2
+public import Arratia.GridSegment3
+public import Arratia.GridSegment4
+public import Arratia.Hall
+public import Arratia.IntegralTransport
+public import Arratia.Interval
+public import Arratia.JointLaw
+public import Arratia.JointWitness
+public import Arratia.LastTwoCount
+public import Arratia.LastTwoCoupling
+public import Arratia.LastTwoEvents
+public import Arratia.LastTwoHall
+public import Arratia.LastTwoLift
+public import Arratia.LastTwoWord
+public import Arratia.Load
+public import Arratia.Local
+public import Arratia.LogBounds
+public import Arratia.LongRange
+public import Arratia.Lower4Bound
+public import Arratia.Lower4Check
+public import Arratia.Lower4Cost
+public import Arratia.Lower4Data
+public import Arratia.Lower4Defs
+public import Arratia.Lower4Envelope
+public import Arratia.Lower4Grid
+public import Arratia.Lower4Leaf0
+public import Arratia.Lower4Leaf1
+public import Arratia.Lower4Leaf2
+public import Arratia.Lower4Leaf3
+public import Arratia.Lower4Result
+public import Arratia.Lower4Series
+public import Arratia.Lower4Step
+public import Arratia.Lower4Tables
+public import Arratia.Lower4Verify
+public import Arratia.Main
+public import Arratia.Medium
+public import Arratia.OnePrime
+public import Arratia.Orientation
+public import Arratia.Packed
+public import Arratia.PackedBatch1
+public import Arratia.PackedBatch2
+public import Arratia.PackedBatch3
+public import Arratia.PackedBlocks
+public import Arratia.PackedCount
+public import Arratia.PackedDigits
+public import Arratia.PackedFull
+public import Arratia.PackedSound
+public import Arratia.PackedTransfer
+public import Arratia.PolynomialLoss
+public import Arratia.Prefix
+public import Arratia.PrefixAtoms
+public import Arratia.PrefixDenominator
+public import Arratia.PrefixHall
+public import Arratia.PrefixRoutes
+public import Arratia.PrefixSampling
+public import Arratia.PrimeWords
+public import Arratia.Probability
+public import Arratia.ProbabilityCharging
+public import Arratia.ProductAbel
+public import Arratia.ProductBound
+public import Arratia.ProductChecked
+public import Arratia.ProductCount
+public import Arratia.ProductCountSeed
+public import Arratia.ProductCountWide
+public import Arratia.ProductCube
+public import Arratia.ProductExplicit
+public import Arratia.ProductExtended
+public import Arratia.ProductFirst
+public import Arratia.ProductFirstBound
+public import Arratia.ProductFirstSum
+public import Arratia.ProductFloor
+public import Arratia.ProductIntegral
+public import Arratia.ProductLog
+public import Arratia.ProductLow
+public import Arratia.ProductMoment
+public import Arratia.ProductNine
+public import Arratia.ProductPanel
+public import Arratia.ProductPotential
+public import Arratia.ProductRefined
+public import Arratia.ProductResults
+public import Arratia.ProductScan
+public import Arratia.ProductSharp
+public import Arratia.ProductSmooth
+public import Arratia.ProductSmoothBound
+public import Arratia.ProductSmoothError
+public import Arratia.ProductSmoothTransfer
+public import Arratia.ProductSmoothed
+public import Arratia.ProductSquares
+public import Arratia.ProductThetaScan
+public import Arratia.ProductThetaSeed
+public import Arratia.ProductTransfer
+public import Arratia.ProductUniform
+public import Arratia.ProductWide
+public import Arratia.ProductWideBound
+public import Arratia.ProductWideSum
+public import Arratia.QuarterMillion
+public import Arratia.RationalCoupling
+public import Arratia.RationalLift
+public import Arratia.RationalProbability
+public import Arratia.Remaining
+public import Arratia.Scan
+public import Arratia.ScanProof
+public import Arratia.Selberg
+public import Arratia.SelbergEleven
+public import Arratia.SelbergFifteen
+public import Arratia.SelbergSum
+public import Arratia.SelbergTail
+public import Arratia.SelbergTwelve
+public import Arratia.SevenTwentieths
+public import Arratia.ShortLoss
+public import Arratia.ShortTail
+public import Arratia.SmallPrimes
+public import Arratia.SmallTail
+public import Arratia.SmallTailDiscrepancy
+public import Arratia.SmallTailFifteen
+public import Arratia.SmallTailMargin
+public import Arratia.SmallTailSieve
+public import Arratia.SmallTailTransfer
+public import Arratia.SmallTailUniform
+public import Arratia.SourceAtoms
+public import Arratia.SparseFlow
+public import Arratia.SparseNetwork
+public import Arratia.StripReduction
+public import Arratia.StripeCover
+public import Arratia.Stripes
+public import Arratia.StripesProof
+public import Arratia.TenBillion
+public import Arratia.Theta
+public import Arratia.Theta4Blocks0
+public import Arratia.Theta4Blocks1
+public import Arratia.Theta4Blocks2
+public import Arratia.Theta4Blocks3
+public import Arratia.Theta4Blocks4
+public import Arratia.Theta4Blocks5
+public import Arratia.Theta4Blocks6
+public import Arratia.Theta4Blocks7
+public import Arratia.Theta4Blocks8
+public import Arratia.Theta4Blocks9
+public import Arratia.Theta4Intervals
+public import Arratia.Theta4Large
+public import Arratia.Theta4Mesh
+public import Arratia.Theta4MeshProof
+public import Arratia.Theta4Panel
+public import Arratia.Theta4Result
+public import Arratia.ThetaAll
+public import Arratia.ThetaEndpoints
+public import Arratia.ThetaFortyOne
+public import Arratia.ThetaHigher
+public import Arratia.ThetaSeven
+public import Arratia.ThetaSmall
+public import Arratia.ThetaWitness
+public import Arratia.Uniform
+public import Arratia.Upper4Bounds
+public import Arratia.Upper4Fourth
+public import Arratia.Upper4Numerics
+public import Arratia.Upper4Panel
+public import Arratia.Upper4Raw
+public import Arratia.Upper4Result
+public import Arratia.Upper4Strip
+public import Arratia.Upper4Tools
+public import Arratia.Upper4Window
+public import Arratia.Wheel
+public import Arratia.WheelFull
+public import Arratia.WheelProof
+public import Arratia.WheelTest
+public import Arratia.Window
+public import Arratia.WordCylinder

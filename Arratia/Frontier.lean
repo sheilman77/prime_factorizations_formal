@@ -1,8 +1,12 @@
-import Arratia.TenBillion
-import Arratia.ShortTail
-import Arratia.ProductCube
-import Arratia.FullTail
-import Arratia.WheelFull
+module
+
+public import Arratia.TenBillion
+public import Arratia.ShortTail
+public import Arratia.ProductCube
+public import Arratia.FullTail
+public import Arratia.WheelFull
+
+@[expose] public section
 
 /-!
 # Current unconditional reduction of the master family

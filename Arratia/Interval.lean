@@ -1,5 +1,9 @@
-import Arratia.ThetaSeven
-import Arratia.SelbergTail
+module
+
+public import Arratia.ThetaSeven
+public import Arratia.SelbergTail
+
+@[expose] public section
 
 /-!
 # A soundness theorem for a prime block and an interval of arguments
@@ -89,7 +93,6 @@ theorem block_sound {p₀ p p₁ A m B : ℕ} (hp₀ : p₀.Prime) (hp₁ : p₁
   simp only [div_eq_mul_inv] at hcount htest htransfer hd hone ⊢
   have hne : (m:ℝ) * (m:ℝ)⁻¹ = 1 := mul_inv_cancel₀ hm.ne'
   have hcan := congrArg (fun x => x * alpha p) hne
-  dsimp at hcan
   simp only [mul_inv_rev] at htest
   norm_num at htest ⊢
   linarith only [hcount,htest,htransfer,hd,hone,hcan]

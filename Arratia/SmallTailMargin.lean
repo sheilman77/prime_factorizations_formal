@@ -1,4 +1,8 @@
-import Arratia.Arithmetic
+module
+
+public import Arratia.Arithmetic
+
+@[expose] public section
 
 /-! Exact finite comparison of the inclusion-exclusion error against a power. -/
 

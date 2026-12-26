@@ -1,4 +1,8 @@
-import Arratia.BuchstabEnvelope
+module
+
+public import Arratia.BuchstabEnvelope
+
+@[expose] public section
 
 /-!
 # Rational constants in the Buchstab envelope

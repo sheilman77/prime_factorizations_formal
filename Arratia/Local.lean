@@ -1,8 +1,12 @@
-import Arratia.ProbabilityCharging
-import Arratia.Theta
-import Arratia.Deficit
-import Arratia.SmallPrimes
-import Arratia.ThetaSeven
+module
+
+public import Arratia.ProbabilityCharging
+public import Arratia.Theta
+public import Arratia.Deficit
+public import Arratia.SmallPrimes
+public import Arratia.ThetaSeven
+
+@[expose] public section
 
 /-!
 # The local master criterion

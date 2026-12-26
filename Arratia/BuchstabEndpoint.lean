@@ -1,4 +1,8 @@
-import Arratia.BuchstabProgression
+module
+
+public import Arratia.BuchstabProgression
+
+@[expose] public section
 
 /-!
 # An alternative to all global prime-count hypotheses

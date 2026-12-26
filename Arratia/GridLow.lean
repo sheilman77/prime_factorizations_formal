@@ -1,4 +1,8 @@
-import Arratia.GridProof
+module
+
+public import Arratia.GridProof
+
+@[expose] public section
 
 /-!
 # Low-ratio master inequality with a relaxed product bound

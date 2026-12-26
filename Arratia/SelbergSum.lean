@@ -1,5 +1,9 @@
-import Arratia.Selberg
-import Arratia.LogBounds
+module
+
+public import Arratia.Selberg
+public import Arratia.LogBounds
+
+@[expose] public section
 
 /-!
 # Estimating the finite Rankin product
@@ -164,8 +168,8 @@ theorem log_loss_panels (p : ℕ) (z : ℝ) {h : ℝ} (hh : 0 ≤ h) :
     fun _ hq => factor_pos (mem_primesBelow.mp hq).2 ht
   unfold loss
   rw [log_mul (show power z (-(4*h)) ≠ 0 from (exp_pos _).ne') (Finset.prod_pos hpos).ne', power, log_exp,
-    log_prod _ _ (fun q hq => (hpos q hq).ne')]
-  apply add_le_add_left
+    log_prod (fun q hq => (hpos q hq).ne')]
+  apply add_le_add_right
   calc
     _ ≤ ∑ q ∈ primesBelow p, (power q (4*h) - 1) / q := by
       refine Finset.sum_le_sum (fun q hq => ?_)
@@ -208,7 +212,7 @@ theorem primeSum_step_bound {C : ℝ} (hC : 0 ≤ C)
     _ ≤ _ := hbound
     _ = C * (k*h + power p (k*h) - 1) := by field_simp; ring
     _ ≤ _ := mul_le_mul_of_nonneg_left
-      (sub_le_sub_right (add_le_add_left hexp _) 1) hC
+      (sub_le_sub_right (add_le_add_right hexp _) 1) hC
 
 theorem log_loss_weighted {C : ℝ} (hC : 0 ≤ C)
     (htheta : ∀ y : ℝ, 0 ≤ y → theta y ≤ C * y)
@@ -216,7 +220,7 @@ theorem log_loss_weighted {C : ℝ} (hC : 0 ≤ C)
     (hL : h * log p = 23/40) (z : ℝ) :
     log (loss p z (4*h)) ≤ -(4*h) * log z + C * (4*h + 483/100) := by
   apply (log_loss_panels p z hh.le).trans
-  apply add_le_add_left
+  apply add_le_add_right
   have h₀ := mul_le_mul_of_nonneg_left (primeSum_upper hC htheta
     (le_refl (0 : ℝ)) zero_le_one p hp) hh.le
   rw [primitive, if_pos rfl, mul_left_comm h C, mul_add, mul_one, hL] at h₀

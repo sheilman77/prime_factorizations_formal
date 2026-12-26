@@ -1,5 +1,9 @@
-import Arratia.SmallTailSieve
-import Arratia.ThetaSeven
+module
+
+public import Arratia.SmallTailSieve
+public import Arratia.ThetaSeven
+
+@[expose] public section
 
 /-!
 # Sharp error from presieving by 30
@@ -36,11 +40,11 @@ theorem rough_period_ge {p d : ℕ} (hd : ∀ q ∈ primesBelow p, q ∣ d) (n :
     exact Nat.add_left_cancel h
   have hcard := Finset.card_le_card_of_injOn (fun m : ℕ => d + m) hmap hinj
   exact (Nat.add_le_add (Finset.card_le_card hlo) hcard).trans_eq
-    (S.filter_card_add_filter_neg_card_eq_card (· ≤ d))
+    (S.card_filter_add_card_filter_not (· ≤ d))
 
 theorem rough_seven_lower (n : ℕ) : 4 * n ≤ 15 * (roughNumbers 7 n).card + 10 := by
-  induction n using Nat.strong_induction_on with
-  | h n ih =>
+  induction n using Nat.strongRecOn with
+  | ind n ih =>
     by_cases hn : n < 30
     · have hfin : ∀ k : Fin 30, 4 * k.val ≤ 15 * (roughNumbers 7 k.val).card + 10 := by
         decide

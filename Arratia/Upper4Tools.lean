@@ -1,4 +1,8 @@
-import Arratia.BuchstabConstants
+module
+
+public import Arratia.BuchstabConstants
+
+@[expose] public section
 
 /-!
 # An explicit prime-counting input for rough integers through the fourth power

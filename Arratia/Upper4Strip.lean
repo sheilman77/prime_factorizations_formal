@@ -1,4 +1,8 @@
-import Arratia.Upper4Numerics
+module
+
+public import Arratia.Upper4Numerics
+
+@[expose] public section
 
 /-!
 # The first strip and its right endpoint

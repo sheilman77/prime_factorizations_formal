@@ -1,4 +1,8 @@
-import Arratia.Theta4Mesh
+module
+
+public import Arratia.Theta4Mesh
+
+@[expose] public section
 
 /-! Directed theta and prime-count bounds on consecutive panels. -/
 namespace Arratia.Theta4.Mesh

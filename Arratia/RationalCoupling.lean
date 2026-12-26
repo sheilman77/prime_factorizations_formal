@@ -1,7 +1,11 @@
-import Arratia.Decode
-import Arratia.RationalLift
-import Arratia.SourceAtoms
-import Arratia.OnePrime
+module
+
+public import Arratia.Decode
+public import Arratia.RationalLift
+public import Arratia.SourceAtoms
+public import Arratia.OnePrime
+
+@[expose] public section
 
 /-!
 # Rational probabilities for the uncapped coupling

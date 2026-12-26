@@ -1,4 +1,8 @@
-import Arratia.SmallPrimes
+module
+
+public import Arratia.SmallPrimes
+
+@[expose] public section
 
 /-!
 # Periodic rough counts and complete master inequalities for small primes
@@ -43,7 +47,7 @@ theorem rough_period_le {p d : ℕ} (hd : ∀ q ∈ primesBelow p, q ∣ d) (n :
     change a - d = b - d at hab
     omega
   have hcard := Finset.card_le_card_of_injOn (fun m : ℕ => m - d) hmap hinj
-  have hsum := S.filter_card_add_filter_neg_card_eq_card (· ≤ d)
+  have hsum := S.card_filter_add_card_filter_not (· ≤ d)
   exact hsum ▸ Nat.add_le_add (Finset.card_le_card hlo) hcard
 
 /-- A bound checked on one period propagates to all nonnegative integers. -/
@@ -52,8 +56,8 @@ theorem periodic_bound {p d D a b : ℕ} (hd0 : 0 < d)
     (hperiod : D * (roughNumbers p d).card ≤ a * d)
     (hprefix : ∀ k : Fin d, D * (roughNumbers p k.val).card ≤ a * k.val + b) (n : ℕ) :
     D * (roughNumbers p n).card ≤ a * n + b := by
-  induction n using Nat.strong_induction_on with
-  | h n ih =>
+  induction n using Nat.strongRecOn with
+  | ind n ih =>
     by_cases hn : n < d
     · exact hprefix ⟨n,hn⟩
     have hstep := Nat.mul_le_mul_left D (rough_period_le hd (n-d))

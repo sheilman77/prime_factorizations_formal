@@ -1,4 +1,8 @@
-import Arratia.BuchstabPotential
+module
+
+public import Arratia.BuchstabPotential
+
+@[expose] public section
 
 /-!
 # Propagating one endpoint comparison to all larger real arguments
@@ -40,7 +44,6 @@ theorem Sandwich.segment (H : SharpTheta) {n : ℕ} (hn : 100000000 ≤ (n:ℝ))
     (g := fun t => slope beta A t - theta n/(t*(log t)^2))
     (fun t ht _ => (target_deriv _ _ (by linarith : 1 < t)).sub (Dₙ_deriv n (by linarith)))
     (fun t ht hu => sub_nonneg.mpr (upper_deriv H (hn.trans ht.le) (hfloor t ht hu)))
-  dsimp only at hlo hhi
   rw [he,he'] at hlo hhi
   exact ⟨sub_nonneg.mp ((sub_nonneg.mpr hs.1).trans hlo),
     sub_nonneg.mp ((sub_nonneg.mpr hs.2).trans hhi)⟩

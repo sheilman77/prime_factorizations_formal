@@ -1,4 +1,8 @@
-import Arratia.BuchstabKernels
+module
+
+public import Arratia.BuchstabKernels
+
+@[expose] public section
 
 /-!
 # Exact kernel differences and three finite prime sums

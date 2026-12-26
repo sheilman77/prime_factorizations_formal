@@ -1,4 +1,8 @@
-import Arratia.Grid
+module
+
+public import Arratia.Grid
+
+@[expose] public section
 
 /-!
 # Directed bounds for the Euler product and Chebyshev's theta function

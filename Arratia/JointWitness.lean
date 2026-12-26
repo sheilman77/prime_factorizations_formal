@@ -1,4 +1,8 @@
-import Arratia.LastTwoCoupling
+module
+
+public import Arratia.LastTwoCoupling
+
+@[expose] public section
 
 /-!
 # One witness for the coupling and the last-two deletion

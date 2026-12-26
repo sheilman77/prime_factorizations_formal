@@ -1,5 +1,9 @@
-import Arratia.SmallTailSieve
-import Mathlib.Data.Real.Sqrt
+module
+
+public import Arratia.SmallTailSieve
+public import Mathlib.Analysis.Real.Sqrt
+
+@[expose] public section
 
 /-!
 # Finite Buchstab identities and the exact first strip

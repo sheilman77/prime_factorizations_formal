@@ -1,5 +1,9 @@
-import Arratia.StripesProof
-import Arratia.FarTests
+module
+
+public import Arratia.StripesProof
+public import Arratia.FarTests
+
+@[expose] public section
 
 namespace Arratia.Stripes.Far
 

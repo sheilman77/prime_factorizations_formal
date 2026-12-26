@@ -1,5 +1,9 @@
-import Arratia.LogBounds
-import Arratia.Scan
+module
+
+public import Arratia.LogBounds
+public import Arratia.Scan
+
+@[expose] public section
 
 /-!
 # Low-cost integer enclosures for logarithms

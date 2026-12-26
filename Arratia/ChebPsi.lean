@@ -1,5 +1,9 @@
-import Arratia.ChebPi
-import Arratia.ChebLower
+module
+
+public import Arratia.ChebPi
+public import Arratia.ChebLower
+
+@[expose] public section
 
 /-!
 # A uniform estimate for prime powers in the tail of a floor sum

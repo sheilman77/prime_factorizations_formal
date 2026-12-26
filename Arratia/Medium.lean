@@ -1,5 +1,9 @@
-import Arratia.Affine
-import Arratia.Remaining
+module
+
+public import Arratia.Affine
+public import Arratia.Remaining
+
+@[expose] public section
 
 /-! # The entire half-line above sixteen million for thresholds up to 311 -/
 

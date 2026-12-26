@@ -1,4 +1,8 @@
-import Arratia.Probability
+module
+
+public import Arratia.Probability
+
+@[expose] public section
 
 /-!
 # A probability-level finite core reduction
@@ -51,7 +55,7 @@ theorem onePrime_coupling_of_capped_cores
   obtain ⟨lifted, hl, hs'⟩ := coupling_of_capped_coupling ρ (capSource n)
     ⟨hfirst, hsecond⟩ hsupport
   refine ⟨lifted.map (fun mi => (mi.1, targetValue mi.2)), ?_, ?_⟩
-  · simpa only [PMF.map_id] using map_isCoupling hl id targetValue
+  · simpa only [PMF.map_id, id_eq] using map_isCoupling hl id targetValue
   · exact map_supported hs' id targetValue (fun m i h =>
       (compatible_capSource_iff i m).mp h)
 

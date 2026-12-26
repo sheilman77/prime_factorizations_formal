@@ -1,5 +1,9 @@
-import Arratia.Checkpoint
-import Arratia.BuchstabCompletion
+module
+
+public import Arratia.Checkpoint
+public import Arratia.BuchstabCompletion
+
+@[expose] public section
 
 /-!
 # A variable cutoff and a single unbounded interval of ratios

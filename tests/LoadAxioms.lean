@@ -1,4 +1,8 @@
-import Arratia.Load
+module
+
+public import Arratia.Load
+
+@[expose] public section
 
 #print axioms Arratia.Load.automatic_load_eq_neighbor_sums
 #print axioms Arratia.Load.automatic_load_eq_explicitLoad

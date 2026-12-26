@@ -1,9 +1,13 @@
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.GCongr
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.GCongr
+
+@[expose] public section
 
 /-!
 # Rigorous finite-series logarithm bounds
@@ -39,8 +43,8 @@ theorem transform_lt_one {t : ℝ} (ht : 1 ≤ t) : transform t < 1 := by
 theorem log_hasSum {t : ℝ} (ht : 1 ≤ t) :
     HasSum (term (transform t)) (Real.log t) := by
   have h := Real.hasSum_log_one_add (show 0 ≤ t - 1 by linarith)
-  simpa only [term, transform, sub_add_cancel, show t - 1 + 2 = t + 1 by ring,
-    show 1 + (t - 1) = t by ring] using h
+  rw [show t - 1 + 2 = t + 1 by ring, show 1 + (t - 1) = t by ring] at h
+  exact h
 
 /-- Every finite initial segment is a rigorous lower logarithm bound. -/
 theorem partialSum_le_log {t : ℝ} (ht : 1 ≤ t) (N : ℕ) :

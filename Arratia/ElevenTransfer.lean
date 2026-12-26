@@ -1,6 +1,10 @@
-import Arratia.BinomialTransfer
-import Arratia.SelbergEleven
-import Arratia.SevenTwentieths
+module
+
+public import Arratia.BinomialTransfer
+public import Arratia.SelbergEleven
+public import Arratia.SevenTwentieths
+
+@[expose] public section
 
 /-!
 # Transferred mass for large prime thresholds

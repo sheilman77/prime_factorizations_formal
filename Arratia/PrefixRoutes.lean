@@ -1,4 +1,8 @@
-import Arratia.LastTwoWord
+module
+
+public import Arratia.LastTwoWord
+
+@[expose] public section
 
 /-!
 # Routes through the tree of prime-factor prefixes

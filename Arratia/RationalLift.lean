@@ -1,4 +1,8 @@
-import Arratia.CoreCriterion
+module
+
+public import Arratia.CoreCriterion
+
+@[expose] public section
 
 /-!
 # Rational atom masses after restoring a capped source
@@ -59,9 +63,9 @@ theorem hasRationalMass_fiberKernel (ρ : PMF M) (cap : M → S)
     by_cases hm : cap m = s
     · obtain ⟨r, hr, hrm⟩ := hρ m
       refine ⟨r/q, div_nonneg hr hq, ?_⟩
-      rw [heq, if_pos hm, hmass, hrm, Rat.cast_div, ENNReal.ofReal_div_of_pos hqpos]
-    · exact ⟨0, le_rfl, by rw [heq, if_neg hm]; simp⟩
-  · simpa only [fiberKernel, dif_neg hs] using hρ
+      rw [heq, ite_eq_left hm, hmass, hrm, Rat.cast_div, ENNReal.ofReal_div_of_pos hqpos]
+    · exact ⟨0, le_rfl, by rw [heq, ite_eq_right hm]; simp⟩
+  · simpa only [fiberKernel, dite_eq_right hs] using hρ
 
 /-- A finite mixture of lifted kernels preserves rationality of every
 atom of the joint law. There is no finiteness assumption on M. -/
@@ -153,7 +157,7 @@ theorem rational_coupling_of_capped_cores
   obtain ⟨lifted, hl, hs', hr⟩ := rational_coupling_of_capped_coupling ρ (capSource n)
     hρ hc ⟨hfirst, hsecond⟩ hsupport hrat
   refine ⟨lifted.map (fun mi => (mi.1, targetValue mi.2)), ?_, ?_, ?_⟩
-  · simpa only [PMF.map_id] using map_isCoupling hl id targetValue
+  · simpa only [PMF.map_id, id_eq] using map_isCoupling hl id targetValue
   · exact map_supported hs' id targetValue (fun m i h =>
       (compatible_capSource_iff i m).mp h)
   · apply hasRationalMass_map_injective lifted hr

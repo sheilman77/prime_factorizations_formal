@@ -12,16 +12,27 @@ $$
 
 Here $v_p(N)$ is the exponent of $p$ in $N$. Equivalently, if $M$ is the product of the prime powers $p^{Z_p}$, then $N$ divides $M$ after multiplying $M$ by at most one prime. The coupling may depend on $n$, and $N$ may depend on the geometric variables.
 
+## Palomar submission
+
+This branch prepares [Theorem 2.1](https://hexagonmath.org/2612.08170v1) for [Palomar](https://palomar-registry.org/how-to-submit). It is based on the [original Lean 4.24.0 release](https://github.com/sheilman77/prime_factorizations_formal/tree/06c6bf92fbc2a93ceb93c21b81abf4545efcce95). The [local verification results](docs/Verification.md#local-checks-for-the-lean-4370-port) cover the Lean build, statement and axiom audits. The full sandboxed replay remains to be checked on the published commit.
+
+- [Challenge.lean](Challenge.lean) states `ArratiaSubmission.main_result` using Mathlib alone. Its single `sorry` marks the statement to be checked.
+- [Solution.lean](Solution.lean) independently states the same theorem and proves it by applying `Arratia.arratia_one_prime`. It never imports the challenge.
+- [comparator.json](comparator.json) identifies the two modules and permits only `propext`, `Classical.choice` and `Quot.sound`.
+- [formalization.yaml](formalization.yaml) records the scope, attribution and relationship to the paper. Steven Heilman is the project author and maintainer. The paper credits the proof and formalization to ChatGPT Astra 6.3. The project uses the [Apache 2.0 license](LICENSE). The source paper retains its own license.
+
+Pushing a branch named `palomar` starts [Palomar mechanical preflight](.github/workflows/palomar-preflight.yml) on GitHub Actions. This uses the registry's pinned reusable workflow and the maintainer's authorization category. Review the result under **Actions**. After a successful check, copy that commit's full 40-character SHA and use it with the public repository URL at the [submission site](https://submit.palomar-registry.org). The project uses the default paths, so leave all three optional path fields blank. Save the private status link. Registration requires a separate submission. A merge or subsequent edit creates a different commit that needs its own check.
+
 ## Build and verify
 
-Use Git, [Elan](https://github.com/leanprover/elan) for Lean and Lake, and Python 3.10 or later. [lean-toolchain](lean-toolchain) selects Lean 4.24.0. [lake-manifest.json](lake-manifest.json) pins Mathlib and its dependencies. From the repository root, run
+Use Git, [Elan](https://github.com/leanprover/elan) for Lean and Lake, and Python 3.10 or later. [lean-toolchain](lean-toolchain) selects Lean 4.37.0. [lake-manifest.json](lake-manifest.json) pins Mathlib and its dependencies. From the repository root, run
 
 ```sh
 lake exe cache get
 python3 scripts/verify.py --serial
 ```
 
-The first command fetches compiled Mathlib dependencies. The second builds the full project and runs the statement, axiom, dependency and source checks. A first build can take hours. The serial option limits peak memory. For an incremental build, use `python3 scripts/verify.py`. To build the library alone, run `lake build`.
+The first command fetches compiled Mathlib dependencies. The second builds the full project, including both Palomar modules, and runs the statement, axiom, dependency and source checks. A first build can take hours. The serial option limits peak memory. For an incremental build, use `python3 scripts/verify.py`. To build the library alone, run `lake build`. For the two Palomar targets and their dependencies, run `lake build Challenge Solution`.
 
 The [GitHub Actions workflow](.github/workflows/verify.yml) runs on demand. Under **Actions**, select **Verify Arratia** and then **Run workflow**.
 
@@ -44,7 +55,7 @@ The theorem takes `(n : ℕ) (hn : 0 < n)`. It uses Mathlib’s `iIndepFun` for 
 | [tests/AxiomAudit.lean](tests/AxiomAudit.lean) | Rejects project axioms and checks the transitive axiom dependencies of all project theorems. |
 | [tests/Dependencies.lean](tests/Dependencies.lean) | Checks that the main proof uses the arithmetic estimates and probability lemmas. |
 
-The [recorded Lean audit](logs/verification.txt) covers 322 project modules and 7,274 theorem declarations, including private and generated lemmas. It found only `propext`, `Classical.choice` and `Quot.sound`. The [statement correspondence audit](logs/ArratiaStatementAudit.txt) records the two additional checks.
+The [archived Lean 4.24.0 audit](logs/verification.txt) covered 322 project modules and 7,274 theorem declarations, including private and generated lemmas. It found only `propext`, `Classical.choice` and `Quot.sound`. The [statement correspondence audit](logs/ArratiaStatementAudit.txt) records the two additional checks for that earlier version.
 
 ## Read the proof
 

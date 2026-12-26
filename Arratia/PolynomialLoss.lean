@@ -1,5 +1,9 @@
-import Arratia.LongRange
-import Arratia.SelbergTail
+module
+
+public import Arratia.LongRange
+public import Arratia.SelbergTail
+
+@[expose] public section
 
 /-! # Explicit unpresieved bound at and beyond the nineteenth power -/
 

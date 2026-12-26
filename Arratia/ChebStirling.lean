@@ -1,4 +1,8 @@
-import Arratia.ChebFactor
+module
+
+public import Arratia.ChebFactor
+
+@[expose] public section
 
 /-!
 # Elementary logarithmic factorial enclosures

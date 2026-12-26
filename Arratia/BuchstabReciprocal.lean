@@ -1,5 +1,9 @@
-import Arratia.BuchstabAbel
-import Arratia.SelbergTail
+module
+
+public import Arratia.BuchstabAbel
+public import Arratia.SelbergTail
+
+@[expose] public section
 
 /-!
 # The reciprocal prime sum for Buchstab iteration
@@ -94,8 +98,7 @@ theorem reciprocal_sum (H : SharpTheta) {a b : ℝ} (ha : 100000000 ≤ a) (hab 
     have hlog := log_pos (by exact_mod_cast hp.one_lt : (1:ℝ) < q)
     have hq0 : (0:ℝ) < q := by exact_mod_cast hp.pos
     field_simp
-  · dsimp
-    rw [neg_sub_neg]
+  · rw [neg_sub_neg]
     apply add_le_add le_rfl
     calc
       _ = initialError a / log a / log a := by field_simp

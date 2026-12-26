@@ -1,4 +1,8 @@
-import Arratia.ChebTable
+module
+
+public import Arratia.ChebTable
+
+@[expose] public section
 
 /-!
 # Logarithm evaluation and the linear bounds for factorial tables

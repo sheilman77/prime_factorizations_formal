@@ -1,4 +1,8 @@
-import Arratia.Base
+module
+
+public import Arratia.Base
+
+@[expose] public section
 
 #check Arratia.masterThrough_100000000
 #check Arratia.arratiaAt_le_100000000

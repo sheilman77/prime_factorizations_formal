@@ -1,5 +1,9 @@
-import Arratia.CrudeMertensMoment
-import Arratia.Factorial
+module
+
+public import Arratia.CrudeMertensMoment
+public import Arratia.Factorial
+
+@[expose] public section
 
 /-!
 # An elementary lower bound on the finite Euler product
